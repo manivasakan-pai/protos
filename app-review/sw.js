@@ -4,9 +4,15 @@ const RESOURCES = ["https://devcdn.presentations.ai/docs/htmlAssets/assets/resou
 const PROJECT_RESOURCES = ["https://devcdn.presentations.ai/docs/htmlAssets/assets/projectresources/", "https://cdn.presentations.ai/docs/htmlAssets/assets/projectresources/"];
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+// The site's folder (e.g. /protos/app-review/): root paths the app asks for ("/assets/…", "/brand/…") are served from it.
+const BASE = new URL(self.registration.scope).pathname;
 self.addEventListener("fetch", (event) => {
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
+    if (BASE !== "/" && !url.pathname.startsWith(BASE) && /^\/(assets|brand|lib|libv2)\//.test(url.pathname) && !/\/assets\/(resources|projectresources)\//.test(url.pathname)) {
+        event.respondWith(fetch(BASE + url.pathname.slice(1) + url.search));
+        return;
+    }
     const match = url.pathname.match(/\/assets\/(resources|projectresources)\/(.*)$/);
     if (!match) return;
     const rest = match[2] + url.search;
