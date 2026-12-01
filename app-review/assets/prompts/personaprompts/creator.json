@@ -1,0 +1,33 @@
+{
+  "title": "Build your first content presentation in minutes",
+  "subtitle": "Turn your ideas into presentations that get shared",
+  "defaultPrompt": "Media kit presentation for {{company}} covering audience demographics platform reach engagement benchmarks content formats and partnership opportunities",
+  "cta": "Build my deck",
+  "microCopy": "Built for creators who move fast.",
+  "prompts": [
+    {
+      "label": "Brand Pitch",
+      "emoji": "🌟",
+      "shortPrompt": "Brand partnership pitch with audience demographics and rates",
+      "fullPrompt": "{{company}} brand partnership pitch covering audience demographics engagement benchmarks content categories past collaborations and proposed partnership structure with deliverables and rates"
+    },
+    {
+      "label": "Content Strategy",
+      "emoji": "🗓️",
+      "shortPrompt": "2026 content strategy across platforms with monetization roadmap",
+      "fullPrompt": "{{company}} content strategy for 2026 covering platform priorities content pillars monthly themes production cadence metrics to track and monetization roadmap"
+    },
+    {
+      "label": "Product Launch",
+      "emoji": "🚀",
+      "shortPrompt": "Digital product launch with 30-day promotion plan",
+      "fullPrompt": "{{company}} digital product launch presentation covering the product problem it solves target audience pricing launch plan and 30-day promotion strategy"
+    },
+    {
+      "label": "Audience Insights",
+      "emoji": "📊",
+      "shortPrompt": "Audience growth engagement and top content of the quarter",
+      "fullPrompt": "{{company}} audience insights presentation for brand partners covering follower growth by platform engagement benchmarks audience demographics top performing content of the quarter and what it means for upcoming collaborations"
+    }
+  ]
+}

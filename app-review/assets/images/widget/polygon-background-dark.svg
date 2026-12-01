@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="polygon-background-dark-a" x1="50%" x2="50%" y1="3.253%" y2="99.083%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-b" x1="11.884%" x2="28.974%" y1="-4.406%" y2="44.414%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-c" x1="17.17%" x2="44.028%" y1="17.35%" y2="120.404%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-d" x1="21.964%" x2="66.116%" y1="39.614%" y2="122.334%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-e" x1="55.143%" x2="50%" y1="-23.543%" y2="99.083%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-f" x1="40.238%" x2="58.336%" y1="-3.917%" y2="125.122%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-g" x1="58.141%" x2="44.587%" y1="152.859%" y2="-41.85%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-h" x1="124.554%" x2="3.22%" y1="81.79%" y2="16.008%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-i" x1="0%" x2="43.836%" y1="-6.581%" y2="109.697%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-j" x1="138.128%" x2="24.012%" y1="7.149%" y2="34.265%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-k" x1="-19.131%" x2="119.297%" y1="-56.983%" y2="100%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-l" x1="18.11%" x2="50%" y1="-23.674%" y2="99.083%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-m" x1="0%" x2="133.593%" y1="39.698%" y2="72.449%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-n" x1="62.624%" x2="78.152%" y1="0%" y2="85.648%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-o" x1="50%" y1="3.253%" y2="58.953%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-p" x1="50%" x2="61.53%" y1="3.253%" y2="156.097%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-q" x1="50%" x2="-5.48%" y1="29.942%" y2="100%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-r" x1="18.269%" x2="105.923%" y1="0%" y2="164.575%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-s" x1="31.369%" x2="0%" y1="0%" y2="78.178%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-t" x1="67.675%" x2="85.828%" y1="-2.529%" y2="82.893%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+    <linearGradient id="polygon-background-dark-u" x1="72.127%" x2="54.805%" y1="12.789%" y2="128.117%">
+      <stop offset="0%" stop-color="#F3F5F8" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#E3E8EF" stop-opacity=".126"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" fill-rule="evenodd">
+    <rect width="1920" height="1080" fill="#595D65"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="2694.672 1224.705 2298.05 942.514 1742.779 1535.839"/>
+    <polygon fill="url(#polygon-background-dark-b)" fill-rule="nonzero" points="2298.05 942.514 1693.47 899.1 1742.779 1535.839"/>
+    <polygon fill="url(#polygon-background-dark-c)" fill-rule="nonzero" points="2298.05 942.514 2113.674 638.616 1693.47 899.1"/>
+    <polygon fill="url(#polygon-background-dark-d)" fill-rule="nonzero" points="2055.789 -410.556 1628.609 13.722 1967.889 180.357"/>
+    <polygon fill="url(#polygon-background-dark-e)" fill-rule="nonzero" points="2113.674 638.616 1967.889 180.357 1693.47 899.1"/>
+    <polygon fill="url(#polygon-background-dark-f)" fill-rule="nonzero" points="1967.889 180.357 1406.187 433.606 1693.47 899.1"/>
+    <polygon fill="url(#polygon-background-dark-g)" fill-rule="nonzero" points="1967.889 180.357 1629.152 13.937 1406.187 433.606"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="1742.779 1535.839 1693.47 899.1 1459.784 1521.368"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="1693.47 899.1 1099.609 1408.009 1459.784 1521.368"/>
+    <polygon fill="url(#polygon-background-dark-h)" fill-rule="nonzero" points="1693.47 899.1 1406.187 433.606 1099.609 1408.009"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="1629.152 13.937 1459.784 -135.6 1406.187 433.606"/>
+    <polygon fill="url(#polygon-background-dark-i)" fill-rule="nonzero" points="1406.187 433.606 1035.292 368.485 1099.609 1408.009"/>
+    <polygon fill="url(#polygon-background-dark-j)" fill-rule="nonzero" points="1099.609 1408.009 1035.292 368.485 662.253 865.334" opacity=".3"/>
+    <polygon fill="url(#polygon-background-dark-k)" fill-rule="nonzero" points="1459.784 -135.6 1035.292 368.485 1406.187 433.606"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="1459.784 -135.6 812.326 -217.605 1035.292 368.485"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="1035.292 368.485 812.326 -217.605 780.167 115.236"/>
+    <polygon fill="url(#polygon-background-dark-l)" fill-rule="nonzero" points="1035.292 368.485 657.965 370.897 662.253 865.334"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="1035.292 368.485 780.167 115.236 657.965 370.897"/>
+    <polygon fill="url(#polygon-background-dark-m)" fill-rule="nonzero" points="662.253 865.334 657.965 370.897 443.575 619.321"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="780.167 115.236 70.536 -145.248 657.965 370.897"/>
+    <polygon fill="url(#polygon-background-dark-n)" fill-rule="nonzero" points="657.965 370.897 121.989 510.786 443.575 619.321"/>
+    <polygon fill="url(#polygon-background-dark-o)" fill-rule="nonzero" points="657.965 370.897 70.536 -145.248 121.989 510.786"/>
+    <polygon fill="url(#polygon-background-dark-p)" fill-rule="nonzero" points="662.253 865.334 422.136 870.158 638.249 1141.429"/>
+    <polygon fill="url(#polygon-background-dark-q)" fill-rule="nonzero" points="662.253 865.334 895 1154 638.249 1141.429"/>
+    <polygon fill="url(#polygon-background-dark-r)" fill-rule="nonzero" points="662.253 865.334 443.575 619.321 422.136 870.158"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="597.936 1087.228 548.626 1029.342 439.287 1268.119"/>
+    <polygon fill="url(#polygon-background-dark-s)" fill-rule="nonzero" points="422.136 870.158 121.989 510.786 -2.357 655.5"/>
+    <polygon fill="url(#polygon-background-dark-t)" fill-rule="nonzero" points="684.533 1200.632 422.136 870.158 -203.884 1055.873"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="439.287 1268.119 -203.884 1055.873 244.192 1986.863"/>
+    <polygon fill="url(#polygon-background-dark-u)" fill-rule="nonzero" points="443.575 619.321 121.989 510.786 422.136 870.158"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="422.136 870.158 -2.357 655.5 -203.884 1055.873"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="244.192 1986.863 -203.884 1055.873 -471.871 1830.09"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="121.989 510.786 70.536 -145.248 -274.632 281.657"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="121.989 510.786 -274.632 281.657 -2.357 655.5"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="70.536 -145.248 -437.569 272.009 -274.632 281.657"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="70.536 -145.248 -645.527 -627.626 -437.569 272.009"/>
+    <polygon fill="url(#polygon-background-dark-a)" fill-rule="nonzero" points="812.326 -217.605 70.536 -145.248 780.167 115.236"/>
+  </g>
+</svg>

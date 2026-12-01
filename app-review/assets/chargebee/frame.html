@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <title>Chargebee card</title>
+        <!-- Chargebee's nested field iframes fetch Inter from Google Fonts on their own
+             (their cache partition can't reuse the app's copy) — warming the TLS
+             connections here shaves the slowest part off that fetch. -->
+        <link rel="preconnect" href="https://js.chargebee.com" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <!-- Theme before first paint: the parent appends ?theme=dark to the frame URL (the init message repeats it).
+             Chrome paints an iframe OPAQUE when its document's color-scheme differs from the embedder's, so a light
+             frame inside the dark app came out as a white box; matching color-scheme keeps it transparent. -->
+        <script>
+            (function () {
+                var match = /[?&]theme=(dark|light)\b/.exec(window.location.search);
+                if (match) document.documentElement.setAttribute("data-theme", match[1]);
+            })();
+        </script>
+        <style>
+            :root {
+                color-scheme: light;
+                --border-secondary: rgba(11, 15, 20, 0.09);
+                --border-danger: #dc2626;
+                /* border-primary-inverted navy — the default; a host can pass its own (init.focusColor, MCP's brand). */
+                --border-focus: #0a1925;
+                /* The form's input surface (bg-default-primary), so the card box reads like the name fields beside it. */
+                --surface: #ffffff;
+            }
+            /* Dark theme (the parent passes init.theme): the app's dark hairline and ink. */
+            html[data-theme="dark"] {
+                color-scheme: dark;
+                --border-secondary: rgba(255, 255, 255, 0.14);
+                --border-focus: #f0f0f7;
+                --surface: #2c2c2c;
+            }
+            /* Chargebee's field iframes are light documents; keep their OWNER elements light so Chrome composites them
+               transparently too (the same mismatch rule would otherwise paint each field as a white bar). */
+            html[data-theme="dark"] .field-host {
+                color-scheme: light;
+            }
+            /* The app's design is written in Tailwind, which sets this on everything.
+               Without it a row's height and its border add up and every box is 1px off. */
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+                background: transparent;
+                /* The card group is a fixed-height CONTROL, not a scrollable region: the
+                   parent sizes this iframe to exactly the group's 74px (2 rows of 36px +
+                   the group's own 1px borders), so the layout has zero slack. Windows
+                   laptops commonly run 125%/150% display scaling, where those CSS pixels
+                   land on fractional device pixels and the content rounds a hair past the
+                   viewport. Classic Windows scrollbars — unlike macOS overlay ones — then
+                   take real space, which shrinks the viewport further and leaves the
+                   expiry/CVC row visibly cut off behind a scrollbar. Nothing in here is
+                   ever meant to scroll, so never offer to. */
+                overflow: hidden;
+            }
+            /* ...except while the gateway's 3DS challenge is mounted in this document. It
+               takes over the full viewport (the parent expands the iframe to match) and a
+               bank's challenge page can legitimately be taller than the screen, so it has
+               to keep its scrollbars or the user can't reach the submit button. */
+            html.challenge-open,
+            html.challenge-open body {
+                overflow: auto;
+            }
+            [hidden] {
+                display: none !important;
+            }
+
+            #card-group {
+                width: 100%;
+                border: 1px solid var(--border-secondary);
+                border-radius: 8px;
+                background: var(--surface);
+            }
+            /* While a payment is under way (the gateway's wait layer or 3DS challenge holds this frame over the
+               viewport) the card box goes back to see-through, as it was. */
+            html.challenge-open #card-group {
+                background: transparent;
+            }
+            /* 36px / 12px = the shared Input at size="medium" (h-9 px-3), so the card
+               group lines up with every other field on the form. */
+            .card-row {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                height: 36px;
+                padding: 0 12px;
+            }
+            #number-cell {
+                border-bottom: 1px solid var(--border-secondary);
+            }
+            .card-split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            #expiry-cell {
+                border-right: 1px solid var(--border-secondary);
+            }
+
+            /* Chargebee mounts each field as an iframe in here, and sizes that iframe to
+               its own content. The cell must NOT be stretched and the iframe must NOT be
+               given a height: leave both at their natural height and the row's
+               align-items:center puts the field on the row's centre line — which is what
+               the app document does, where Tailwind's preflight supplies display/
+               vertical-align and nothing else. This document has no preflight, so the two
+               rules it would have given the iframe are spelled out here. */
+            .field-host {
+                flex: 1 1 0%;
+                min-width: 0;
+            }
+            .field-host iframe {
+                display: block;
+                vertical-align: middle;
+                width: 100%;
+                border: 0;
+            }
+
+            .brand-icons {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                flex-shrink: 0;
+            }
+            .brand-icons img,
+            .cvc-icon {
+                width: 24px;
+                height: 16px;
+                flex-shrink: 0;
+            }
+
+            /* Pay with every field empty: one red outline around the group, dividers
+               included. Any single bad field instead gets a red box laid flush on the
+               group's own lines, square except where it meets a group corner. */
+            #card-group.all-empty,
+            #card-group.all-empty #number-cell,
+            #card-group.all-empty #expiry-cell {
+                border-color: var(--border-danger);
+            }
+            .field-error,
+            .field-focus {
+                display: none;
+                position: absolute;
+                pointer-events: none;
+            }
+            .field-error {
+                z-index: 1;
+                border: 1px solid var(--border-danger);
+            }
+            /* Focus ring: 1.5px of --border-focus (navy, or the host's init.focusColor),
+               drawn with the error box's flush geometry and above it,
+               so a focused-but-invalid field reads as focused. */
+            .field-focus {
+                z-index: 2;
+                border: 1.5px solid var(--border-focus);
+            }
+            .card-row.has-error .field-error {
+                display: block;
+            }
+            .card-row.has-focus .field-focus {
+                display: block;
+            }
+            #number-cell .field-error,
+            #number-cell .field-focus {
+                top: -1px;
+                right: -1px;
+                bottom: 0;
+                left: -1px;
+                border-radius: 8px 8px 0 0;
+            }
+            #expiry-cell .field-error,
+            #expiry-cell .field-focus {
+                top: -1px;
+                right: 0;
+                bottom: -1px;
+                left: -1px;
+                border-radius: 0 0 0 8px;
+            }
+            #cvv-cell .field-error,
+            #cvv-cell .field-focus {
+                top: -1px;
+                right: -1px;
+                bottom: -1px;
+                left: -1px;
+                border-radius: 0 0 8px 0;
+            }
+            /* A bad field swaps its trailing art for the warning mark. The all-empty
+               state does not: it outlines the group and keeps the brand icons. */
+            .warning-icon {
+                display: none;
+                width: 16px;
+                height: 16px;
+                flex-shrink: 0;
+                color: var(--border-danger);
+            }
+            .card-row.has-error .warning-icon {
+                display: block;
+            }
+            .card-row.has-error .brand-icons,
+            .card-row.has-error .cvc-icon {
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Hidden until the card is mounted: the charge-on-file upgrade loads this same
+             document full-viewport with no card to collect, and would otherwise paint an
+             empty bordered box across the app. -->
+        <div id="card-group" hidden>
+            <svg style="display: none" aria-hidden="true">
+                <symbol id="warning-mark" viewBox="0 0 256 256">
+                    <circle cx="128" cy="128" r="96" fill="none" stroke="currentColor" stroke-width="16" />
+                    <line x1="128" y1="80" x2="128" y2="136" stroke="currentColor" stroke-width="16" stroke-linecap="round" />
+                    <circle cx="128" cy="172" r="12" fill="currentColor" />
+                </symbol>
+            </svg>
+            <div class="card-row" id="number-cell">
+                <span class="field-error"></span>
+                <span class="field-focus"></span>
+                <div class="field-host" id="chargebee-card-number"></div>
+                <span class="brand-icons">
+                    <img src="../images/payment/visa.svg" alt="Visa" />
+                    <img src="../images/payment/mastercard.svg" alt="Mastercard" />
+                    <img src="../images/payment/amex.svg" alt="Amex" />
+                    <img src="../images/payment/jcb.svg" alt="JCB" />
+                </span>
+                <svg class="warning-icon" aria-hidden="true"><use href="#warning-mark" /></svg>
+            </div>
+            <div class="card-split">
+                <div class="card-row" id="expiry-cell">
+                    <span class="field-error"></span>
+                    <span class="field-focus"></span>
+                    <div class="field-host" id="chargebee-card-expiry"></div>
+                    <svg class="warning-icon" aria-hidden="true"><use href="#warning-mark" /></svg>
+                </div>
+                <div class="card-row" id="cvv-cell">
+                    <span class="field-error"></span>
+                    <span class="field-focus"></span>
+                    <div class="field-host" id="chargebee-card-cvv"></div>
+                    <img class="cvc-icon" src="../images/payment/cvc123.svg" alt="" />
+                    <svg class="warning-icon" aria-hidden="true"><use href="#warning-mark" /></svg>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://js.chargebee.com/v2/chargebee.js"></script>
+        <script>
+            (function () {
+                "use strict";
+
+                var PARENT_SOURCE = "pai-cb";
+                var FRAME_SOURCE = "pai-cb-frame";
+                var FIELD_NAMES = ["number", "expiry", "cvv"];
+
+                var cardGroup = document.getElementById("card-group");
+                var chargebeeInstance = null;
+                var cardComponent = null;
+                var fieldComplete = { number: false, expiry: false, cvv: false };
+                var fieldEmpty = { number: true, expiry: true, cvv: true };
+
+                function cell(fieldName) {
+                    return document.getElementById(fieldName + "-cell");
+                }
+
+                function markFieldError(fieldName, hasError) {
+                    cell(fieldName).classList.toggle("has-error", Boolean(hasError));
+                }
+
+                function sendToParent(type, requestId, payload) {
+                    window.parent.postMessage({ source: FRAME_SOURCE, type: type, requestId: requestId, payload: payload || null }, window.location.origin);
+                }
+
+                /* Chargebee rejects with a plain object as often as an Error. */
+                function sendFailure(requestId, error) {
+                    var message = (error && (error.message || error.msg || error.text)) || "";
+                    sendToParent("result", requestId, { ok: false, message: message, code: (error && (error.code || error.type)) || "" });
+                }
+
+                // ── card fields ────────────────────────────────────────────────
+                function onFieldChange(fieldName, event) {
+                    fieldComplete[fieldName] = Boolean(event && event.complete);
+                    /* Placeholders are suppressed in the fields (the parent paints its own
+                       over empty ones), so the parent needs to know emptiness. Only an
+                       explicit empty:false counts as typed — a missing flag keeps the
+                       parent's stand-in up. */
+                    fieldEmpty[fieldName] = !(event && event.empty === false);
+                    markFieldError(fieldName, event && event.error);
+                    // The user is fixing the card, so the whole-group outline comes down.
+                    cardGroup.classList.remove("all-empty");
+                    sendToParent("change", null, {
+                        complete: FIELD_NAMES.every(function (name) {
+                            return fieldComplete[name];
+                        }),
+                        fields: fieldComplete,
+                        empties: fieldEmpty,
+                    });
+                }
+
+                function mountCardFields(config) {
+                    return Promise.resolve(chargebeeInstance.load("components"))
+                        .then(function () {
+                            var fieldOptions = config.fieldOptions || {};
+                            cardComponent = chargebeeInstance.createComponent("card", fieldOptions);
+                            FIELD_NAMES.forEach(function (fieldName) {
+                                var options = Object.assign({}, fieldOptions, { placeholder: (config.placeholders || {})[fieldName] });
+                                var field = cardComponent.createField(fieldName, options).at("#chargebee-card-" + fieldName);
+                                field.on("change", function (event) {
+                                    onFieldChange(fieldName, event);
+                                });
+                                // Focus ring on the active cell — the iframes swallow
+                                // :focus-within, so Chargebee's own events drive it. The parent
+                                // is told too: browser autofill PREVIEW paints text into the
+                                // field without firing change, so the parent's stand-in
+                                // placeholder must hide on focus or the two overlap.
+                                field.on("focus", function () {
+                                    cell(fieldName).classList.add("has-focus");
+                                    sendToParent("focuschange", null, { field: fieldName, focused: true });
+                                });
+                                field.on("blur", function () {
+                                    cell(fieldName).classList.remove("has-focus");
+                                    sendToParent("focuschange", null, { field: fieldName, focused: false });
+                                });
+                                /* This field has painted its own placeholder. Fires per field,
+                                   well before mount() resolves — the parent drops its stand-in
+                                   for THIS field only, so the two are never on screen together. */
+                                field.on("ready", function () {
+                                    sendToParent("fieldready", null, { field: fieldName });
+                                });
+                            });
+                            return cardComponent.mount();
+                        });
+                }
+
+                /* Pay found the card incomplete. The parent owns that decision (it also
+                   shows the REQUIRED tag beside the label); this only paints it. */
+                function showErrors(payload) {
+                    cardGroup.classList.toggle("all-empty", Boolean(payload.allEmpty));
+                    FIELD_NAMES.forEach(function (fieldName) {
+                        markFieldError(fieldName, (payload.fields || {})[fieldName]);
+                    });
+                }
+
+                // ── 3DS challenge ──────────────────────────────────────────────
+                /* The gateway renders its challenge into THIS document, so the parent has to
+                   hand the frame the viewport — but only while one is up, or an ordinary
+                   payment would flash a full-screen sheet over the checkout. Everything in
+                   the body is ours except what the gateway adds, so a visible stranger is
+                   the challenge. */
+                var challengeObserver = null;
+                var challengeIsOpen = false;
+
+                /* The card group stays where it is on the page while this frame holds the viewport. (It used to be
+                   hidden for as long as the gateway had anything in this document, a wait layer included: the card
+                   fields vanished for the whole payment and the form under them closed up.) The parent leaves a
+                   slot of the group's height in the form and the group is pinned over that slot here. Where the
+                   slot is comes from this frame's own element, read before the parent expands it; the pinning
+                   itself waits for the expansion (the ResizeObserver below fires with it, before the paint), so
+                   the group is never drawn anywhere else. No placement when the parent did not ask for it (an older
+                   bundle leaves no slot) or the group is scrolled partly out of its pane (pinned, it would paint
+                   over whatever hides it): then it is hidden, as before. */
+                var keepCardInPlace = false;
+                var cardPlacement = null;
+                var EXPANDED_MIN_HEIGHT = 200; // taller than the card group's own frame: the parent has expanded it
+
+                function readCardPlacement() {
+                    if (!keepCardInPlace) return null;
+                    try {
+                        var frame = window.frameElement;
+                        var rect = frame.getBoundingClientRect();
+                        if (!rect.width || !rect.height) return null;
+                        for (var node = frame.parentElement; node; node = node.parentElement) {
+                            var style = window.parent.getComputedStyle(node);
+                            if (style.overflowX === "visible" && style.overflowY === "visible") continue;
+                            var box = node.getBoundingClientRect();
+                            if (rect.top < box.top - 1 || rect.bottom > box.bottom + 1 || rect.left < box.left - 1 || rect.right > box.right + 1) return null;
+                        }
+                        return { left: rect.left, top: rect.top, width: rect.width };
+                    } catch (error) {
+                        return null;
+                    }
+                }
+
+                function applyCardPlacement() {
+                    if (cardPlacement && window.innerHeight >= EXPANDED_MIN_HEIGHT) {
+                        // Relative to where the expanded frame really is (normally the viewport's own corner).
+                        var frameRect = window.frameElement.getBoundingClientRect();
+                        cardGroup.style.position = "fixed";
+                        cardGroup.style.left = cardPlacement.left - frameRect.left + "px";
+                        cardGroup.style.top = cardPlacement.top - frameRect.top + "px";
+                        cardGroup.style.width = cardPlacement.width + "px";
+                        return;
+                    }
+                    cardGroup.style.position = "";
+                    cardGroup.style.left = "";
+                    cardGroup.style.top = "";
+                    cardGroup.style.width = "";
+                    // Back in its own small frame after the challenge: the placement is spent.
+                    if (!challengeIsOpen) cardPlacement = null;
+                }
+
+                function hasVisibleOverlay() {
+                    var children = document.body.children;
+                    for (var i = 0; i < children.length; i++) {
+                        var node = children[i];
+                        if (node === cardGroup || node.tagName === "SCRIPT") continue;
+                        if (node.getBoundingClientRect().height > 0) return true;
+                    }
+                    return false;
+                }
+
+                function setChallengeOpen(isOpen) {
+                    if (challengeIsOpen === isOpen) return;
+                    challengeIsOpen = isOpen;
+                    if (cardComponent) {
+                        if (isOpen) cardPlacement = readCardPlacement();
+                        // Pinned over its slot where it can be (see above); unpinned, the expanded frame would
+                        // float our card group over the page, so then it is hidden.
+                        cardGroup.hidden = isOpen && !cardPlacement;
+                        // Closing: the group is released when the parent shrinks the frame (applyCardPlacement runs
+                        // on that resize); these are the stop in case that resize is never reported.
+                        if (!isOpen) {
+                            window.setTimeout(applyCardPlacement, 300);
+                            window.setTimeout(applyCardPlacement, 1200);
+                        }
+                    }
+                    // Hands scrolling back to the challenge while it is up (see the CSS above).
+                    document.documentElement.classList.toggle("challenge-open", isOpen);
+                    sendToParent("challenge", null, { open: isOpen });
+                }
+
+                function watchForChallenge() {
+                    if (challengeObserver) return;
+                    // Deferred: the gateway inserts the node first and sizes it after.
+                    challengeObserver = new MutationObserver(function () {
+                        window.setTimeout(function () {
+                            setChallengeOpen(hasVisibleOverlay());
+                        }, 0);
+                    });
+                    challengeObserver.observe(document.body, { childList: true });
+                }
+
+                function stopWatchingForChallenge() {
+                    if (challengeObserver) challengeObserver.disconnect();
+                    challengeObserver = null;
+                    setChallengeOpen(false);
+                }
+
+                function authorize(requestId, startAuthorization) {
+                    watchForChallenge();
+                    Promise.resolve()
+                        .then(startAuthorization)
+                        .then(function (authorizedIntent) {
+                            stopWatchingForChallenge();
+                            sendToParent("result", requestId, { ok: true, intentId: authorizedIntent && authorizedIntent.id });
+                        })
+                        .catch(function (error) {
+                            stopWatchingForChallenge();
+                            sendFailure(requestId, error);
+                        });
+                }
+
+                // ── commands ───────────────────────────────────────────────────
+                function initChargebee(config) {
+                    if (!window.Chargebee) throw new Error("Chargebee.js unavailable");
+                    try {
+                        chargebeeInstance = window.Chargebee.getInstance();
+                    } catch (error) {
+                        chargebeeInstance = null; // getInstance throws before init
+                    }
+                    if (!chargebeeInstance) {
+                        window.Chargebee.init({ site: config.site, publishableKey: config.publishableKey });
+                        chargebeeInstance = window.Chargebee.getInstance();
+                    }
+                }
+
+                /* mountCard: the card checkout. Without it: the charge-on-file upgrade, which
+                   authorises the intent already bound to the card on file and collects nothing. */
+                function handleInit(requestId, config) {
+                    try {
+                        initChargebee(config);
+                    } catch (error) {
+                        sendFailure(requestId, error);
+                        return;
+                    }
+                    if (config.theme) document.documentElement.setAttribute("data-theme", config.theme);
+                    // The host's focus colour (MCP: its brand) — inline, so it wins over both theme defaults above.
+                    if (config.focusColor) document.documentElement.style.setProperty("--border-focus", config.focusColor);
+                    if (!config.mountCard) {
+                        sendToParent("result", requestId, { ok: true });
+                        return;
+                    }
+                    /* Show the group now, not when mount() resolves: the borders and icons
+                       are ours to draw, and tying them to Chargebee's promise leaves a blank
+                       gap where the card should be if that promise is slow or never settles. */
+                    cardGroup.hidden = false;
+                    // Keeping the card group in place through a challenge (see readCardPlacement).
+                    try {
+                        keepCardInPlace = Boolean(config.keepCardInPlace) && Boolean(window.ResizeObserver) && Boolean(window.frameElement);
+                    } catch (error) {
+                        keepCardInPlace = false;
+                    }
+                    if (keepCardInPlace) {
+                        new ResizeObserver(applyCardPlacement).observe(document.documentElement);
+                        window.addEventListener("resize", applyCardPlacement);
+                    }
+                    mountCardFields(config)
+                        .then(function () {
+                            sendToParent("result", requestId, { ok: true });
+                        })
+                        .catch(function (error) {
+                            sendFailure(requestId, error);
+                        });
+                }
+
+                window.addEventListener("message", function (event) {
+                    if (event.origin !== window.location.origin) return;
+                    var message = event.data;
+                    if (!message || message.source !== PARENT_SOURCE) return;
+                    var payload = message.payload || {};
+
+                    if (message.type === "init") return handleInit(message.requestId, payload);
+                    if (message.type === "showErrors") return showErrors(payload);
+                    if (message.type === "authorize") {
+                        if (!cardComponent) return sendFailure(message.requestId, new Error("Card fields not ready"));
+                        return authorize(message.requestId, function () {
+                            return cardComponent.authorizeWith3ds(payload.intent, payload.options || {});
+                        });
+                    }
+                    if (message.type === "authorizeOnFile") {
+                        return authorize(message.requestId, function () {
+                            return Promise.resolve(chargebeeInstance.load3DSHandler()).then(function (threeDSHandler) {
+                                threeDSHandler.setPaymentIntent(payload.intent);
+                                return threeDSHandler.handleCardPayment();
+                            });
+                        });
+                    }
+                });
+
+                // chargebee.js is a plain script above, so it has already parsed.
+                sendToParent("ready", null, { chargebee: Boolean(window.Chargebee) });
+            })();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "investors": [
+    {
+      "label": "aicr_investorsinvestmentcommittee",
+      "icon": "🏛️",
+      "prompt": "Formal investment committee presentation covering deal summary, investment thesis, and recommendation. A thorough 20–28 slide deck per investment decision",
+      "required_slides": [
+        "Deal Summary",
+        "Investment Thesis",
+        "Company Assessment",
+        "Market Opportunity",
+        "Risk Analysis",
+        "Financial Model",
+        "Recommendation"
+      ],
+      "planning_instruction": "Integrate deal data, financial model, due diligence findings, competitive analysis, and valuation analysis. Structure the thesis around why this is a compelling risk-adjusted opportunity."
+    },
+    {
+      "label": "aicr_investorsportfolioreview",
+      "icon": "📋",
+      "prompt": "Quarterly or annual review of portfolio company performance including financial metrics, operational progress, and issues. Target 14–18 slides with automatic quarterly refresh",
+      "required_slides": [
+        "Company Overview",
+        "Financial Performance",
+        "Operational Metrics",
+        "Progress vs. Plan",
+        "Issues / Challenges",
+        "Next Priorities"
+      ],
+      "planning_instruction": "Pull portfolio company financial data, operational metrics, board minutes, and management updates. Colour-code performance vs. plan and flag companies needing active intervention."
+    },
+    {
+      "label": "aicr_investorsexitstrategy",
+      "icon": "🚪",
+      "prompt": "Exit opportunity and valuation analysis for a portfolio company including comparable transactions and exit scenarios. Typically 16–20 slides, refreshed per market update",
+      "required_slides": [
+        "Company Status Update",
+        "Market Context",
+        "Exit Options Analysis",
+        "Comparable Transactions",
+        "Valuation Scenarios",
+        "Timing Recommendation"
+      ],
+      "planning_instruction": "Integrate company financials, comparable transaction data, market analysis, and buyer universe analysis. Model multiple scenarios (strategic sale, IPO, secondary) with different timing assumptions."
+    },
+    {
+      "label": "aicr_investorsfundperformance",
+      "icon": "💰",
+      "prompt": "Fund performance update for limited partners covering returns, portfolio overview, and deployment activity. Target 12–16 slides with automatic quarterly refresh",
+      "required_slides": [
+        "Fund Summary",
+        "Performance Metrics",
+        "Return Analysis",
+        "Portfolio Overview",
+        "Deployment Activity",
+        "Outlook"
+      ],
+      "planning_instruction": "Pull fund financial data, portfolio metrics, return calculations, and market benchmarks. Present IRR, TVPI, and DPI clearly with vintage year context and peer fund comparisons."
+    }
+  ]
+}

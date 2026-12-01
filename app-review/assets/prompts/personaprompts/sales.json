@@ -1,0 +1,33 @@
+{
+  "title": "Build your first sales deck in minutes",
+  "subtitle": "Turn your pitch into a deck that closes deals",
+  "defaultPrompt": "Sales pitch for [prospect name] covering how {{company}} solves their problem ROI proof points and recommended next steps",
+  "cta": "Build my deck",
+  "microCopy": "Reps using this close 23% faster on average.",
+  "prompts": [
+    {
+      "label": "Sales Pitch",
+      "emoji": "🤝",
+      "shortPrompt": "Mid-market SaaS pitch with differentiators and case studies",
+      "fullPrompt": "Sales pitch deck for {{company}} targeting a mid-market SaaS prospect covering pain points our solution differentiators 3 customer case studies and a clear call to action"
+    },
+    {
+      "label": "QBR Report",
+      "emoji": "📊",
+      "shortPrompt": "Enterprise QBR with renewal risks and expansion opportunities",
+      "fullPrompt": "Quarterly business review from {{company}} for enterprise account covering usage trends expansion opportunities renewal risks and recommended next steps for Q4"
+    },
+    {
+      "label": "Competitive Battle Card",
+      "emoji": "⚔️",
+      "shortPrompt": "Competitor positioning with objections and how to win",
+      "fullPrompt": "{{company}} competitive battle card covering our positioning against top 3 competitors key differentiators common objections and how to win each deal"
+    },
+    {
+      "label": "Pipeline Update",
+      "emoji": "📈",
+      "shortPrompt": "Pipeline by stage deals at risk and what moves this week",
+      "fullPrompt": "{{company}} pipeline update for the weekly sales call covering pipeline value by stage new opportunities deals at risk forecast vs quota and what moves this week"
+    }
+  ]
+}

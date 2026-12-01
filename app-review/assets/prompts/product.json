@@ -1,0 +1,60 @@
+{
+  "product": [
+    {
+      "label": "aicr_productroadmap",
+      "icon": "🗺️",
+      "prompt": "Strategic product roadmap covering current state, planned features, timelines, and business rationale for stakeholder alignment. Target 14–18 slides with quarterly updates and real-time usage data",
+      "required_slides": [
+        "Current Product State",
+        "Vision & Strategy",
+        "Roadmap by Quarter (Now / Next / Later)",
+        "Business Rationale per Feature",
+        "Resource Allocation",
+        "Success Metrics"
+      ],
+      "planning_instruction": "Pull product analytics (usage, adoption), customer feedback from research, and business metrics (revenue impact). Add dependency maps, engineering effort estimates, and trade-off rationale for prioritisation decisions."
+    },
+    {
+      "label": "aicr_productfeaturerelease",
+      "icon": "🚀",
+      "prompt": "Feature release and demo presentation introducing new capabilities to internal teams, customers, or market. Includes use cases and launch plan. Keep to 10–14 slides, refreshed per release",
+      "required_slides": [
+        "Problem Statement",
+        "Feature Overview",
+        "Key Capabilities",
+        "Use Cases",
+        "Demo / Walkthrough",
+        "Launch Timeline"
+      ],
+      "planning_instruction": "Integrate product analytics, customer feedback, competitive analysis, and adoption projections. Include before/after workflow comparisons and enablement material for sales and support teams."
+    },
+    {
+      "label": "aicr_productmetricsdashboard",
+      "icon": "📊",
+      "prompt": "Real-time product metrics and KPI dashboard showing adoption, engagement, retention, and business impact. Compact 2–4 slide dashboard with automatic daily refresh",
+      "required_slides": [
+        "Active Users Trend",
+        "Feature Adoption Rates",
+        "Engagement Metrics",
+        "Retention / Churn",
+        "Revenue Impact",
+        "Issue / Bug Tracker"
+      ],
+      "planning_instruction": "Connect to product analytics platform (Amplitude, Mixpanel), financial system (revenue), and customer data. Keep it scannable—flag anomalies automatically and highlight week-over-week changes."
+    },
+    {
+      "label": "aicr_productuserresearch",
+      "icon": "🔬",
+      "prompt": "Presentation of qualitative and quantitative user research findings including customer pain points, behaviour patterns, and strategic implications. Typically 16–22 slides, refreshed per research study",
+      "required_slides": [
+        "Research Methodology",
+        "Key Findings / Themes",
+        "Customer Segments Affected",
+        "Behavioural Patterns",
+        "Opportunities Identified",
+        "Product Recommendations"
+      ],
+      "planning_instruction": "Pull research notes, customer survey data, usage analytics correlations, and competitive benchmarks. Add verbatim quotes, journey maps, and clear links between insights and recommended product changes."
+    }
+  ]
+}

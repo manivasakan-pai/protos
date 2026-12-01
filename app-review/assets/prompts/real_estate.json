@@ -1,0 +1,60 @@
+{
+  "real_estate": [
+    {
+      "label": "aicr_realestatepropertylisting",
+      "icon": "🏠",
+      "prompt": "Professional property listing presentation for buyer or investor meetings with photos, details, and market analysis. Keep to 8–12 slides with real-time MLS updates",
+      "required_slides": [
+        "Property Overview",
+        "Key Features & Amenities",
+        "Floor Plan / Layout",
+        "Comparable Properties",
+        "Pricing Rationale",
+        "Financing Options"
+      ],
+      "planning_instruction": "Pull property MLS data, comparable sales data, market analysis, and property photos/virtual tour links. Lead with the hero shot and neighbourhood context before diving into details."
+    },
+    {
+      "label": "aicr_realestateinvestorpitch",
+      "icon": "💰",
+      "prompt": "Investment property opportunity presentation including financial analysis, market opportunity, and projected returns. Target 12–16 slides",
+      "required_slides": [
+        "Property Overview",
+        "Market Analysis",
+        "Financial Projections",
+        "Investment Thesis",
+        "Risk Analysis",
+        "Expected Returns"
+      ],
+      "planning_instruction": "Integrate property financials, market data, comparable investment returns, and demographic analysis. Present cap rate, cash-on-cash return, and IRR scenarios with clear assumptions."
+    },
+    {
+      "label": "aicr_realestatecma",
+      "icon": "📊",
+      "prompt": "Detailed comparative market analysis (CMA) for pricing strategy and market positioning. Keep to 10–14 slides with monthly market data updates",
+      "required_slides": [
+        "Market Overview",
+        "Comparable Properties",
+        "Price Analysis",
+        "Market Trends",
+        "Days on Market",
+        "Pricing Recommendation"
+      ],
+      "planning_instruction": "Pull MLS comparable sales data, market statistics, economic indicators, and demographic data. Include active, pending, and sold comparables with adjustment notes."
+    },
+    {
+      "label": "aicr_realestatedevelopment",
+      "icon": "🏗️",
+      "prompt": "Development proposal and site analysis presenting development opportunity, financial feasibility, and project timeline. Typically 16–20 slides",
+      "required_slides": [
+        "Site Overview",
+        "Zoning / Regulations",
+        "Development Concept",
+        "Financial Analysis",
+        "Timeline",
+        "Risk Analysis"
+      ],
+      "planning_instruction": "Integrate site surveys, zoning documentation, development costs, financial modelling, and comparable development analysis. Address entitlement risk and community impact upfront."
+    }
+  ]
+}

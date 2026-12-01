@@ -1,0 +1,62 @@
+{
+  "leadership": [
+    {
+      "label": "aicr_leadershipboardpresentation",
+      "icon": "🏛️",
+      "prompt": "Formal board of directors presentation covering strategic progress, financial performance, key decisions, and risks. Typically 20–30 slides with monthly financial auto-refresh",
+      "required_slides": [
+        "Executive Summary",
+        "Strategic Progress vs. Plan",
+        "Financial Results",
+        "Key Metrics / KPIs",
+        "Risks & Mitigation",
+        "Decision Items"
+      ],
+      "planning_instruction": "Pull financial data (revenue, expenses, metrics), operational KPIs, and strategic roadmap milestones. Add departmental breakdowns, cohort analytics, and any board-level decision items requiring approval."
+    },
+    {
+      "label": "aicr_leadershipinvestorpitch",
+      "icon": "💰",
+      "prompt": "Investor pitch deck for fundraising, M&A discussions, or strategic partnerships. Covers company story, traction, market opportunity, and financial projections. Aim for 15–18 slides",
+      "required_slides": [
+        "Company Vision / Story",
+        "Product Overview",
+        "Market Opportunity",
+        "Traction / Metrics",
+        "Business Model",
+        "Team",
+        "Financial Projections",
+        "Use of Funds"
+      ],
+      "planning_instruction": "Integrate financial projections, usage metrics, customer testimonials, and market data. Tailor depth to audience—seed rounds need narrative, later rounds need unit economics and cohort detail."
+    },
+    {
+      "label": "aicr_leadershipallhands",
+      "icon": "🎤",
+      "prompt": "Company-wide all-hands meeting covering quarterly results, strategic direction, wins, and key announcements. Keep to 12–18 slides with monthly metric refresh",
+      "required_slides": [
+        "CEO Message",
+        "Company KPIs / Results",
+        "Strategic Highlights",
+        "Wins & Celebrations",
+        "Upcoming Priorities",
+        "Company Culture / Values"
+      ],
+      "planning_instruction": "Pull financial metrics, headcount data, product launch updates, and customer wins. Add team shoutouts, recognition moments, and links to resources or feedback forms."
+    },
+    {
+      "label": "aicr_leadershipquarterlyfinancial",
+      "icon": "📊",
+      "prompt": "Executive summary of quarterly financial performance, strategic progress, and forward outlook. For internal leadership and board communication. Target 15–18 slides with automatic monthly refresh",
+      "required_slides": [
+        "Financial Results Summary",
+        "Revenue Breakdown",
+        "Expense Analysis",
+        "Key Metrics Trending",
+        "Strategic Progress",
+        "Next Quarter Priorities"
+      ],
+      "planning_instruction": "Integrate financial system data (revenue, expenses, headcount), operational KPIs, and roadmap milestones. Add variance commentary, forecast scenarios, and department-level drill-downs."
+    }
+  ]
+}

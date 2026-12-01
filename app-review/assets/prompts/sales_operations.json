@@ -1,0 +1,60 @@
+{
+  "sales_operations": [
+    {
+      "label": "aicr_salesopstraining",
+      "icon": "🎓",
+      "prompt": "Comprehensive sales training and methodology deck covering processes, tools, and best practices for the sales team. Thorough at 18–24 slides, updated annually or per process change",
+      "required_slides": [
+        "Sales Methodology Overview",
+        "Sales Process Steps",
+        "Tools & Systems",
+        "Best Practices",
+        "Common Objections",
+        "Success Tips"
+      ],
+      "planning_instruction": "Pull sales process documentation, tool training materials, best practice examples, and sales data insights. Include real deal examples and role-play scenarios for each process stage."
+    },
+    {
+      "label": "aicr_salesopsquarterlyreview",
+      "icon": "📊",
+      "prompt": "Quarterly sales performance review covering metrics, pipeline health, and coaching recommendations. Target 16–20 slides with automatic weekly/monthly data refresh",
+      "required_slides": [
+        "Sales Summary",
+        "Rep Performance Dashboard",
+        "Pipeline Analysis",
+        "Forecast vs. Actual",
+        "Coaching Recommendations",
+        "Next Quarter Priorities"
+      ],
+      "planning_instruction": "Integrate Salesforce data, rep activity metrics, customer data, win/loss analysis, and market data. Segment by team, region, and product line for targeted coaching insights."
+    },
+    {
+      "label": "aicr_salesopsstrategy",
+      "icon": "⚙️",
+      "prompt": "Sales operations strategy and process documentation covering systems integration, automation, and operations roadmap. Target 14–18 slides, updated per major process change",
+      "required_slides": [
+        "Current Sales Process",
+        "Gaps / Improvements",
+        "Systems Architecture",
+        "Integration Roadmap",
+        "Implementation Plan",
+        "Timeline"
+      ],
+      "planning_instruction": "Pull sales process documentation, system diagrams, process metrics, and automation opportunities. Map the current tech stack and identify where manual handoffs create data loss or delays."
+    },
+    {
+      "label": "aicr_salesopsterritory",
+      "icon": "🗺️",
+      "prompt": "Territory and quota performance analysis with resource allocation recommendations. Keep to 12–16 slides with monthly data updates",
+      "required_slides": [
+        "Territory Overview",
+        "Rep Performance",
+        "Quota Analysis",
+        "Pipeline Health",
+        "Resource Opportunities",
+        "Recommendations"
+      ],
+      "planning_instruction": "Integrate territory data, rep performance metrics, customer data, market opportunity analysis, and historical trends. Include quota coverage ratios and territory-to-rep balance analysis."
+    }
+  ]
+}

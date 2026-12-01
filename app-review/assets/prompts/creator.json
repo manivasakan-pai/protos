@@ -1,0 +1,74 @@
+{
+  "creator": [
+    {
+      "label": "aicr_creatormediakit",
+      "icon": "🌟",
+      "prompt": "Personal media kit showcasing creator identity, audience demographics, content style, and brand alignment. Target 10–14 slides, refreshed quarterly or after major milestones",
+      "required_slides": [
+        "About Me / Creator Story",
+        "Content Pillars & Style",
+        "Audience Demographics & Reach",
+        "Platform Breakdown",
+        "Past Brand Collaborations",
+        "Contact & Booking Info"
+      ],
+      "planning_instruction": "Pull platform analytics, audience insights, content highlights, and brand collaboration history. Lead with what makes you unique and the community you've built—brands buy into your voice, not just your numbers."
+    },
+    {
+      "label": "aicr_creatorcampaignwrap",
+      "icon": "📊",
+      "prompt": "Post-campaign wrap report showcasing deliverables, performance metrics, and audience sentiment from a brand collaboration. Keep to 10–14 slides, delivered within one week of campaign completion",
+      "required_slides": [
+        "Campaign Overview",
+        "Content Delivered",
+        "Performance Metrics",
+        "Audience Engagement & Sentiment",
+        "Key Takeaways",
+        "Opportunities for Future Collaboration"
+      ],
+      "planning_instruction": "Integrate platform analytics, engagement data, audience comments, and conversion tracking links. Quantify everything—impressions, clicks, saves, shares—and highlight standout moments that exceeded benchmarks."
+    },
+    {
+      "label": "aicr_creatorratecard",
+      "icon": "💲",
+      "prompt": "Professional rate card and partnership packages outlining pricing, deliverable tiers, and collaboration terms. A concise 6–10 slides, updated quarterly",
+      "required_slides": [
+        "Creator Overview",
+        "Partnership Tiers & Pricing",
+        "Deliverable Specs per Tier",
+        "Add-Ons & Custom Options",
+        "Terms & Usage Rights",
+        "How to Book"
+      ],
+      "planning_instruction": "Pull current platform metrics, industry rate benchmarks, and past partnership pricing. Be transparent on usage rights and exclusivity windows—clarity upfront prevents awkward renegotiations later."
+    },
+    {
+      "label": "aicr_creatorchannelgrowth",
+      "icon": "📈",
+      "prompt": "Channel growth report tracking follower growth, reach trends, and milestone progress across platforms. Target 8–12 slides, generated monthly or quarterly",
+      "required_slides": [
+        "Growth Summary",
+        "Platform-by-Platform Breakdown",
+        "Top Performing Content",
+        "Audience Growth Trends",
+        "Milestones & Highlights",
+        "Growth Strategy & Next Steps"
+      ],
+      "planning_instruction": "Integrate analytics from all active platforms, track follower velocity, and identify viral or breakout content. Focus on growth patterns and what's driving them—use this to refine your content strategy and share with potential sponsors."
+    },
+    {
+      "label": "aicr_creatorcontentperformance",
+      "icon": "🎬",
+      "prompt": "Content performance breakdown analysing results by format—reels, long-form, stories, posts—to guide content strategy. Target 10–14 slides, reviewed monthly",
+      "required_slides": [
+        "Performance Overview",
+        "Breakdown by Format",
+        "Top Performing Pieces",
+        "Engagement Analysis",
+        "Audience Retention & Watch Time",
+        "Content Strategy Recommendations"
+      ],
+      "planning_instruction": "Pull per-format analytics including reach, engagement rate, watch time, saves, and shares. Identify which formats drive discovery vs. loyalty—short-form might grow reach while long-form deepens community."
+    }
+  ]
+}

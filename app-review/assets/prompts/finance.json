@@ -1,0 +1,60 @@
+{
+  "finance": [
+    {
+      "label": "aicr_financebudgetplanning",
+      "icon": "💵",
+      "prompt": "Annual or quarterly financial planning and budget presentation including revenue forecasts, expense allocations, and scenario analysis. Target 16–20 slides with monthly forecast updates",
+      "required_slides": [
+        "Revenue Forecast",
+        "Expense Breakdown",
+        "Headcount Plan",
+        "Capital Allocation",
+        "Scenario Analysis (Upside / Downside)",
+        "Key Assumptions"
+      ],
+      "planning_instruction": "Pull historical financial data, revenue projections from the sales pipeline, expense trends, and market assumptions. Add sensitivity tables and department-level budget drill-downs."
+    },
+    {
+      "label": "aicr_financevarianceanalysis",
+      "icon": "📉",
+      "prompt": "Monthly or quarterly variance analysis comparing actual performance to budget, with root cause analysis and corrective actions. Keep to 10–14 slides with automatic monthly refresh from accounting systems",
+      "required_slides": [
+        "Revenue vs. Plan",
+        "Expense Analysis",
+        "Variance Breakdown by Category",
+        "Root Cause Analysis",
+        "Corrective Actions",
+        "Revised Forecast"
+      ],
+      "planning_instruction": "Integrate accounting system data (actual revenue, expenses) against budgeted amounts using driver-based analysis. Highlight material variances and tie corrective actions to owners and timelines."
+    },
+    {
+      "label": "aicr_financecashflow",
+      "icon": "💸",
+      "prompt": "Forward-looking cash flow projection covering operating, investing, and financing activities. Critical for capital planning. Typically 8–12 slides with automatic weekly or bi-weekly refresh",
+      "required_slides": [
+        "Projected Cash Inflows",
+        "Projected Cash Outflows",
+        "Net Cash Flow",
+        "Cumulative Cash Position",
+        "Liquidity Runway",
+        "Capital Needs"
+      ],
+      "planning_instruction": "Pull accounting data, payment terms, payroll schedules, capex plans, and debt service obligations. Present a rolling 13-week forecast with scenario bands for best/worst case."
+    },
+    {
+      "label": "aicr_financeinvestorrelations",
+      "icon": "💰",
+      "prompt": "Financial overview for investor meetings, M&A discussions, or strategic reviews emphasising unit economics and financial trajectory. Aim for 12–16 slides, refreshed per meeting or transaction",
+      "required_slides": [
+        "Financial Summary",
+        "Unit Economics",
+        "Key Metrics (CAC / LTV / NRR)",
+        "Revenue Growth Trajectory",
+        "Path to Profitability",
+        "Valuation Analysis"
+      ],
+      "planning_instruction": "Integrate historical financial data, cohort analysis, customer metrics, and comparable company analysis. Add GAAP vs. non-GAAP reconciliations and sensitivity tables for key assumptions."
+    }
+  ]
+}

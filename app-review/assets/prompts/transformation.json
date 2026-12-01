@@ -1,0 +1,63 @@
+{
+  "transformation": [
+    {
+      "label": "aicr_transformationroadmap",
+      "icon": "🔄",
+      "prompt": "Organisational transformation roadmap covering vision, phased plan, stakeholder impacts, and change management strategy. Comprehensive at 18–24 slides with bi-weekly updates during execution",
+      "required_slides": [
+        "Transformation Vision",
+        "Current State Assessment",
+        "Future State Design",
+        "Phased Roadmap",
+        "Stakeholder Impact Analysis",
+        "Change Management Plan",
+        "Success Metrics"
+      ],
+      "planning_instruction": "Integrate current process documentation, stakeholder interviews, benchmarking data, and change readiness surveys. Communicate the 'why' before the 'what'—transformation fails without emotional buy-in."
+    },
+    {
+      "label": "aicr_transformationdigital",
+      "icon": "💻",
+      "prompt": "Digital transformation strategy covering technology assessment, modernisation plan, and business impact. Target 16–20 slides",
+      "required_slides": [
+        "Current Technology Landscape",
+        "Digital Maturity Assessment",
+        "Target Architecture",
+        "Transformation Initiatives",
+        "Investment & ROI",
+        "Implementation Timeline",
+        "Risk & Change Management"
+      ],
+      "planning_instruction": "Pull technology audit results, vendor assessments, cost-benefit analysis, and digital maturity benchmarks. Prioritise initiatives by business impact and implementation complexity."
+    },
+    {
+      "label": "aicr_transformationchangemanagement",
+      "icon": "👥",
+      "prompt": "Change management plan covering stakeholder engagement, communication strategy, training, and adoption metrics. Keep to 12–16 slides",
+      "required_slides": [
+        "Change Overview & Rationale",
+        "Stakeholder Map",
+        "Impact Assessment",
+        "Communication Plan",
+        "Training & Enablement",
+        "Adoption Metrics",
+        "Timeline & Milestones"
+      ],
+      "planning_instruction": "Integrate stakeholder analysis, change impact assessment, communication templates, and training plans. Address resistance proactively—identify who loses something in the change and design specific support."
+    },
+    {
+      "label": "aicr_transformationprogressreview",
+      "icon": "📋",
+      "prompt": "Transformation progress review covering milestone achievement, adoption metrics, and course corrections. Concise at 10–14 slides with automatic monthly refresh",
+      "required_slides": [
+        "Programme Status Overview",
+        "Milestone Achievement",
+        "Adoption & Engagement Metrics",
+        "Issues & Blockers",
+        "Course Corrections",
+        "Next Phase Preview"
+      ],
+      "planning_instruction": "Pull programme management data, adoption metrics, stakeholder feedback, and financial tracking. Use traffic-light status and focus leadership attention on items needing decisions, not items on track."
+    }
+  ]
+}

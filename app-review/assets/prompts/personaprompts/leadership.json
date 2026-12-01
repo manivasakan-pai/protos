@@ -1,0 +1,33 @@
+{
+  "title": "Build your first executive presentation in minutes",
+  "subtitle": "Turn your strategy into a deck that drives alignment",
+  "defaultPrompt": "Board update for {{company}} covering Q3 performance and 2026 priorities for my leadership team",
+  "cta": "Build my deck",
+  "microCopy": "Ready in under 60 seconds. No design skills needed.",
+  "prompts": [
+    {
+      "label": "Board Update",
+      "emoji": "🏛️",
+      "shortPrompt": "Q4 revenue performance and 2026 strategic priorities",
+      "fullPrompt": "Board update for {{company}} for Q4 covering revenue performance vs target OKR progress and 2026 strategic priorities for a 10-person executive team"
+    },
+    {
+      "label": "OKR Review",
+      "emoji": "🎯",
+      "shortPrompt": "Q3 OKR progress with risks and recommended actions",
+      "fullPrompt": "{{company}} OKR review for Q3 covering progress against company objectives key results by team risks to delivery and recommended actions to close the gap before year end"
+    },
+    {
+      "label": "Company All-Hands",
+      "emoji": "📣",
+      "shortPrompt": "Q3 results team milestones and 6-month priorities",
+      "fullPrompt": "Company all-hands for {{company}} covering Q3 business results team milestones product direction and priorities for the next 6 months"
+    },
+    {
+      "label": "Strategy Offsite",
+      "emoji": "🧭",
+      "shortPrompt": "Annual strategy offsite with priorities and big bets",
+      "fullPrompt": "{{company}} leadership offsite presentation covering the year in review market shifts 3 strategic priorities for next year big bets with owners and the decisions the team must make this week"
+    }
+  ]
+}

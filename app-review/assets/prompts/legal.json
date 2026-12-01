@@ -1,0 +1,320 @@
+{
+  "legal": [
+    {
+      "label": "aicr_legalcomplianceframework",
+      "icon": "⚖️",
+      "prompt": "Compliance training presentation on data privacy obligations",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Why Data Privacy Matters",
+        "Key Regulations (GDPR/CCPA/etc.)",
+        "Company Privacy Policy Overview",
+        "Data Handling & Access Rules",
+        "Breach & Incident Protocol",
+        "Employee Responsibilities",
+        "Consequences of Non-Compliance",
+        "Next Steps / Certification"
+      ],
+      "planning_instruction": "Auto-include jurisdiction-specific rules, consent requirements, and data retention matrix if context exists."
+    },
+    {
+      "label": "aicr_legalcontractstrategy",
+      "icon": "📋",
+      "prompt": "Annual risk assessment review for internal legal teams",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Assessment Scope",
+        "Risk Scoring Method",
+        "Top Legal Risks",
+        "Mitigation & Controls",
+        "Open Issues & Owners",
+        "Next Year Priorities",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add heatmap, regulatory outlook slide, and risk trend vs last year."
+    },
+    {
+      "label": "aicr_legalipstrategy",
+      "icon": "🧾",
+      "prompt": "Policy rollout session for updated vendor contracts",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Why Policy Change",
+        "What’s New in Vendor Terms",
+        "Risk & Liability Adjustments",
+        "Compliance Checklist",
+        "Rollout & Enforcement Plan",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-include contract clause diff table and required action timeline for stakeholders."
+    },
+    {
+      "label": "aicr_legallegaloperations",
+      "icon": "💡",
+      "prompt": "Intellectual property strategy presentation for leadership alignment",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Current IP Portfolio",
+        "IP Protection Priorities",
+        "Patent / Trademark Roadmap",
+        "Competitive IP Landscape",
+        "Licensing & Monetization Options",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add geographic filing plan, renewal calendar, and threat map if relevant."
+    },
+    {
+      "label": "aicr_legalriskassessment",
+      "icon": "🏦",
+      "prompt": "Regulatory readiness briefing for new fintech compliance rules",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "New Regulation Summary",
+        "Impact on Business Model",
+        "Gaps vs Requirements",
+        "Remediation Plan",
+        "Compliance Timeline",
+        "Owner Assignments",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add regulator FAQs, audit log requirements, and reporting templates."
+    },
+    {
+      "label": "aicr_legaldataprivacyframework",
+      "icon": "📑",
+      "prompt": "Legal audit summary for board reporting preparation",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Audit Scope & Method",
+        "Findings by Category",
+        "Critical Issues",
+        "Remediation Status",
+        "Governance & Oversight",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-append supporting evidence list and open issue tracker."
+    },
+    {
+      "label": "aicr_legalregulatoryupdate",
+      "icon": "🧠",
+      "prompt": "Ethics and conduct workshop for people managers",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Why Ethics Matters",
+        "Code of Conduct Overview",
+        "Case Scenarios",
+        "Manager Responsibilities",
+        "Reporting & Whistleblower Process",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add anonymous reporting channels, escalation tree, and quick-reference guidelines."
+    },
+    {
+      "label": "aicr_legallegalbudgetproposal",
+      "icon": "⚔️",
+      "prompt": "Litigation status review for active dispute portfolio",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Case Inventory Overview",
+        "Risk & Cost Exposure",
+        "Recent Case Developments",
+        "Settlement / Defense Strategy",
+        "Next Court Milestones",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-build severity scale, outside counsel status, and expense-to-date chart."
+    },
+    {
+      "label": "aicr_legalcontractmanagementsystem",
+      "icon": "🔒",
+      "prompt": "Data protection impact assessment for product feature launch",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Feature Overview",
+        "Data Types Processed",
+        "Risk Assessment",
+        "Privacy by Design Controls",
+        "Residual Risk & Approval",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-insert DPIA template fields and controller vs processor responsibility matrix."
+    },
+    {
+      "label": "aicr_legallitigationstrategy",
+      "icon": "🗣️",
+      "prompt": "Whistleblower process overview for organizational transparency initiative",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Why Whistleblower Protection",
+        "Channels & Eligibility",
+        "Confidentiality Rules",
+        "Investigation Workflow",
+        "Legal Protections",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add escalation flowchart and FAQ appendix."
+    },
+    {
+      "label": "aicr_legalegaltrainingprogram",
+      "icon": "🧾",
+      "prompt": "Contract renewal summary",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Renewal Pipeline",
+        "Key Contracts Expiring",
+        "Risk & Value Score",
+        "Renegotiation Strategy",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add counterparty history, priority matrix, and clause change tracker."
+    },
+    {
+      "label": "aicr_legalcomplianceauditreport",
+      "icon": "✅",
+      "prompt": "Compliance checklist review",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Checklist Scope",
+        "Pass / Fail Summary",
+        "High-Risk Gaps",
+        "Action Plan",
+        "Next Review Date"
+      ],
+      "planning_instruction": "Auto-add ownership mapping and remediation ETA table."
+    },
+    {
+      "label": "aicr_legallegaltechnologyevaluation",
+      "icon": "📋",
+      "prompt": "Policy draft discussion",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Policy Purpose",
+        "Scope & Applicability",
+        "Key Clauses",
+        "Points for Discussion",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-insert mark-up vs previous version and external compliance references."
+    },
+    {
+      "label": "aicr_legalpolicydevelopment",
+      "icon": "⚖️",
+      "prompt": "Legal training session",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Training Objective",
+        "Legal Topic Overview",
+        "Do’s & Don’ts",
+        "Case Study Examples",
+        "Assessment & Certification",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add quiz placeholders, handouts, and regulatory references."
+    },
+    {
+      "label": "aicr_legallegalmetricsdashboard",
+      "icon": "💡",
+      "prompt": "IP filing update",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Filing Inventory",
+        "Jurisdiction Status",
+        "Office Actions / Issues",
+        "Renewal & Maintenance",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-attach WIPO timeline, fee table, and risk of lapse report."
+    },
+    {
+      "label": "aicr_legalvendorlegalassessment",
+      "icon": "⚔️",
+      "prompt": "Case progress review",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Case Summary",
+        "Recent Activity",
+        "Upcoming Hearings",
+        "Legal Strategy",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add spend to date, settlement likelihood, and counsel notes."
+    },
+    {
+      "label": "aicr_legalmalegalframework",
+      "icon": "📊",
+      "prompt": "Contract risk matrix",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Risk Dimensions",
+        "Contract Grouping",
+        "High-Risk Contracts",
+        "Mitigation Options",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-generate color-coded matrix and renewal timing overlay."
+    },
+    {
+      "label": "aicr_legalemploymentlawupdate",
+      "icon": "🪪",
+      "prompt": "Licensing agreement overview",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Agreement Scope",
+        "Licensed Assets",
+        "Rights & Restrictions",
+        "Pricing / Royalties",
+        "Termination & Renewal",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-build license region matrix and usage compliance checklist."
+    },
+    {
+      "label": "aicr_legallegalprocessoptimization",
+      "icon": "🏛️",
+      "prompt": "Regulatory update session",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "New Regulations Snapshot",
+        "Business Impact",
+        "Required Adjustments",
+        "Compliance Timeline",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-embed rule summary tables and stakeholder responsibility list."
+    },
+    {
+      "label": "aicr_legalintellectualpropertyaudit",
+      "icon": "🧠",
+      "prompt": "Law change implications",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Law Change Summary",
+        "Affected Operations",
+        "Risk & Cost Impact",
+        "Remediation Plan",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add legal interpretation notes and enforcement timeline."
+    }
+  ]
+}

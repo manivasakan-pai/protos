@@ -1,0 +1,60 @@
+{
+  "learning_and_development": [
+    {
+      "label": "aicr_learninglessonpresentation",
+      "icon": "📚",
+      "prompt": "Daily lesson presentation covering learning objectives, content, examples, and interactive activities. Flexible at 12–20 slides, refreshed per lesson update",
+      "required_slides": [
+        "Learning Objectives",
+        "Content Overview",
+        "Key Concepts",
+        "Examples / Case Studies",
+        "Interactive Activities",
+        "Summary"
+      ],
+      "planning_instruction": "Pull course curriculum, student learning data, textbook references, and multimedia content. Design for engagement—alternate between instruction and interaction every 3–4 slides."
+    },
+    {
+      "label": "aicr_learningcourseoverview",
+      "icon": "📖",
+      "prompt": "Comprehensive course overview and syllabus including objectives, requirements, grading, and expectations. Keep to 10–14 slides, updated annually",
+      "required_slides": [
+        "Course Overview",
+        "Learning Objectives",
+        "Course Requirements",
+        "Grading Criteria",
+        "Course Policies",
+        "Resources"
+      ],
+      "planning_instruction": "Integrate course curriculum, grading rubrics, institutional policies, and course schedule. Set expectations clearly upfront—ambiguity here causes problems all semester."
+    },
+    {
+      "label": "aicr_learningresearchfindings",
+      "icon": "🎓",
+      "prompt": "Research findings or thesis defence presentation including methodology, findings, and conclusions. Thorough at 18–24 slides",
+      "required_slides": [
+        "Research Question",
+        "Literature Review",
+        "Methodology",
+        "Results / Findings",
+        "Analysis",
+        "Conclusion / Implications"
+      ],
+      "planning_instruction": "Pull research data, citations, graphs/charts, statistical analysis, and literature references. Anticipate committee questions and prepare appendix slides for deep-dive topics."
+    },
+    {
+      "label": "aicr_learningworkshop",
+      "icon": "🛠️",
+      "prompt": "Interactive workshop presentation for professional development, training, or educational events. Target 14–18 slides, iterated per training session",
+      "required_slides": [
+        "Workshop Overview",
+        "Learning Objectives",
+        "Key Concepts",
+        "Interactive Activities",
+        "Case Studies",
+        "Resources / References"
+      ],
+      "planning_instruction": "Pull training materials, participant data, learning resources, and outcome metrics. Build in hands-on exercises—adults retain 75% of what they practise vs. 5% of what they hear in a lecture."
+    }
+  ]
+}

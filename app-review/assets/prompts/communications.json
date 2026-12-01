@@ -1,0 +1,60 @@
+{
+  "communications": [
+    {
+      "label": "aicr_communicationspressrelease",
+      "icon": "📰",
+      "prompt": "Visually enhanced press release for company announcements including funding, partnerships, or product news. A focused 1–3 slide visual release",
+      "required_slides": [
+        "Announcement Headline",
+        "Key Details",
+        "Quote from Leadership",
+        "Background on Company",
+        "Media Contact",
+        "Assets / Links"
+      ],
+      "planning_instruction": "Pull news details, company metrics, leadership quotes, and media coverage tracking. Keep visuals bold and headline-scannable—journalists skim, not read."
+    },
+    {
+      "label": "aicr_communicationsinvestorrelations",
+      "icon": "💰",
+      "prompt": "Formal investor presentation for earnings calls, investor conferences, or major announcements. A comprehensive 24–32 slide deck refreshed per earnings cycle or event",
+      "required_slides": [
+        "Financial Summary",
+        "Key Metrics",
+        "Strategic Progress",
+        "Guidance / Outlook",
+        "Q&A Framework",
+        "Appendix"
+      ],
+      "planning_instruction": "Integrate financial results, operational metrics, strategic updates, and investor FAQs. Include safe harbour statements and ensure all forward-looking statements are clearly marked."
+    },
+    {
+      "label": "aicr_communicationsmediakit",
+      "icon": "📢",
+      "prompt": "Comprehensive media kit for journalists and media partners with company background, key facts, and contact information. Target 12–16 slides, refreshed annually or per major announcement",
+      "required_slides": [
+        "Company Story",
+        "Key Facts / Metrics",
+        "Founding Team Bios",
+        "Product Overview",
+        "Awards / Recognition",
+        "Media Contact"
+      ],
+      "planning_instruction": "Pull company history, achievement milestones, team information, product details, and award documentation. Include downloadable high-res assets and approved executive headshots."
+    },
+    {
+      "label": "aicr_communicationscorporateannouncement",
+      "icon": "📣",
+      "prompt": "Formal corporate announcement for internal and external stakeholders covering significant company news. Keep to 8–12 slides, created per announcement",
+      "required_slides": [
+        "Announcement Summary",
+        "Background / Context",
+        "Impact on Stakeholders",
+        "Next Steps",
+        "FAQ",
+        "Contact for Questions"
+      ],
+      "planning_instruction": "Integrate announcement details, stakeholder analysis, implementation plan, and FAQ compiled from employee questions. Prepare separate internal and external versions if needed."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Build your first legal presentation in minutes",
+  "subtitle": "The update that gets read, not filed away.",
+  "defaultPrompt": "{{company}} compliance update for leadership covering regulatory changes impact assessment action items and implementation timeline",
+  "cta": "Build my deck",
+  "microCopy": "Complex topics made clear.",
+  "prompts": [
+    {
+      "label": "Compliance Update",
+      "emoji": "⚖️",
+      "shortPrompt": "Regulatory changes with business impact and required actions",
+      "fullPrompt": "{{company}} quarterly compliance update for the leadership team covering 3 new regulatory changes business impact assessment required actions ownership and implementation timeline"
+    },
+    {
+      "label": "Risk Assessment",
+      "emoji": "🛡️",
+      "shortPrompt": "Top legal risks with mitigations and recommended actions",
+      "fullPrompt": "{{company}} risk assessment presentation covering top 5 legal and regulatory risks probability and impact scoring current mitigations gaps and recommended actions for the board"
+    },
+    {
+      "label": "Policy Rollout",
+      "emoji": "📋",
+      "shortPrompt": "New policy rollout with effective date for employees",
+      "fullPrompt": "{{company}} new policy rollout presentation for all employees covering why the policy is changing what is changing effective date how it affects their work and how to ask questions"
+    },
+    {
+      "label": "Contract Playbook",
+      "emoji": "📝",
+      "shortPrompt": "Standard contract terms negotiation limits and escalation",
+      "fullPrompt": "{{company}} contract playbook presentation for the sales team covering standard terms what can be negotiated fallback positions red lines and when to escalate to legal"
+    }
+  ]
+}

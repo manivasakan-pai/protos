@@ -1,0 +1,60 @@
+{
+  "consulting": [
+    {
+      "label": "aicr_consultingclientpitch",
+      "icon": "🎯",
+      "prompt": "Formal pitch to a prospective client presenting problem understanding, proposed approach, and engagement terms. Target 14–18 slides, iterated per pitch",
+      "required_slides": [
+        "Executive Summary",
+        "Problem Statement",
+        "Proposed Approach / Methodology",
+        "Expected Outcomes",
+        "Timeline & Team",
+        "Investment"
+      ],
+      "planning_instruction": "Pull client research, industry benchmarks, relevant case studies, engagement scope, and pricing model. Demonstrate deep understanding of the client's world before presenting the methodology."
+    },
+    {
+      "label": "aicr_consultingfindings",
+      "icon": "🔍",
+      "prompt": "Project findings and strategic recommendations presentation to client leadership. Substantial at 20–28 slides, delivered per project milestone",
+      "required_slides": [
+        "Executive Summary",
+        "Research Methodology",
+        "Key Findings",
+        "Analysis & Insights",
+        "Strategic Recommendations",
+        "Implementation Roadmap"
+      ],
+      "planning_instruction": "Integrate research findings, data analysis, client interviews, competitive benchmarking, and financial analysis. Structure insights as a narrative that builds to recommendations—don't just list findings."
+    },
+    {
+      "label": "aicr_consultingimplementation",
+      "icon": "🗺️",
+      "prompt": "Detailed implementation roadmap for executing recommendations including phasing, organisational changes, and success metrics. Aim for 18–24 slides with bi-weekly updates during implementation",
+      "required_slides": [
+        "Implementation Vision",
+        "Phased Roadmap",
+        "Organisational Impacts",
+        "Change Management Plan",
+        "Success Metrics",
+        "Risks & Mitigation"
+      ],
+      "planning_instruction": "Pull project recommendations, organisational structure data, stakeholder analysis, and change impact assessment. Assign clear owners per workstream and build in checkpoints for course correction."
+    },
+    {
+      "label": "aicr_consultingcasestudyroi",
+      "icon": "🏆",
+      "prompt": "Completed project results and ROI impact presentation for business development and thought leadership. Keep to 12–16 slides",
+      "required_slides": [
+        "Client Profile",
+        "Challenge / Opportunity",
+        "Approach & Execution",
+        "Results Achieved",
+        "ROI Impact",
+        "Key Learnings"
+      ],
+      "planning_instruction": "Integrate project metrics, client results data, ROI calculations, client testimonials, and industry comparisons. Get client sign-off on any publicly shared data points."
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+[
+  {
+    "label": "aicr_teacherlessonplan",
+    "icon": "🪸",
+    "prompt": "Lecture on coral reef ecology for undergraduates",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "What Are Coral Reefs?",
+      "Types of Coral Reefs",
+      "Reef Ecosystem & Biodiversity",
+      "Symbiosis & Food Webs",
+      "Threats to Coral Reefs",
+      "Conservation Efforts",
+      "Key Takeaways",
+      "Q&A"
+    ],
+    "planning_instruction": "Auto-add diagram placeholders, case study examples, and glossary if content includes scientific terms."
+  },
+  {
+    "label": "aicr_teachercurriculumframework",
+    "icon": "🏭",
+    "prompt": "Classroom presentation on the industrial revolution timeline",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "What Was the Industrial Revolution?",
+      "Key Phases & Dates",
+      "Major Inventions",
+      "Impact on Society & Economy",
+      "Important Figures",
+      "Long-Term Effects",
+      "Conclusion",
+      "Q&A"
+    ],
+    "planning_instruction": "Auto-add maps, invention images, and comparison tables if data is provided."
+  },
+  {
+    "label": "aicr_teacherclassroommanagementstrategy",
+    "icon": "📚",
+    "prompt": "Lesson plan overview for next academic term",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Term Objectives",
+      "Weekly Breakdown",
+      "Core Topics & Readings",
+      "Assignments & Assessments",
+      "Class Participation Method",
+      "Grading Policy",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add editable calendar, resource list, and learning outcome checklists."
+  },
+  {
+    "label": "aicr_teacherparentcommunicationplan",
+    "icon": "✍️",
+    "prompt": "Workshop on creative writing for high school students",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "What Is Creative Writing?",
+      "Story Elements",
+      "Writing Techniques",
+      "Example Breakdown",
+      "Writing Exercise",
+      "Sharing & Feedback",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add sample prompts and template worksheets for writing activities."
+  },
+  {
+    "label": "aicr_teacherassessmentstrategy",
+    "icon": "🏫",
+    "prompt": "Curriculum review meeting for departmental faculty discussion",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Current Curriculum Summary",
+      "Strengths & Gaps",
+      "Alignment with Learning Outcomes",
+      "Proposed Changes",
+      "Next Review Milestones",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add skill matrix, accreditation requirement mapping, and student feedback summary."
+  },
+  {
+    "label": "aicr_teacherstudentprogressreport",
+    "icon": "🧠",
+    "prompt": "Research colloquium presentation on learning behavior analysis",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Research Objective",
+      "Methodology",
+      "Key Findings",
+      "Behavioral Patterns",
+      "Implications for Teaching",
+      "Next Research Steps",
+      "Q&A"
+    ],
+    "planning_instruction": "Auto-add data charts, citations, and academic reference pages."
+  },
+  {
+    "label": "aicr_teacherlearningobjectivesframework",
+    "icon": "🎓",
+    "prompt": "Orientation presentation for new semester student intake",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Welcome Message",
+      "Course Structure",
+      "Classroom Rules & Expectations",
+      "Tools & Platforms Used",
+      "Key Contacts",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add QR codes for resources and onboarding checklist if available."
+  },
+  {
+    "label": "aicr_teacherdifferentiatedinstruction",
+    "icon": "💻",
+    "prompt": "Seminar on integrating technology into classroom learning",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Why EdTech Matters",
+      "Types of Classroom Technologies",
+      "Benefits & Challenges",
+      "Case Study Examples",
+      "Implementation Strategy",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add tool comparison tables and real-school implementation frameworks."
+  },
+  {
+    "label": "aicr_teachertechnologyintegrationplan",
+    "icon": "📊",
+    "prompt": "Assessment results review for academic performance improvement",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Assessment Overview",
+      "Student Performance Breakdown",
+      "Top & Low-Scoring Areas",
+      "Root Cause Analysis",
+      "Intervention Plan",
+      "Next Evaluation Date"
+    ],
+    "planning_instruction": "Auto-include class average comparison, heatmaps, and student support matrix."
+  },
+  {
+    "label": "aicr_teacherclassroomenvironmentdesign",
+    "icon": "🤝",
+    "prompt": "Teacher training session on inclusive pedagogy techniques",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "What Is Inclusive Pedagogy?",
+      "Barriers to Learning",
+      "Strategies & Techniques",
+      "Case Scenarios",
+      "Tools & Resources",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add accessibility framework, student personas, and grading fairness guidelines."
+  },
+  {
+    "label": "aicr_teacherstudentengagementstrategy",
+    "icon": "📚",
+    "prompt": "Lesson recap summary",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Lesson Objectives",
+      "Key Takeaways",
+      "What Was Learned",
+      "Remaining Doubts",
+      "Next Lesson Preview"
+    ],
+    "planning_instruction": "Auto-add recap quiz, visual summary, and assignment reminder if present."
+  },
+  {
+    "label": "aicr_teacherprofessionaldevelopmentplan",
+    "icon": "✏️",
+    "prompt": "Exam preparation tips",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Study Strategy",
+      "Topic Weightage",
+      "Practice Techniques",
+      "Common Mistakes",
+      "Time Management Tips",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add flashcard prompts, revision timeline, and mock test suggestions."
+  },
+  {
+    "label": "aicr_teachercurriculummapping",
+    "icon": "🧠",
+    "prompt": "Student progress update",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Overall Class Progress",
+      "Assessment Snapshot",
+      "Skill Development Status",
+      "Areas of Concern",
+      "Planned Support Actions",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-insert graphs and individualized learning plan placeholders."
+  },
+  {
+    "label": "aicr_teacherstudentbehaviorplan",
+    "icon": "🪞",
+    "prompt": "Teaching method reflection",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "What Was Tried",
+      "What Worked",
+      "What Didn’t Work",
+      "Student Feedback",
+      "Adjustments for Next Term",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add observation checklist and outcome vs expectation table."
+  },
+  {
+    "label": "aicr_teacherlearningstandardsalignment",
+    "icon": "🏫",
+    "prompt": "Classroom management review",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Current Classroom Environment",
+      "Discipline & Engagement Issues",
+      "Root Causes",
+      "Solution Options",
+      "Implementation Plan",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add class engagement charts and behavior tracking logs."
+  },
+  {
+    "label": "aicr_teacherparentteacherconference",
+    "icon": "📊",
+    "prompt": "Assessment design workshop",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Assessment Types",
+      "Design Criteria",
+      "Evaluation Rubrics",
+      "Examples & Pitfalls",
+      "Workshop Activity",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add rubric templates and Bloom's taxonomy guide."
+  },
+  {
+    "label": "aicr_teacherspecialneedssupportplan",
+    "icon": "💬",
+    "prompt": "Peer teaching insights",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "What Is Peer Teaching?",
+      "Benefits & Challenges",
+      "Classroom Examples",
+      "Teacher Reflection",
+      "Integration Plan",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-insert testimonial quotes, engagement charts, and lesson handoff model."
+  },
+  {
+    "label": "aicr_teacherhomeworkpolicy",
+    "icon": "🚌",
+    "prompt": "Field trip planning",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Purpose of Trip",
+      "Location & Schedule",
+      "Student Guidelines",
+      "Risk & Safety Plan",
+      "Learning Outcomes",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add permission checklist, transport plan, and parent notification notes."
+  },
+  {
+    "label": "aicr_teacherfieldtripproposal",
+    "icon": "🗂️",
+    "prompt": "Syllabus outline overview",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Course Objectives",
+      "Topic Breakdown",
+      "Assignment & Exam Schedule",
+      "Required Resources",
+      "Important Policies",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-build printable schedule and reading list section."
+  },
+  {
+    "label": "aicr_teacherliteracyprogram",
+    "icon": "💡",
+    "prompt": "Student feedback summary",
+    "required_slides": [
+      "Introduction",
+      "Agenda",
+      "Survey Method",
+      "Feedback Themes",
+      "Positive Highlights",
+      "Areas of Improvement",
+      "Action Plan",
+      "Next Steps"
+    ],
+    "planning_instruction": "Auto-add word cloud, rating charts, and sentiment tag lists."
+  }
+]

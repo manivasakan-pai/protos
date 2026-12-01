@@ -1,0 +1,60 @@
+{
+  "sales": [
+    {
+      "label": "aicr_salespitchdeck",
+      "icon": "🎯",
+      "prompt": "Core sales pitch deck for prospecting, discovery, and deal qualification. Introduces product value and handles objections. Best at 12–15 slides, refreshed in real-time before each call",
+      "required_slides": [
+        "Company Overview",
+        "Customer Problem",
+        "Solution Overview",
+        "ROI / Value Proposition",
+        "Case Study / Social Proof",
+        "Call to Action"
+      ],
+      "planning_instruction": "Pull CRM data including prospect company info, conversation history, and industry benchmarks. Personalise the value prop and case studies to the prospect's vertical and pain points."
+    },
+    {
+      "label": "aicr_salesproposalquote",
+      "icon": "📝",
+      "prompt": "Formal proposal and quote deck presenting contract terms, pricing, implementation timeline, and next steps. Used to advance deals after discovery. Typically 10–12 slides, refreshed per deal cycle",
+      "required_slides": [
+        "Executive Summary",
+        "Proposed Solution",
+        "Implementation Plan",
+        "Pricing & Terms",
+        "ROI Projection",
+        "Success Metrics"
+      ],
+      "planning_instruction": "Integrate pricing tables, implementation timelines, and customer-specific ROI calculations from CRM. Add security/compliance appendices and architecture slides for enterprise deals."
+    },
+    {
+      "label": "aicr_salesqbr",
+      "icon": "📋",
+      "prompt": "Executive-level quarterly business review for existing customers covering performance, metrics, renewal and expansion opportunities. Aim for 15–18 slides with auto-refresh from data sources every 90 days",
+      "required_slides": [
+        "Account Performance",
+        "KPI Dashboard",
+        "Wins / Achievements",
+        "Challenges / Roadblocks",
+        "Expansion Opportunities",
+        "Next Quarter Plan"
+      ],
+      "planning_instruction": "Pull usage data, revenue impact, and product adoption metrics from the platform or Salesforce. Add health scores, stakeholder map, and commercial model options for expansion."
+    },
+    {
+      "label": "aicr_saleswinloss",
+      "icon": "🔍",
+      "prompt": "Internal win/loss analysis for the sales team, examining why deals were won or lost, competitive positioning, and coaching patterns. Keep to 8–10 slides, refreshed weekly or after major deals",
+      "required_slides": [
+        "Deal Summary",
+        "Win / Loss Reason",
+        "Competitor Analysis",
+        "Deal Process Timeline",
+        "Lessons Learned",
+        "Team Coaching"
+      ],
+      "planning_instruction": "Integrate CRM deal data, competitor intelligence, call notes, and email summaries. Add pricing sensitivity analysis, procurement blockers, and buying committee archetypes."
+    }
+  ]
+}

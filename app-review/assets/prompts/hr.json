@@ -1,0 +1,60 @@
+{
+  "hr": [
+    {
+      "label": "aicr_hrtalentacquisition",
+      "icon": "👥",
+      "prompt": "Annual or quarterly talent acquisition and hiring plan covering headcount projections, hiring timeline, and compensation strategy. Target 12–16 slides with quarterly updates",
+      "required_slides": [
+        "Headcount Plan by Department",
+        "Open Requisitions",
+        "Hiring Timeline",
+        "Compensation Benchmarks",
+        "Recruitment Strategy",
+        "Cost Projection"
+      ],
+      "planning_instruction": "Pull current headcount, salary data, market benchmarks, open requisition status, and offer acceptance rates. Add diversity metrics, recruiter capacity, and time-to-fill trends by role type."
+    },
+    {
+      "label": "aicr_hrlearningdevelopment",
+      "icon": "🎓",
+      "prompt": "Proposal for learning and development programs, training initiatives, or leadership coaching including ROI and implementation plan. Typically 10–14 slides",
+      "required_slides": [
+        "Program Overview",
+        "Learning Objectives",
+        "Target Audience",
+        "Content Outline",
+        "Timeline & Delivery",
+        "Cost & ROI"
+      ],
+      "planning_instruction": "Integrate employee skill gap analysis, engagement survey results, performance review data, and benchmarked training costs. Link programs to business outcomes and retention metrics."
+    },
+    {
+      "label": "aicr_hrorgstructure",
+      "icon": "🏢",
+      "prompt": "Organisation structure and succession planning presentation covering roles, reporting relationships, and development plans. Target 12–16 slides, updated annually or per restructuring",
+      "required_slides": [
+        "Current Org Structure",
+        "Key Role Descriptions",
+        "Succession Pipeline",
+        "Development Plans",
+        "External Hiring Needs",
+        "Timeline"
+      ],
+      "planning_instruction": "Pull current org chart data, performance ratings, retention risk scores, and role descriptions. Include anonymised talent grids and contingency plans for critical roles with single points of failure."
+    },
+    {
+      "label": "aicr_hrculturevalues",
+      "icon": "🌟",
+      "prompt": "Internal presentation reinforcing company culture, values, and behavioural expectations for employee alignment and engagement. Aim for 14–18 slides, refreshed annually or per culture evolution",
+      "required_slides": [
+        "Company Mission / Vision",
+        "Core Values",
+        "Culture Pillars",
+        "Behavioural Expectations",
+        "Cultural Initiatives",
+        "Employee Stories"
+      ],
+      "planning_instruction": "Integrate employee engagement survey results, employee testimonials, cultural event data, and alignment metrics. Feature real employee stories and keep the tone authentic—avoid corporate boilerplate."
+    }
+  ]
+}

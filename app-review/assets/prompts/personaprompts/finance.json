@@ -1,0 +1,33 @@
+{
+  "title": "Build your first finance presentation in minutes",
+  "subtitle": "From model to presentation in under a minute",
+  "defaultPrompt": "{{company}} investor update for Q3 covering revenue growth burn rate key milestones achieved and outlook for the next two quarters",
+  "cta": "Build my deck",
+  "microCopy": "Numbers that tell the right story.",
+  "prompts": [
+    {
+      "label": "Investor Update",
+      "emoji": "💰",
+      "shortPrompt": "Q3 ARR growth burn rate and runway update",
+      "fullPrompt": "{{company}} Q3 investor update covering ARR growth gross margin improvement burn rate cash runway top 3 milestones achieved and outlook for Q4 and FY2026"
+    },
+    {
+      "label": "Budget Review",
+      "emoji": "📑",
+      "shortPrompt": "Annual budget variance analysis and FY2026 proposal",
+      "fullPrompt": "{{company}} annual budget review for department heads covering FY2025 actuals vs budget variance analysis key drivers and FY2026 budget proposal by department"
+    },
+    {
+      "label": "Board Report",
+      "emoji": "🏛️",
+      "shortPrompt": "YTD performance with risks and board decisions required",
+      "fullPrompt": "{{company}} board report covering financial performance YTD vs plan cash position key business metrics risks and opportunities and decisions required from the board"
+    },
+    {
+      "label": "Fundraising Deck",
+      "emoji": "📈",
+      "shortPrompt": "Series B raise with metrics use of funds and milestones",
+      "fullPrompt": "{{company}} Series B fundraising deck for investors covering traction and key metrics market opportunity business model unit economics use of funds and milestones for the next 18 months"
+    }
+  ]
+}

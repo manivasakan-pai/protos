@@ -1,0 +1,332 @@
+{
+  "investor": [
+    {
+      "label": "aicr_investorprompt1",
+      "icon": "💼",
+      "prompt": "Quarterly LP update presentation on fund performance metrics",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Fund Overview & Strategy",
+        "Quarter Highlights",
+        "Portfolio Performance Summary",
+        "Capital Deployment & Dry Powder",
+        "Return Metrics (IRR / TVPI / DPI)",
+        "Key Risks & Watchlist",
+        "Next Quarter Outlook",
+        "Q&A"
+      ],
+      "planning_instruction": "Auto-add sector exposure chart, exit pipeline, and cash flow curve if data exists."
+    },
+    {
+      "label": "aicr_investorprompt2",
+      "icon": "📊",
+      "prompt": "Investment committee presentation for Series A opportunity review",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Company Overview",
+        "Market & Problem",
+        "Product & Traction",
+        "Unit Economics & Financials",
+        "Deal Terms & Ask",
+        "Risks & Mitigations",
+        "IC Recommendation",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add competitor landscape, ownership model, and exit potential mapping."
+    },
+    {
+      "label": "aicr_investorprompt3",
+      "icon": "🤖",
+      "prompt": "Thematic market landscape presentation on AI-driven productivity tools",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Market Definition & Scope",
+        "Why Now (Macro & Tech Drivers)",
+        "Category Segments",
+        "Key Players & Funding Trends",
+        "Investment Opportunities",
+        "Risks & Barriers",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-insert TAM/SAM/SOM sizing, deal flow trend, and valuation norms."
+    },
+    {
+      "label": "aicr_investorprompt4",
+      "icon": "📈",
+      "prompt": "Portfolio review session for quarterly performance tracking",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Portfolio Snapshot",
+        "Company-Level Highlights",
+        "Valuation Changes",
+        "Follow-On Needs",
+        "Exit Progress",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add red/yellow/green dashboard and ownership value waterfall."
+    },
+    {
+      "label": "aicr_investorprompt5",
+      "icon": "🚀",
+      "prompt": "Fundraising roadshow presentation for potential limited partners",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Fund Thesis & Edge",
+        "Track Record",
+        "Target Portfolio Construction",
+        "Deal Sourcing Engine",
+        "Return Model & Benchmarks",
+        "Team & Governance",
+        "LP Terms & Structure",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add credibility markers, past exits, and capital call schedule."
+    },
+    {
+      "label": "aicr_investorprompt6",
+      "icon": "💰",
+      "prompt": "Co-investor briefing on early-stage fintech opportunities",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Fintech Landscape",
+        "Key Product Waves",
+        "Investable Themes",
+        "Pipeline Companies",
+        "Co-Invest Models",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add stage-by-stage valuations and regulatory risk notes."
+    },
+    {
+      "label": "aicr_investorprompt7",
+      "icon": "🧭",
+      "prompt": "Exit strategy overview for maturing portfolio companies",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Portfolio Maturity Map",
+        "Exit Readiness Factors",
+        "Strategic vs IPO vs Secondary Paths",
+        "Valuation Scenarios",
+        "Banker / Buyer Landscape",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add deal comps, liquidity scenarios, and buyer fit matrix."
+    },
+    {
+      "label": "aicr_investorprompt8",
+      "icon": "🧩",
+      "prompt": "Platform team update for founder support initiatives",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Platform Mission",
+        "Support Programs Delivered",
+        "Founder Feedback Insights",
+        "Impact Metrics",
+        "Next Initiatives",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add founder NPS, service usage heatmap, and upcoming workshops."
+    },
+    {
+      "label": "aicr_investorprompt9",
+      "icon": "🎤",
+      "prompt": "Annual investor day keynote on long-term fund vision",
+      "required_slides": [
+        "Introduction",
+        
+        "Agenda",
+        "Fund Vision & Purpose",
+        "Macro Opportunity Outlook",
+        "Progress So Far",
+        "Where We’re Going",
+        "Strategic Pillars",
+        "Q&A"
+      ],
+      "planning_instruction": "Auto-add 10-year roadmap visuals and LP alignment themes."
+    },
+    {
+      "label": "aicr_investorprompt10",
+      "icon": "📋",
+      "prompt": "Due diligence presentation for new strategic partnership proposal",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Partnership Objective",
+        "Partner Profile",
+        "Strategic Fit & Synergy",
+        "Financial & Legal Review",
+        "Risks & Deal Structure",
+        "Recommendation",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-attach red flag table, post-close action plan, and co-branding outline."
+    },
+    {
+      "label": "aicr_investorprompt11",
+      "icon": "📊",
+      "prompt": "Portfolio metrics summary",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Portfolio Count & Stage Mix",
+        "Multiple & IRR Breakdown",
+        "Sector Allocation",
+        "Unrealized Value",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-include ownership vs performance scatter chart."
+    },
+    {
+      "label": "aicr_investorprompt12",
+      "icon": "📈",
+      "prompt": "Fund growth outlook",
+      "required_slides": [
+        "Introduction",
+       
+        "Agenda",
+        "Current Fund Position",
+        "Pipeline Strength",
+        "Deployment Forecast",
+        "Future Fund Strategy",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-insert vintage comparison charts and LP demand drivers."
+    },
+    {
+      "label": "aicr_investorprompt13",
+      "icon": "💬",
+      "prompt": "LP engagement update",
+      "required_slides": [
+        "Introduction",
+        
+        "Agenda",
+        "LP Communication Cadence",
+        "Top Questions & Concerns",
+        "Engagement Scores",
+        "Upcoming Touchpoints",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add meeting logs and sentiment summary."
+    },
+    {
+      "label": "aicr_investorprompt14",
+      "icon": "💡",
+      "prompt": "Investment thesis highlights",
+      "required_slides": [
+        "Introduction",
+        
+        "Agenda",
+        "Problem Themes",
+        "Why Now",
+        "Investor Edge",
+        "Proof Points",
+        "Next Deals in Focus"
+      ],
+      "planning_instruction": "Auto-embed market dislocation evidence and category heatmap."
+    },
+    {
+      "label": "aicr_investorprompt15",
+      "icon": "🧭",
+      "prompt": "Market insights briefing",
+      "required_slides": [
+        "Introduction",
+        
+        "Agenda",
+        "Macro Trends",
+        "Category Movement",
+        "Capital Flow Data",
+        "Emerging Deal Patterns",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add public market vs private market correlation graphs."
+    },
+    {
+      "label": "aicr_investorprompt16",
+      "icon": "💼",
+      "prompt": "Deal flow snapshot",
+      "required_slides": [
+        
+        "Introduction",
+        "Agenda",
+        "Pipeline Volume",
+        "Source Breakdown",
+        "Stage & Sector Mix",
+        "Priority Deals",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-include win/loss reasons and competitive sourcing notes."
+    },
+    {
+      "label": "aicr_investorprompt17",
+      "icon": "💰",
+      "prompt": "Exit value analysis",
+      "required_slides": [
+        "Introduction",
+        
+        "Agenda",
+        "Exit Scenarios",
+        "Revenue & EBITDA Multiples",
+        "Expected IRR",
+        "Comps & Precedents",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add buyer pool and timing probability model."
+    },
+    {
+      "label": "aicr_investorprompt18",
+      
+      "icon": "🗓️",
+      "prompt": "Investor relations update",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "IR Priorities",
+        "LP Feedback Themes",
+        "Upcoming Communications",
+        "Fundraising Signals",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add sentiment scorecard and communication plan."
+    },
+    {
+      "label": "aicr_investorprompt19",
+      "icon": "🪙",
+      "prompt": "Portfolio diversification review",
+      "required_slides": [
+        "Introduction",
+        
+        "Agenda",
+        "Current Allocation Mix",
+        "Sector / Stage / Geo Spread",
+        "Concentration Risks",
+        "Rebalancing Plan",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-generate variance-to-target chart and exposure scenarios."
+    },
+    {
+      "label": "aicr_investorprompt20",
+      "icon": "📋",
+      "prompt": "Quarterly fund summary",
+      "required_slides": [
+        "Introduction",
+        
+        "Agenda",
+        "NAV Update",
+        "Capital Calls & Distributions",
+        "Top Performer Highlights",
+        "Fund KPIs",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-include IRR trend graph and waterfall update."
+    }
+  ]
+}

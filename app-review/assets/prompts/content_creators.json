@@ -1,0 +1,59 @@
+{
+  "content_creators": [
+    {
+      "label": "aicr_contentcreatorsportfolio",
+      "icon": "🎨",
+      "prompt": "Professional portfolio and reel presentation showcasing best work, achievements, and client testimonials. Target 10–14 slides, refreshed quarterly or per new major work",
+      "required_slides": [
+        "Best Work Samples",
+        "Client Testimonials",
+        "Services Offered",
+        "Statistics / Achievements",
+        "Contact / Booking"
+      ],
+      "planning_instruction": "Pull work samples, view counts, engagement metrics, client testimonials, and social media statistics. Lead with your strongest piece—first impressions are everything in creative portfolios."
+    },
+    {
+      "label": "aicr_contentcreatorssponsorshippitch",
+      "icon": "🤝",
+      "prompt": "Pitch presentation for potential sponsors or brand collaborations showing reach, engagement, and audience demographics. Keep to 10–14 slides, iterated per opportunity",
+      "required_slides": [
+        "Creator Profile",
+        "Audience Demographics",
+        "Reach & Engagement Metrics",
+        "Content Examples",
+        "Collaboration Ideas",
+        "Investment / Terms"
+      ],
+      "planning_instruction": "Integrate social media metrics, audience analytics, and past sponsorship results with brand fit analysis. Show ROI from previous partnerships—brands buy results, not follower counts."
+    },
+    {
+      "label": "aicr_contentcreatorsmediakit",
+      "icon": "📰",
+      "prompt": "Professional media kit for brand partnerships and sponsorships including audience info and partnership options. Concise at 8–12 slides, refreshed quarterly with updated metrics",
+      "required_slides": [
+        "Creator Bio",
+        "Platform / Channel Overview",
+        "Audience Demographics",
+        "Engagement Metrics",
+        "Content Categories",
+        "Collaboration Packages"
+      ],
+      "planning_instruction": "Pull social media analytics, audience insights, past collaboration examples, and performance metrics. Keep it visually on-brand—this document represents your creative identity."
+    },
+    {
+      "label": "aicr_contentcreatorsbrandcampaign",
+      "icon": "📣",
+      "prompt": "Detailed proposal for a specific brand partnership or campaign including creative concept and deliverables. Target 12–16 slides",
+      "required_slides": [
+        "Brand Collaboration Overview",
+        "Target Audience",
+        "Creative Concept",
+        "Deliverables / Timeline",
+        "Expected Reach",
+        "Investment"
+      ],
+      "planning_instruction": "Integrate audience data, past collaboration performance, creative samples, and influencer reach estimates. Propose specific creative ideas—vague pitches get ignored, concrete concepts get signed."
+    }
+  ]
+}

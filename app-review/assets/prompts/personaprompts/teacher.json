@@ -1,0 +1,33 @@
+{
+  "title": "Build your first lesson presentation in minutes",
+  "subtitle": "From lesson plan to visual presentation in 60 seconds",
+  "defaultPrompt": "Lesson plan presentation for my Year 10 class covering learning objectives key concepts 3 activities and assessment criteria",
+  "cta": "Build my deck",
+  "microCopy": "Designed for educators. Done in 60 seconds.",
+  "prompts": [
+    {
+      "label": "Lesson Plan",
+      "emoji": "📚",
+      "shortPrompt": "Year 10 biology lesson on cellular respiration",
+      "fullPrompt": "Lesson plan presentation for Year 10 biology covering learning objectives the concept of cellular respiration 3 interactive activities formative assessment and homework task"
+    },
+    {
+      "label": "Concept Explainer",
+      "emoji": "💡",
+      "shortPrompt": "Year 9 World War I overview with discussions",
+      "fullPrompt": "Concept explainer deck for Year 9 students covering the causes and consequences of World War I using timelines key figures and 3 discussion questions to drive classroom engagement"
+    },
+    {
+      "label": "Course Overview",
+      "emoji": "🗂️",
+      "shortPrompt": "Semester course objectives assessment breakdown and grading",
+      "fullPrompt": "Course overview presentation for semester 1 covering course objectives weekly topics assessment breakdown grading criteria and expectations for first-year university students"
+    },
+    {
+      "label": "Parent Night",
+      "emoji": "🏫",
+      "shortPrompt": "Back to school night with curriculum expectations and contact",
+      "fullPrompt": "Back to school night presentation for parents covering the curriculum for the year classroom expectations homework policy how progress is reported and the best ways to get in touch"
+    }
+  ]
+}
