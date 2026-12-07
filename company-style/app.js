@@ -1,6 +1,6 @@
 /* Company style prototype. Plain JS, no build.
-   Steps: sign up → Home while the style builds → email → link signs in →
-   ready dialog → closed (where it waits) → apply to decks → new deck with style. */
+   Steps: ready email → link signs in → ready dialog → closed (where it waits) →
+   apply to decks → new deck with style. The back-end build is never shown. */
 (function () {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -54,26 +54,23 @@
   const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 
   const STEPS = [
-    { id: 'signup', label: '1 · Sign up with work email' },
-    { id: 'building', label: '2 · Home, 2 hours later (style building)' },
-    { id: 'email', label: '3 · Email, 6 hours later (style ready)' },
-    { id: 'auth', label: '4 · Email link signs you in' },
-    { id: 'ready', label: '5 · Ready dialog on Home' },
-    { id: 'closed', label: '6 · Dialog closed: where it waits' },
-    { id: 'pick', label: '7 · Apply to existing decks' },
-    { id: 'create', label: '8 · New deck with the style on' },
+    { id: 'email', label: '1 · Email: your style is ready' },
+    { id: 'auth', label: '2 · Email link signs you in' },
+    { id: 'ready', label: '3 · Ready dialog on All decks' },
+    { id: 'closed', label: '4 · Dialog closed: where it waits' },
+    { id: 'pick', label: '5 · Apply to existing decks' },
+    { id: 'create', label: '6 · New deck with the style on' },
   ];
   const LOOKS = [
     { id: 'clean', name: 'Clean' }, { id: 'bold', name: 'Bold' },
     { id: 'soft', name: 'Soft' }, { id: 'split', name: 'Split' },
   ];
-  const PERSONAL = ['gmail.com', 'googlemail.com', 'outlook.com', 'hotmail.com', 'live.com', 'yahoo.com', 'aol.com', 'icloud.com', 'me.com', 'proton.me', 'protonmail.com'];
 
   const S = {
-    step: 'ready', surface: 'sidebar', name: 'style', domain: 'zindex.com',
-    brand: null, mode: 'ready', decks: [], extraDeck: null,
+    step: 'email', surface: 'sidebar', name: 'style', domain: 'zindex.com',
+    brand: null, decks: [], extraDeck: null,
     picked: new Set(), applied: new Set(), used: false, hidden: false, seen: false,
-    designPick: 'look:clean', busy: false, building: false, personal: false,
+    designPick: 'look:clean', busy: false, building: false,
     gen: 0, // bumps on every step jump so stale async work stops
   };
 
@@ -128,12 +125,11 @@
   /* ---------- step control ---------- */
   function resetFor(step) {
     S.brand = API.brandFor(S.domain);
-    S.mode = ['signup', 'building'].includes(step) ? 'building' : 'ready';
     S.applied = new Set(); S.picked = new Set(S.decks.map((d) => d.id));
     S.used = false; S.hidden = false; S.seen = false; S.extraDeck = null; S.busy = false;
     S.designPick = step === 'create' ? 'company' : 'look:clean';
     S.seen = ['closed', 'pick', 'create'].includes(step);
-    S.building = false; S.personal = false;
+    S.building = false;
   }
   function setStep(step) { S.step = step; writeHash(); }
   function go(step) {
@@ -150,7 +146,6 @@
     const app = $('#app');
     hideTip();
     switch (S.step) {
-      case 'signup': app.innerHTML = signupHTML(); bindSignup(); break;
       case 'email': app.innerHTML = emailHTML(); break;
       case 'auth':
         app.innerHTML = `<div class="au scr"><div><div class="spinner"></div><h2>Signing you in</h2><p>${esc(email())}</p></div></div>`;
@@ -162,64 +157,6 @@
       case 'create': renderShell(); startCreate(false); break;
       default: renderShell();
     }
-  }
-
-  /* ---------- sign up + brand read (Brandfetch) ---------- */
-  function signupHTML() {
-    return `<div class="su scr"><div class="su-card" id="suCard">
-      <div class="em-brand"><i></i>Presentations.AI</div>
-      <h1>Create your account</h1>
-      <p>Use your work email. We set up your company's colours and fonts from it.</p>
-      <label for="suEmail">Work email</label>
-      <input class="input" id="suEmail" type="email" value="${esc(email())}" autocomplete="off">
-      <button class="btn btn-primary btn-lg" data-act="su-go">Continue</button>
-      <p class="su-fine" id="suFine">We read public brand details from your company's website. Nothing else.</p>
-    </div></div>`;
-  }
-  function bindSignup() {
-    const inp = $('#suEmail');
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') signupGo(); });
-  }
-  async function signupGo() {
-    const val = $('#suEmail').value.trim().toLowerCase();
-    const domain = val.split('@')[1];
-    const fine = $('#suFine');
-    if (!domain || !domain.includes('.')) { fine.textContent = 'Enter an email like name@company.com.'; fine.style.color = 'rgb(var(--bad))'; return; }
-    const btn = $('[data-act="su-go"]');
-    if (PERSONAL.includes(domain)) {
-      if (btn.dataset.personal === domain) { personalHome(); return; }
-      btn.dataset.personal = domain; btn.textContent = 'Continue with default looks';
-      fine.textContent = `Personal emails have no company website to read, so you get our default looks. A work email gets your company style.`;
-      fine.style.color = 'rgb(var(--warn))'; return;
-    }
-    const g = S.gen;
-    S.domain = domain; ensureBrandOption(domain); S.brand = API.brandFor(domain); writeHash();
-    const card = $('#suCard');
-    card.innerHTML = `<div class="em-brand"><i></i>Presentations.AI</div>
-      <h1>Setting up ${esc(S.brand.name)}</h1>
-      <p>Reading ${esc(domain)} for your logo, colours and fonts.</p>
-      <div class="su-read" id="suRead"><div class="shimmer" style="height:48px;border-radius:12px"></div></div>`;
-    const b = await API.brandfetch(domain);
-    if (g !== S.gen) return;
-    const read = $('#suRead');
-    read.innerHTML = `
-      <div class="su-row"><span>Logo</span><span class="su-val">${mark()}<b>${esc(b.name)}</b></span></div>
-      <div class="su-row" style="animation-delay:.15s"><span>Colours</span><span class="su-val">${b.colors.map((c, i) => `<i class="cs-sw" style="background:${c.hex};animation-delay:${0.25 + i * 0.07}s"></i>`).join('')}</span></div>
-      <div class="su-row" style="animation-delay:.3s"><span>Fonts</span><span class="su-val"><span style="font-family:'${b.fonts.heading}'">${esc(b.fonts.heading)}</span><span style="color:rgb(var(--ink-2))">·</span><span style="font-family:'${b.fonts.body}'">${esc(b.fonts.body)}</span></span></div>`;
-    await wait(900);
-    if (g !== S.gen) return;
-    read.insertAdjacentHTML('beforeend', `
-      <p class="su-fine" style="margin:4px 0 0;color:rgb(var(--ink))">Your looks now use ${esc(b.name)} colours and fonts.</p>
-      <div class="su-looks">${LOOKS.map((l, i) => `<div style="animation-delay:${i * 0.08}s">${CS.slide(S.brand, l.id, 'title', 'Q1 plan')}</div>`).join('')}</div>
-      <button class="btn btn-primary btn-lg" data-act="su-home" style="margin-top:4px">Go to Home</button>
-      <p class="su-fine" style="margin-top:0">Your full ${esc(N())}, with your shapes and pictures, is ready in about 6 hours. We'll email you.</p>`);
-  }
-
-  /* Personal email: Home with default looks, no company style, no surface. */
-  function personalHome() {
-    S.personal = true; S.brand = API.defaultBrand(); S.mode = 'none';
-    S.used = true; S.seen = true; S.designPick = null;
-    renderShell();
   }
 
   /* ---------- shell (latest local dashboard: Create + All decks pages) ---------- */
@@ -242,7 +179,7 @@
             ${nav('', 'pen', 'Hire an expert')}
           </nav>
           <div class="sb-group">${ic('down', 'ic-12')}Projects<button class="sb-plus" aria-label="New project">${ic('plus', 'ic-16')}</button></div>
-          ${S.personal ? '' : `<button class="sb-item"><span class="sb-proj-tile">${CS.logo(b, { markOnly: true })}</span><span class="sb-label">${esc(b.name)}</span><span class="sb-proj-org" title="Everyone at ${esc(b.domain)}">${ic('building', 'ic-16')}</span></button>`}
+          <button class="sb-item"><span class="sb-proj-tile">${CS.logo(b, { markOnly: true })}</span><span class="sb-label">${esc(b.name)}</span><span class="sb-proj-org" title="Everyone at ${esc(b.domain)}">${ic('building', 'ic-16')}</span></button>
           <div class="sb-group">${ic('down', 'ic-12')}Folders<button class="sb-plus" aria-label="New folder">${ic('plus', 'ic-16')}</button></div>
           <button class="sb-item">${ic('plus')}<span class="sb-label">Create a folder</span></button>
         </div>
@@ -308,9 +245,9 @@
         <button class="cr-way"><i style="background:#E5F4FF;color:#007BE5">${ic('refresh', 'ic-16')}</i>Update a deck${ic('arrowR', 'ic-16')}</button>
       </div>
       <div class="cr-box" id="box">
-        ${S.personal ? '' : `<div class="cr-chip"><span class="cr-chip-tile">${CS.logo(b, { markOnly: true })}</span>
+        <div class="cr-chip"><span class="cr-chip-tile">${CS.logo(b, { markOnly: true })}</span>
           <span><b>${esc(b.name)}</b><small>Project · 7 files ready</small></span>
-          <button class="icon-btn" aria-label="Remove project">${ic('x', 'ic-16')}</button></div>`}
+          <button class="icon-btn" aria-label="Remove project">${ic('x', 'ic-16')}</button></div>
         <textarea id="prompt" rows="3" placeholder="Describe what your deck is about"></textarea>
         <div class="cr-row"><button class="btn btn-secondary btn-sm hm-sq" aria-label="Add files">${ic('plus', 'ic-16')}</button>
           <button class="icon-btn" aria-label="Speak">${ic('wave')}</button></div>
@@ -365,35 +302,28 @@
 
   /* ---------- surfaces: where the style waits ---------- */
   function surfaceHTML(where) {
+    // Nothing shows while the style is being built: it appears only once it is ready.
     if (S.surface !== where || S.used || S.hidden) return '';
-    const b = S.brand, building = S.mode === 'building';
+    const b = S.brand;
     if (where === 'sidebar') {
-      return building
-        ? `<div class="sf-card" id="sf">${mark()}<div><b>${esc(N())}<span class="sf-badge">Building</span></b>
-            <p>Adding your logo, shapes and pictures from ${esc(b.domain)}. Ready in about 4 hours.</p><div class="sf-prog"><i></i></div></div></div>`
-        : `<div class="sf-card" id="sf" role="button" tabindex="0" data-act="open-ready">${mark()}<div><b>${esc(N())} is ready</b>
+      return `<div class="sf-card" id="sf" role="button" tabindex="0" data-act="open-ready">${mark()}<div><b>${esc(N())} is ready</b>
             <p>Your logo, colours, fonts and pictures, ready for any deck.</p><span class="sf-link">${dots(b)}Try it</span></div>
             <button class="sf-x" data-act="hide-sf" aria-label="Hide">${ic('x', 'ic-12')}</button></div>`;
     }
     if (where === 'home') {
-      return building
-        ? `<div class="sf-home" id="sf">${mark()}<div><b>We're building your ${esc(N())}<span class="sf-badge">About 4 hours</span></b>
-            <p>Your looks already use ${esc(b.name)} colours and fonts. Next we add your logo, shapes and pictures. We'll email you.</p><div class="sf-prog"><i></i></div></div></div>`
-        : `<div class="sf-home" id="sf">${mark()}<div><b>Your ${esc(N())} is ready</b>
+      return `<div class="sf-home" id="sf">${mark()}<div><b>Your ${esc(N())} is ready</b>
             <p>Built from ${esc(b.domain)}. Use it on your ${plural(S.decks.length, 'deck', 'decks')} or a new one.</p></div>
             <button class="btn btn-secondary btn-sm" data-act="open-ready">Try it</button>
             <button class="sf-x" data-act="hide-sf" aria-label="Hide">${ic('x', 'ic-16')}</button></div>`;
     }
-    return building
-      ? `<span class="sf-top" id="sf"><span class="spinner"></span>Building ${esc(N())}</span>`
-      : `<button class="sf-top" id="sf" data-act="open-ready">${mark()}${esc(N())} is ready<span class="sf-pulse"></span></button>`;
+    return `<button class="sf-top" id="sf" data-act="open-ready">${mark()}${esc(N())} is ready<span class="sf-pulse"></span></button>`;
   }
   function refreshSurfaces() {
     const set = (id, html) => { const el = $(id); if (el) el.innerHTML = html; };
     set('#slot-sb', surfaceHTML('sidebar'));
     set('#slot-tb', surfaceHTML('topbar'));
     set('#slot-hm', surfaceHTML('home'));
-    set('#bellDot', S.mode === 'ready' && !S.seen ? '<span class="tb-dot"></span>' : '');
+    set('#bellDot', !S.seen ? '<span class="tb-dot"></span>' : '');
   }
   function ping(el) {
     if (!el) return;
@@ -606,15 +536,12 @@
   function galCard(id, name, foot) {
     const b = S.brand, on = S.designPick === id;
     const look = id === 'company' ? 'company' : id.replace('look:', '');
-    const buildingCompany = id === 'company' && S.mode === 'building';
-    const band = buildingCompany
-      ? `<div class="gal-band" style="grid-template-columns:1fr"><div class="shimmer" style="height:100%;border-radius:5px;display:grid;place-items:center;font-size:13px;color:rgb(var(--ink-2))">Ready in about 4 hours</div></div>`
-      : `<div class="gal-band"><div>${CS.slide(b, look, 'title', id === 'company' ? `${b.name} all-hands` : 'Q1 plan')}</div>
+    const band = `<div class="gal-band"><div>${CS.slide(b, look, 'title', id === 'company' ? `${b.name} all-hands` : 'Q1 plan')}</div>
           <div>${CS.slide(b, look, 'chart', 'Growth')}${CS.slide(b, look, 'image', 'Team')}</div></div>`;
-    return `<button class="gal-card${on ? ' is-on' : ''}" ${buildingCompany ? 'disabled' : `data-act="gal-pick" data-id="${id}"`}>
+    return `<button class="gal-card${on ? ' is-on' : ''}" data-act="gal-pick" data-id="${id}">
       ${on ? `<span class="gal-inuse">${ic('check', 'ic-12')}In use</span>` : ''}
       ${band}
-      ${buildingCompany ? '' : `<span class="gal-use"><span>${ic('check', 'ic-16')}${on ? 'Remove' : 'Use'}</span></span>`}
+      <span class="gal-use"><span>${ic('check', 'ic-16')}${on ? 'Remove' : 'Use'}</span></span>
       <span class="gal-foot">${esc(name)}${foot}</span>
     </button>`;
   }
@@ -630,9 +557,9 @@
       <div class="gal-sec">Your company</div>
       <div class="gal-grid">
         <button class="gal-add">${ic('plus')}Add new Brand Kit</button>
-        ${S.personal ? '' : galCard('company', N(), S.mode === 'building' ? '<span class="sf-badge">Building</span>' : '<span class="sf-badge gal-ws">Workspace</span>')}
+        ${galCard('company', N(), '<span class="sf-badge gal-ws">Workspace</span>')}
       </div>
-      <div class="gal-sec">${S.personal ? 'Looks' : `Looks in ${esc(b.name)} colours`}</div>
+      <div class="gal-sec">Looks in ${esc(b.name)} colours</div>
       <div class="gal-grid">${LOOKS.map((l) => galCard('look:' + l.id, l.name, dots(b))).join('')}</div>
     </div></div>`;
     el.addEventListener('mousedown', (e) => { if (e.target === el) el.remove(); });
@@ -643,13 +570,10 @@
   function toggleBell() {
     const open = $('#np'); if (open) { open.remove(); return; }
     if (!$('.tb')) return;
-    const ready = S.mode === 'ready';
     const el = document.createElement('div');
     el.className = 'np'; el.id = 'np';
     el.innerHTML = `<div class="np-h">Notifications</div>
-      ${ready
-        ? `<button class="np-row" data-act="open-ready">${mark()}<span><b>Your ${esc(N())} is ready</b><p>Built from ${esc(S.brand.domain)} · 2 hours ago</p></span></button>`
-        : `<div class="np-row" style="cursor:default"><span><b>You're all caught up.</b></span></div>`}`;
+      <button class="np-row" data-act="open-ready">${mark()}<span><b>Your ${esc(N())} is ready</b><p>Built from ${esc(S.brand.domain)} · 2 hours ago</p></span></button>`;
     $('.tb').appendChild(el);
     S.seen = true; refreshSurfaces();
   }
@@ -689,7 +613,7 @@
         <div class="em-hero">${CS.collage(b).replace('cs-collage"', 'cs-collage is-still"')}</div>
         <h2>Your decks can look like ${esc(b.name)} now</h2>
         <p>Hi Maya,</p>
-        <p>We finished your ${esc(N())}. It's built from ${esc(b.domain)}, so your slides match your website:</p>
+        <p>We built a ${esc(N())} for you from ${esc(b.domain)}, so your slides match your website:</p>
         <div class="em-list">
           <span>${ic('check', 'ic-16')}Your logo</span><span>${ic('check', 'ic-16')}5 brand colours</span>
           <span>${ic('check', 'ic-16')}2 fonts: ${esc(b.fonts.heading)} and ${esc(b.fonts.body)}</span><span>${ic('check', 'ic-16')}6 shapes</span>
@@ -724,8 +648,6 @@
     const act = t.dataset.act;
     if (act !== 'bell') { const np = $('#np'); np && np.remove(); }
     switch (act) {
-      case 'su-go': signupGo(); break;
-      case 'su-home': go('building'); break;
       case 'email-cta': go('auth'); break;
       case 'open-ready': setStep('ready'); openReady('ready'); break;
       case 'close-dlg': if (!S.busy) closeReady(); break;

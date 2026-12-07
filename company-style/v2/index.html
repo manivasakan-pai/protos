@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company style proto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Brand fonts the sample companies use on their slides -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=DM+Serif+Display&family=DM+Sans:wght@400;700&family=Fraunces:wght@600;700&family=Manrope:wght@400;700&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="slides.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Review bar: proto only, not part of the design -->
+  <div class="rb" id="rb">
+    <span class="rb-name">Company style</span>
+    <label class="rb-field"><span>Step</span><select id="rb-step"></select></label>
+    <label class="rb-field rb-hide-sm"><span>Surface</span><select id="rb-surface">
+      <option value="sidebar">A · Sidebar card</option>
+      <option value="home">B · Card on All decks</option>
+      <option value="topbar">C · Top bar</option>
+    </select></label>
+    <label class="rb-field rb-hide-sm"><span>Name</span><select id="rb-name">
+      <option value="style">Zindex style</option>
+      <option value="look">Zindex look</option>
+      <option value="theme">Zindex theme</option>
+    </select></label>
+    <label class="rb-field rb-hide-xs"><span>Company</span><select id="rb-brand">
+      <option value="zindex.com">zindex.com</option>
+      <option value="northwind.io">northwind.io</option>
+      <option value="lumenhealth.com">lumenhealth.com</option>
+    </select></label>
+    <span class="rb-spacer"></span>
+    <button class="rb-btn" id="rb-prev" aria-label="Previous step">Back</button>
+    <button class="rb-btn rb-btn-main" id="rb-next">Next step</button>
+  </div>
+
+  <div id="app"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="api.js"></script>
+  <script src="slides.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

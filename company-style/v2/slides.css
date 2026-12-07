@@ -1,0 +1,121 @@
+/* Slide art. Everything inside a slide is sized in container units (cqw). */
+.cs-slide {
+  position: relative; container-type: inline-size; aspect-ratio: 16 / 9; width: 100%;
+  overflow: hidden; display: flex; flex-direction: column;
+  padding: 7cqw 7cqw 0; font-family: Inter, sans-serif;
+}
+.cs-h { font-size: 6.4cqw; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; max-width: 72%; position: relative; z-index: 2; }
+.cs-rule { display: block; width: 9cqw; height: 1.3cqw; border-radius: 1cqw; margin-bottom: 4cqw; position: relative; z-index: 2; }
+.cs-lines { display: flex; flex-direction: column; gap: 2.2cqw; margin-top: 4.5cqw; position: relative; z-index: 2; }
+.cs-line { display: block; height: 1.7cqw; border-radius: 1cqw; }
+.cs-split { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; align-items: end; margin-top: 2cqw; position: relative; z-index: 2; }
+.cs-bars { display: flex; align-items: flex-end; gap: 2.2cqw; height: 22cqw; }
+.cs-bars i { flex: 1; border-radius: 1cqw 1cqw 0 0; display: block; }
+.cs-ph { height: 22cqw; border-radius: 2cqw; }
+.cs-look-bold .cs-h { font-size: 7.6cqw; }
+.cs-look-soft .cs-rule { width: 4cqw; height: 4cqw; border-radius: 50%; }
+.cs-look-split { padding-left: 42cqw; }
+.cs-band { position: absolute; inset: 0 auto 0 0; width: 35cqw; }
+
+/* Company mode: logo, chip, shapes, pictures, footer */
+.cs-company { padding: 5cqw 6cqw 0; }
+.cs-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4.5cqw; position: relative; z-index: 2; }
+.cs-logo { display: inline-flex; align-items: center; gap: 1.6cqw; font-weight: 700; font-size: 3.4cqw; letter-spacing: -.01em; }
+.cs-logo .cs-logo-mark { width: 5.4cqw; height: 5.4cqw; }
+.cs-chip { font-size: 2.4cqw; font-weight: 700; padding: .8cqw 2cqw; border-radius: 1.2cqw; }
+.cs-company .cs-h { font-size: 6.8cqw; max-width: 64%; }
+.cs-company .cs-split { margin-top: 3cqw; grid-template-columns: .9fr 1.1fr; max-width: 74%; }
+.cs-company.cs-title .cs-split { grid-template-columns: 1fr 1fr; }
+.cs-illus { width: 100%; height: auto; display: block; border-radius: 2cqw; }
+.cs-photo { position: relative; height: 21cqw; border-radius: 2cqw; overflow: hidden; }
+.cs-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cs-motif { display: block; }
+.cs-motif-corner { position: absolute; right: 0; bottom: 0; width: 30cqw; height: 30cqw; z-index: 1; }
+.cs-foot { position: absolute; left: 6cqw; bottom: 3.2cqw; display: flex; align-items: center; gap: 1.4cqw; font-size: 2.2cqw; opacity: .7; z-index: 2; }
+.cs-foot .cs-logo-mark { width: 3cqw; height: 3cqw; }
+
+/* Hero: the company's brand guide, as section cards (moods_fetch strip layout).
+   The card's own size uses hero units (cqh). The card is a size container, and
+   everything inside .cs-g-in uses card units (cqw), so it scales as one piece.
+   Small text has a pixel floor so labels stay readable on short screens. */
+.cs-collage { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; }
+.cs-g-view { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+.cs-g-track { position: absolute; top: 8cqh; left: 3.5%; display: flex; }
+.cs-g-card {
+  position: relative; flex: none; height: 84cqh; width: 100.8cqh; margin-right: 3cqh; container-type: size;
+  overflow: hidden; border-radius: 4cqh; background: var(--gl); color: var(--gd); font-family: Inter, sans-serif;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 10px 24px -14px rgb(0 0 0 / .35);
+}
+.cs-g-in { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 3.4cqw; padding: 6cqw 6.5cqw; }
+.cs-g-eb { flex: none; font-size: max(8px, 3.6cqw); font-weight: 700; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: var(--gm); white-space: nowrap; }
+.cs-g-card .cs-logo { font-size: 5cqw; gap: .4em; }
+.cs-g-card .cs-logo .cs-logo-mark { width: 1.9em; height: 1.9em; flex: none; }
+.cs-g-btn { align-self: flex-start; flex: none; white-space: nowrap; font-size: max(8px, 3.6cqw); font-weight: 600; line-height: 1; padding: 2.6cqw 4cqw; border-radius: 2.2cqw; }
+.cs-g-card .cs-photo { height: 100%; border-radius: 0; }
+.cs-g-lines i { display: block; height: 2.2cqw; border-radius: 2cqw; background: currentColor; opacity: .14; }
+.cs-g-lines i + i { margin-top: 2cqw; width: 68%; }
+
+/* Cover: logo + "Brand guide", then headline and button beside a picture */
+.cs-g-top { display: flex; align-items: center; justify-content: space-between; flex: none; }
+.cs-g-cover .cs-g-eb { color: inherit; opacity: .75; }
+.cs-g-split { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4cqw; }
+.cs-g-copy .cs-g-btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cs-g-copy { display: flex; flex-direction: column; justify-content: flex-end; gap: 3.6cqw; min-width: 0; }
+.cs-g-hl { font-size: 7cqw; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.cs-g-pic { min-height: 0; border-radius: 3cqw; overflow: hidden; }
+
+/* Logo: light, brand, dark and symbol tiles */
+.cs-g-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2.6cqw; }
+.cs-g-tile { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; padding: 0 3cqw 3.4cqw; border-radius: 2.6cqw; }
+.cs-g-tile .cs-logo { font-size: 4.4cqw; }
+.cs-g-tile .cs-logo > span { white-space: normal; line-height: 1.05; }
+.cs-g-sym svg { display: block; width: 10cqw; height: 10cqw; }
+.cs-g-lab { position: absolute; left: 2.6cqw; bottom: 2cqw; font-style: normal; font-size: max(7px, 2.8cqw); font-weight: 600; line-height: 1; letter-spacing: .03em; opacity: .75; }
+
+/* Colours: primary block, three swatches, neutral ramp */
+.cs-g-sw { display: flex; justify-content: space-between; align-items: flex-end; gap: 2cqw; min-height: 0; overflow: hidden; padding: 2.4cqw 3cqw; border-radius: 2.4cqw; font-size: max(8px, 3.4cqw); font-weight: 600; line-height: 1.15; white-space: nowrap; }
+.cs-g-sw.is-big { flex: 1.15; }
+.cs-g-sws { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; }
+.cs-g-sws .cs-g-sw { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: .4cqw; padding: 2cqw 2.4cqw; font-size: max(7px, 2.8cqw); }
+.cs-g-sub { flex: none; font-size: max(7px, 2.8cqw); font-weight: 600; line-height: 1; color: var(--gm); }
+.cs-g-ramp { display: flex; flex: none; height: 7cqw; border-radius: 2cqw; overflow: hidden; }
+.cs-g-ramp i { flex: 1; }
+
+/* Type */
+.cs-g-type { display: flex; align-items: center; gap: 5cqw; }
+.cs-g-type b { flex: none; font-size: 22cqw; line-height: .9; font-weight: 600; letter-spacing: -.02em; }
+.cs-g-fam strong { display: block; font-size: 4.6cqw; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+.cs-g-fam small { display: block; margin-top: .6cqw; font-size: max(7px, 3cqw); color: var(--gm); }
+.cs-g-fam + .cs-g-fam { margin-top: 2.6cqw; }
+.cs-g-sample { margin-top: auto; font-size: 5.6cqw; line-height: 1.15; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+/* Pictures: one big, two stacked */
+.cs-g-pics { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; gap: 2.4cqw; }
+.cs-g-pics > div { min-height: 0; border-radius: 2.6cqw; overflow: hidden; }
+.cs-g-pics > div:first-child { grid-row: span 2; }
+
+/* Cards and buttons */
+.cs-g-cards { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqw; }
+.cs-g-stat, .cs-g-note { min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6cqw; padding: 4cqw; border-radius: 3cqw; }
+.cs-g-stat b { font-size: 10cqw; line-height: 1; font-weight: 500; letter-spacing: -.01em; }
+.cs-g-stat span { font-size: max(8px, 3.2cqw); line-height: 1.25; opacity: .82; }
+.cs-g-note { justify-content: space-between; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.cs-g-note b { font-size: 4.4cqw; line-height: 1.2; font-weight: 600; }
+.cs-g-btns { display: flex; flex-wrap: wrap; gap: 2.4cqw; flex: none; }
+.cs-g-btns .cs-g-btn { align-self: auto; }
+
+/* Voice */
+.cs-g-chips { display: flex; flex-wrap: wrap; gap: 2cqw; }
+.cs-g-chips span { font-size: max(8px, 3.6cqw); line-height: 1; padding: 1.8cqw 3.2cqw; border-radius: 99px; }
+.cs-g-vl { font-size: 4.6cqw; line-height: 1.45; color: var(--gm); }
+
+/* Motion: cards rise in one by one, then the row drifts left; hover holds it */
+.cs-collage:not(.is-in):not(.is-still) .cs-g-card { opacity: 0; translate: 0 8cqh; }
+.cs-collage.is-in .cs-g-card { transition: opacity .5s cubic-bezier(.2,0,0,1), translate .7s cubic-bezier(.2,0,0,1); transition-delay: calc(var(--d) * 70ms + 100ms); }
+.cs-collage.is-in .cs-g-track { animation: cs-pan 90s linear 1.6s infinite; }
+.cs-collage.is-in:hover .cs-g-track { animation-play-state: paused; }
+@keyframes cs-pan { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cs-collage * { transition: none !important; animation: none !important; }
+}
+

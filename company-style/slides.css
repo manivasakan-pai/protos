@@ -34,31 +34,88 @@
 .cs-foot { position: absolute; left: 6cqw; bottom: 3.2cqw; display: flex; align-items: center; gap: 1.4cqw; font-size: 2.2cqw; opacity: .7; z-index: 2; }
 .cs-foot .cs-logo-mark { width: 3cqw; height: 3cqw; }
 
-/* Hero collage: ready dialog and email */
+/* Hero: the company's brand guide, as section cards (moods_fetch strip layout).
+   The card's own size uses hero units (cqh). The card is a size container, and
+   everything inside .cs-g-in uses card units (cqw), so it scales as one piece.
+   Small text has a pixel floor so labels stay readable on short screens. */
 .cs-collage { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size; }
-.cs-col-bg { position: absolute; inset: 0; }
-.cs-piece { position: absolute; }
-.cs-piece .cs-slide { border-radius: 8px; box-shadow: 0 2px 6px rgb(16 12 60 / .10), 0 18px 40px -14px rgb(16 12 60 / .35); }
-.cs-p-logo { left: 6%; top: 10%; width: 15cqh; height: 15cqh; min-width: 34px; min-height: 34px; filter: drop-shadow(0 6px 14px rgb(16 12 60 / .22)); }
-.cs-p-logo svg { width: 100%; height: 100%; }
-.cs-p-sw { left: 6%; bottom: 10%; display: flex; gap: 6px; padding: 7px; background: #fff; border-radius: 10px; box-shadow: 0 8px 22px -10px rgb(16 12 60 / .35); }
-.cs-sw { display: block; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(16 12 60 / .08); }
-.cs-p-font { left: 6%; top: 38%; display: flex; align-items: center; gap: 10px; background: #fff; padding: 8px 12px 8px 10px; border-radius: 10px; box-shadow: 0 8px 22px -10px rgb(16 12 60 / .35); }
-.cs-p-font b { font-size: 26px; line-height: 1; font-weight: 700; }
-.cs-p-font span { display: flex; flex-direction: column; font-size: 11px; line-height: 14px; }
-.cs-p-font em { font-style: normal; white-space: nowrap; }
-.cs-p-font em + em { opacity: .6; }
-.cs-p-s1 { left: 33%; top: 15%; width: 42%; transform: rotate(-3deg); z-index: 2; }
-.cs-p-s2 { right: -4%; top: 34%; width: 34%; transform: rotate(4deg); z-index: 1; }
-.cs-p-ill { right: 5%; top: 7%; width: 15%; transform: rotate(6deg); border-radius: 8px; overflow: hidden; box-shadow: 0 8px 22px -10px rgb(16 12 60 / .35); }
-.cs-p-shape { left: 25%; bottom: -10%; width: 22cqh; height: 22cqh; opacity: .95; }
-
-/* Pieces fly in one by one when the collage is shown with .is-in */
-.cs-collage .cs-piece { opacity: 0; translate: 0 14px; scale: .94; }
-.cs-collage.is-in .cs-piece { opacity: 1; translate: 0 0; scale: 1; transition: opacity .45s cubic-bezier(.2,0,0,1), translate .6s cubic-bezier(.2,0,0,1), scale .6s cubic-bezier(.2,0,0,1); transition-delay: calc(var(--d) * 90ms + 120ms); }
-.cs-collage .cs-sw { scale: 0; }
-.cs-collage.is-in .cs-sw { scale: 1; transition: scale .4s cubic-bezier(.3,1.5,.5,1); transition-delay: calc(var(--i) * 70ms + 380ms); }
-.cs-collage.is-still .cs-piece, .cs-collage.is-still .cs-sw { opacity: 1; translate: 0 0; scale: 1; transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  .cs-collage .cs-piece, .cs-collage .cs-sw { opacity: 1; translate: 0 0; scale: 1; transition: none !important; }
+.cs-g-view { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+.cs-g-track { position: absolute; top: 8cqh; left: 3.5%; display: flex; }
+.cs-g-card {
+  position: relative; flex: none; height: 84cqh; width: 100.8cqh; margin-right: 3cqh; container-type: size;
+  overflow: hidden; border-radius: 4cqh; background: var(--gl); color: var(--gd); font-family: Inter, sans-serif;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 10px 24px -14px rgb(0 0 0 / .35);
 }
+.cs-g-in { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 3.4cqw; padding: 6cqw 6.5cqw; }
+.cs-g-eb { flex: none; font-size: max(8px, 3.6cqw); font-weight: 700; line-height: 1; letter-spacing: .1em; text-transform: uppercase; color: var(--gm); white-space: nowrap; }
+.cs-g-card .cs-logo { font-size: 5cqw; gap: .4em; }
+.cs-g-card .cs-logo .cs-logo-mark { width: 1.9em; height: 1.9em; flex: none; }
+.cs-g-btn { align-self: flex-start; flex: none; white-space: nowrap; font-size: max(8px, 3.6cqw); font-weight: 600; line-height: 1; padding: 2.6cqw 4cqw; border-radius: 2.2cqw; }
+.cs-g-card .cs-photo { height: 100%; border-radius: 0; }
+.cs-g-lines i { display: block; height: 2.2cqw; border-radius: 2cqw; background: currentColor; opacity: .14; }
+.cs-g-lines i + i { margin-top: 2cqw; width: 68%; }
+
+/* Cover: logo + "Brand guide", then headline and button beside a picture */
+.cs-g-top { display: flex; align-items: center; justify-content: space-between; flex: none; }
+.cs-g-cover .cs-g-eb { color: inherit; opacity: .75; }
+.cs-g-split { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 4cqw; }
+.cs-g-copy .cs-g-btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cs-g-copy { display: flex; flex-direction: column; justify-content: flex-end; gap: 3.6cqw; min-width: 0; }
+.cs-g-hl { font-size: 7cqw; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.cs-g-pic { min-height: 0; border-radius: 3cqw; overflow: hidden; }
+
+/* Logo: light, brand, dark and symbol tiles */
+.cs-g-tiles { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2.6cqw; }
+.cs-g-tile { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; overflow: hidden; padding: 0 3cqw 3.4cqw; border-radius: 2.6cqw; }
+.cs-g-tile .cs-logo { font-size: 4.4cqw; }
+.cs-g-tile .cs-logo > span { white-space: normal; line-height: 1.05; }
+.cs-g-sym svg { display: block; width: 10cqw; height: 10cqw; }
+.cs-g-lab { position: absolute; left: 2.6cqw; bottom: 2cqw; font-style: normal; font-size: max(7px, 2.8cqw); font-weight: 600; line-height: 1; letter-spacing: .03em; opacity: .75; }
+
+/* Colours: primary block, three swatches, neutral ramp */
+.cs-g-sw { display: flex; justify-content: space-between; align-items: flex-end; gap: 2cqw; min-height: 0; overflow: hidden; padding: 2.4cqw 3cqw; border-radius: 2.4cqw; font-size: max(8px, 3.4cqw); font-weight: 600; line-height: 1.15; white-space: nowrap; }
+.cs-g-sw.is-big { flex: 1.15; }
+.cs-g-sws { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; }
+.cs-g-sws .cs-g-sw { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: .4cqw; padding: 2cqw 2.4cqw; font-size: max(7px, 2.8cqw); }
+.cs-g-sub { flex: none; font-size: max(7px, 2.8cqw); font-weight: 600; line-height: 1; color: var(--gm); }
+.cs-g-ramp { display: flex; flex: none; height: 7cqw; border-radius: 2cqw; overflow: hidden; }
+.cs-g-ramp i { flex: 1; }
+
+/* Type */
+.cs-g-type { display: flex; align-items: center; gap: 5cqw; }
+.cs-g-type b { flex: none; font-size: 22cqw; line-height: .9; font-weight: 600; letter-spacing: -.02em; }
+.cs-g-fam strong { display: block; font-size: 4.6cqw; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+.cs-g-fam small { display: block; margin-top: .6cqw; font-size: max(7px, 3cqw); color: var(--gm); }
+.cs-g-fam + .cs-g-fam { margin-top: 2.6cqw; }
+.cs-g-sample { margin-top: auto; font-size: 5.6cqw; line-height: 1.15; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+/* Pictures: one big, two stacked */
+.cs-g-pics { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: 1fr 1fr; gap: 2.4cqw; }
+.cs-g-pics > div { min-height: 0; border-radius: 2.6cqw; overflow: hidden; }
+.cs-g-pics > div:first-child { grid-row: span 2; }
+
+/* Cards and buttons */
+.cs-g-cards { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqw; }
+.cs-g-stat, .cs-g-note { min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6cqw; padding: 4cqw; border-radius: 3cqw; }
+.cs-g-stat b { font-size: 10cqw; line-height: 1; font-weight: 500; letter-spacing: -.01em; }
+.cs-g-stat span { font-size: max(8px, 3.2cqw); line-height: 1.25; opacity: .82; }
+.cs-g-note { justify-content: space-between; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.cs-g-note b { font-size: 4.4cqw; line-height: 1.2; font-weight: 600; }
+.cs-g-btns { display: flex; flex-wrap: wrap; gap: 2.4cqw; flex: none; }
+.cs-g-btns .cs-g-btn { align-self: auto; }
+
+/* Voice */
+.cs-g-chips { display: flex; flex-wrap: wrap; gap: 2cqw; }
+.cs-g-chips span { font-size: max(8px, 3.6cqw); line-height: 1; padding: 1.8cqw 3.2cqw; border-radius: 99px; }
+.cs-g-vl { font-size: 4.6cqw; line-height: 1.45; color: var(--gm); }
+
+/* Motion: cards rise in one by one, then the row drifts left; hover holds it */
+.cs-collage:not(.is-in):not(.is-still) .cs-g-card { opacity: 0; translate: 0 8cqh; }
+.cs-collage.is-in .cs-g-card { transition: opacity .5s cubic-bezier(.2,0,0,1), translate .7s cubic-bezier(.2,0,0,1); transition-delay: calc(var(--d) * 70ms + 100ms); }
+.cs-collage.is-in .cs-g-track { animation: cs-pan 90s linear 1.6s infinite; }
+.cs-collage.is-in:hover .cs-g-track { animation-play-state: paused; }
+@keyframes cs-pan { to { translate: -50% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cs-collage * { transition: none !important; animation: none !important; }
+}
+

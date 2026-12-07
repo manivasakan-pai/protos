@@ -128,22 +128,110 @@
     </div>`;
   }
 
-  /* Hero art for the ready dialog and email: what we pulled from the website. */
+  /* Colour helpers for the brand guide: blend two hex colours, pick readable text. */
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16));
+  const mix = (a, b2, t) => '#' + rgb(a).map((v, i) => Math.round(v * (1 - t) + rgb(b2)[i] * t).toString(16).padStart(2, '0')).join('').toUpperCase();
+  const lum = (h) => { const [r, g, bl] = rgb(h); return (0.299 * r + 0.587 * g + 0.114 * bl) / 255; };
+
+  /* Website pictures, drawn as brand duotones. kind: land | people | product | detail */
+  function pic(b, kind) {
+    const c = palette(b);
+    if (kind === 'people') {
+      return `<div class="cs-photo" style="background:linear-gradient(160deg, ${c.a}, ${c.p})">
+        <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <circle cx="62" cy="42" r="15" fill="${c.l}" opacity=".92"/>
+          <path d="M32 100 Q34 64 62 62 Q90 64 92 100Z" fill="${c.l}" opacity=".92"/>
+          <circle cx="110" cy="50" r="12" fill="${c.d}" opacity=".5"/>
+          <path d="M86 100 Q88 72 110 70 Q132 72 134 100Z" fill="${c.d}" opacity=".5"/>
+        </svg></div>`;
+    }
+    if (kind === 'product') {
+      return `<div class="cs-photo" style="background:${c.h}">
+        <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="26" y="18" width="108" height="70" rx="6" fill="#FFFFFF"/>
+          <path d="M32 18 H128 A6 6 0 0 1 134 24 V30 H26 V24 A6 6 0 0 1 32 18Z" fill="${c.p}"/>
+          <rect x="36" y="42" width="40" height="5" rx="2.5" fill="${c.d}" opacity=".7"/>
+          <rect x="36" y="52" width="28" height="5" rx="2.5" fill="${c.d}" opacity=".3"/>
+          <rect x="88" y="40" width="36" height="38" rx="4" fill="${c.a}"/>
+        </svg></div>`;
+    }
+    if (kind === 'detail') {
+      return `<div class="cs-photo" style="background:linear-gradient(200deg, ${c.d}, ${c.p})">
+        <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="96" cy="54" r="34" fill="${c.a}" opacity=".9"/>
+          <circle cx="96" cy="54" r="18" fill="${c.h}"/>
+          <path d="M0 100 Q40 70 80 86 T160 78 V100Z" fill="${c.l}" opacity=".25"/>
+        </svg></div>`;
+    }
+    return photo(b);
+  }
+
+  /* The brand guide the back end builds (same sections as the moods_fetch strips):
+     cover, logo, colours, type, pictures, cards and buttons, voice. */
+  function guideCards(b) {
+    const c = palette(b);
+    const g = b.guide || {};
+    const hf = `font-family:'${b.fonts.heading}',sans-serif`;
+    const bf = `font-family:'${b.fonts.body}',sans-serif`;
+    const on = (hex) => (lum(hex) > 0.6 ? c.d : '#FFFFFF');
+    const role = (r) => b.colors.find((x) => x.role === r) || b.colors[0];
+    const eb = (t) => `<div class="cs-g-eb">${t}</div>`;
+    const sw = (x, cls) => `<div class="cs-g-sw ${cls}" style="background:${x.hex};color:${on(x.hex)}"><span>${esc(x.role)}</span><span>${x.hex}</span></div>`;
+    const tile = (bg, inner, label, dark) =>
+      `<div class="cs-g-tile" style="background:${bg};${dark ? '' : `box-shadow:inset 0 0 0 1px ${c.d}1a;`}">${inner}<em class="cs-g-lab" style="color:${dark ? '#FFFFFF' : c.d}">${label}</em></div>`;
+    const ramp = ['#FFFFFF', c.l, mix(c.l, c.d, 0.18), mix(c.l, c.d, 0.42), mix(c.l, c.d, 0.7), c.d];
+    const cta = g.cta || `Try ${b.name}`;
+    const stat = g.stat || ['10k+', `Teams on ${b.name}`];
+    /* Outer card = size container; .cs-g-in holds the content, so its padding
+       and gaps are measured against the card, not the whole hero. */
+    const card = (inner, cls = '', style = '') => `<div class="cs-g-card ${cls}" style="--d:@D;${style}"><div class="cs-g-in">${inner}</div></div>`;
+    return [
+      card(`<div class="cs-g-top">${logo(b, { invert: lum(c.p) < 0.6 })}<span class="cs-g-eb">Brand guide</span></div>
+        <div class="cs-g-split">
+          <div class="cs-g-copy"><div class="cs-g-hl" style="${hf}">${esc(g.headline || b.name)}</div>
+            <span class="cs-g-btn" style="${bf};background:${c.h};color:${on(c.h)}">${esc(cta)}</span></div>
+          <div class="cs-g-pic">${pic(b, 'people')}</div>
+        </div>`, 'cs-g-cover', `background:${c.p};color:${on(c.p)}`),
+      card(`${eb('Logo')}<div class="cs-g-tiles">
+        ${tile('#FFFFFF', logo(b), 'Light')}
+        ${tile(c.p, logo(b, { invert: true }), 'Brand', true)}
+        ${tile(c.d, logo(b, { invert: true }), 'Dark', true)}
+        ${tile('#FFFFFF', `<i class="cs-g-sym">${logo(b, { markOnly: true })}</i>`, 'Symbol')}
+      </div>`),
+      card(`${eb('Colours')}
+        ${sw(role('Primary'), 'is-big')}
+        <div class="cs-g-sws">${['Accent', 'Highlight', 'Dark'].map((r) => sw(role(r), '')).join('')}</div>
+        <div class="cs-g-sub">Neutrals</div>
+        <div class="cs-g-ramp" style="box-shadow:inset 0 0 0 1px ${c.d}1a">${ramp.map((h) => `<i style="background:${h}"></i>`).join('')}</div>`),
+      card(`${eb('Type')}
+        <div class="cs-g-type"><b style="${hf}">Aa</b><div>
+          <div class="cs-g-fam"><strong style="${hf}">${esc(b.fonts.heading)}</strong><small>headings · 500 · 700</small></div>
+          <div class="cs-g-fam"><strong style="${bf}">${esc(b.fonts.body)}</strong><small>text · 400 · 500</small></div>
+        </div></div>
+        <div class="cs-g-sample" style="${hf}">${esc(g.sample || b.name)}</div>
+        <div class="cs-g-lines"><i></i><i></i></div>`),
+      card(`${eb('Pictures')}
+        <div class="cs-g-pics">${['land', 'people', 'product'].map((k) => `<div>${pic(b, k)}</div>`).join('')}</div>`),
+      card(`${eb('Cards and buttons')}
+        <div class="cs-g-cards">
+          <div class="cs-g-stat" style="background:${c.d};color:#FFFFFF"><b style="${hf}">${esc(stat[0])}</b><span style="${bf}">${esc(stat[1])}</span></div>
+          <div class="cs-g-note" style="background:#FFFFFF"><b style="${hf}">${esc(g.sample || b.name)}</b><span class="cs-g-lines"><i></i><i></i></span></div>
+        </div>
+        <div class="cs-g-btns"><span class="cs-g-btn" style="${bf};background:${c.p};color:${on(c.p)}">${esc(cta)}</span><span class="cs-g-btn" style="${bf};color:${c.d};box-shadow:inset 0 0 0 1px ${c.d}">${esc(g.cta2 || 'See how it works')}</span></div>`),
+      card(`${eb('Voice')}
+        <div class="cs-g-chips">${(g.voice || ['clear', 'confident', 'friendly']).map((v) => `<span style="${bf};background:${c.p};color:${on(c.p)}">${esc(v)}</span>`).join('')}</div>
+        <div class="cs-g-vl" style="${bf}">${esc(g.voiceLine || '')}</div>`),
+    ];
+  }
+
+  /* Hero art for the ready dialog and email: the company's brand guide as a row
+     of section cards that drifts past. Two copies of the row make the loop seamless. */
   function collage(b) {
     const c = palette(b);
-    const sw = b.colors.map((x, i) => `<i class="cs-sw" style="background:${x.hex};--i:${i}"></i>`).join('');
-    return `<div class="cs-collage" style="--cl:${c.l};--cp:${c.p}">
-      <div class="cs-col-bg" style="background:radial-gradient(120% 120% at 100% 0%, ${c.h}55, transparent 55%), radial-gradient(90% 90% at 0% 100%, ${c.p}26, transparent 60%), ${c.l}"></div>
-      <div class="cs-piece cs-p-logo" style="--d:0">${logo(b, { markOnly: true })}</div>
-      <div class="cs-piece cs-p-sw" style="--d:1">${sw}</div>
-      <div class="cs-piece cs-p-font" style="--d:2;color:${c.d}">
-        <b style="font-family:'${b.fonts.heading}',sans-serif">Aa</b>
-        <span><em style="font-family:'${b.fonts.heading}',sans-serif">${esc(b.fonts.heading)}</em><em style="font-family:'${b.fonts.body}',sans-serif">${esc(b.fonts.body)}</em></span>
-      </div>
-      <div class="cs-piece cs-p-s1" style="--d:3">${slide(b, 'company', 'title', b.name + ' all-hands')}</div>
-      <div class="cs-piece cs-p-s2" style="--d:4">${slide(b, 'company', 'chart', 'Growth this quarter')}</div>
-      <div class="cs-piece cs-p-ill" style="--d:5">${illustration(b)}</div>
-      <div class="cs-piece cs-p-shape" style="--d:6">${motif(b)}</div>
+    const cards = guideCards(b);
+    const row = (from) => cards.map((h, i) => h.replace('--d:@D', `--d:${from + i}`)).join('');
+    return `<div class="cs-collage" aria-hidden="true" style="--gl:${c.l};--gd:${c.d};--gm:${mix(c.d, c.l, 0.38)};background:${mix('#ECECEE', c.p, 0.06)}">
+      <div class="cs-g-view"><div class="cs-g-track">${row(0)}${row(cards.length)}</div></div>
     </div>`;
   }
 

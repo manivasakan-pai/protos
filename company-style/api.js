@@ -22,6 +22,15 @@
       fonts: { heading: 'Space Grotesk', body: 'Inter' },
       motif: 'arcs',
       logo: 'z',
+      /* Brand guide copy, as the back end reads it off the website */
+      guide: {
+        headline: 'Find anything your team has ever made',
+        sample: 'Every file, one search away',
+        cta: 'Try Zindex free', cta2: 'See how it works',
+        stat: ['2.4M', 'Files found every day'],
+        voice: ['clear', 'curious', 'practical', 'warm'],
+        voiceLine: 'A sharp, friendly guide that gets your team to the right file fast.',
+      },
     },
     'northwind.io': {
       name: 'Northwind', domain: 'northwind.io',
@@ -35,6 +44,14 @@
       fonts: { heading: 'DM Serif Display', body: 'DM Sans' },
       motif: 'waves',
       logo: 'n',
+      guide: {
+        headline: 'Freight across the sea, on time',
+        sample: 'Every container, tracked to the dock',
+        cta: 'Get a quote', cta2: 'Track a shipment',
+        stat: ['98%', 'Shipments on time'],
+        voice: ['steady', 'direct', 'expert', 'calm'],
+        voiceLine: 'A calm, expert partner that keeps every shipment moving.',
+      },
     },
     'lumenhealth.com': {
       name: 'Lumen Health', domain: 'lumenhealth.com',
@@ -48,6 +65,14 @@
       fonts: { heading: 'Fraunces', body: 'Manrope' },
       motif: 'dots',
       logo: 'l',
+      guide: {
+        headline: 'Care that fits around your life',
+        sample: 'See a doctor the same day',
+        cta: 'Book a visit', cta2: 'Find a clinic',
+        stat: ['40k', 'Patients seen each month'],
+        voice: ['kind', 'clear', 'reassuring', 'human'],
+        voiceLine: 'A kind, clear voice that makes care feel simple and close.',
+      },
     },
   };
 
@@ -69,8 +94,17 @@
       { heading: 'DM Serif Display', body: 'DM Sans' },
       { heading: 'Fraunces', body: 'Manrope' },
     ];
+    const name = word.charAt(0).toUpperCase() + word.slice(1);
     return {
-      name: word.charAt(0).toUpperCase() + word.slice(1), domain,
+      name, domain,
+      guide: {
+        headline: `${name} for teams that move fast`,
+        sample: 'Built for the way you work',
+        cta: `Try ${name}`, cta2: 'See how it works',
+        stat: ['10k+', `Teams on ${name}`],
+        voice: ['clear', 'confident', 'friendly', 'practical'],
+        voiceLine: `A clear, confident voice that says what ${name} does and why it helps.`,
+      },
       colors: [
         { hex: hsl(h, 70, 32), role: 'Primary' },
         { hex: hsl(h + 150, 85, 60), role: 'Accent' },
@@ -95,24 +129,10 @@
     { id: 'd3', title: 'December all-hands', slides: 7, edited: 'Edited 5 hours ago', look: 'soft', layout: 'image' },
   ];
 
-  /* Personal email: no company. The app's own default palette. */
-  function defaultBrand() {
-    return {
-      name: 'Default', domain: '',
-      colors: [
-        { hex: '#0D99FF', role: 'Primary' }, { hex: '#FF7A45', role: 'Accent' },
-        { hex: '#FFD43B', role: 'Highlight' }, { hex: '#1A1A1A', role: 'Dark' },
-        { hex: '#F5F5F5', role: 'Light' },
-      ],
-      fonts: { heading: 'Inter', body: 'Inter' }, motif: 'arcs', logo: 'p',
-    };
-  }
-
   window.API = {
     brandFor,
-    defaultBrand,
 
-    /* GET brandfetch.com/v2/brands/{domain}: colours, fonts, logo. Runs at sign-up. */
+    /* GET brandfetch.com/v2/brands/{domain}: colours, fonts, logo. Runs at sign-up (not shown in this proto). */
     async brandfetch(domain) {
       log('GET /brandfetch', { domain });
       await wait(900);
@@ -126,7 +146,7 @@
       await wait(250);
       const b = brandFor(domain);
       return {
-        status: state, // 'building' | 'ready'
+        status: state, // 'building' | 'ready'. The UI shows nothing until 'ready'.
         etaHours: state === 'building' ? 4 : 0,
         brand: b,
         assets: { colors: 5, fonts: 2, logos: 1, shapes: 6, pictures: 14 },
