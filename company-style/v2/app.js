@@ -32,6 +32,13 @@
     star: 'M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z',
     dots: 'M6.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM18.75 12a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z',
     left: 'M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18',
+    right: 'M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3',
+    inbox: 'M2.25 13.5h3.86a2.25 2.25 0 0 1 2.012 1.244l.256.512a2.25 2.25 0 0 0 2.013 1.244h3.218a2.25 2.25 0 0 0 2.013-1.244l.256-.512a2.25 2.25 0 0 1 2.013-1.244h3.859m-19.5.338V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18v-4.162c0-.224-.034-.447-.1-.661L19.24 5.338a2.25 2.25 0 0 0-2.15-1.588H6.911a2.25 2.25 0 0 0-2.15 1.588L2.35 13.177a2.25 2.25 0 0 0-.1.661Z',
+    send: 'M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5',
+    draft: 'm16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10',
+    archive: 'm20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z',
+    mail: 'M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75',
+    reply: 'M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3',
     cube: 'm21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9',
     grid: 'M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z',
     list: 'M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM3.75 12h.007v.008H3.75V12Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-.375 5.25h.007v.008H3.75v-.008Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z',
@@ -61,6 +68,25 @@
     { id: 'pick', label: '5 · Apply to existing decks' },
     { id: 'create', label: '6 · New deck with the style on' },
   ];
+  /* Every screen the reviewer walks, in order. Step 4 has one screen per place the style waits. */
+  const SCREENS = [
+    { step: 'email', label: 'Email: your style is ready' },
+    { step: 'auth', label: 'Email link signs you in' },
+    { step: 'ready', label: 'Ready dialog on All decks' },
+    { step: 'closed', surface: 'sidebar', group: 'Dialog closed: where it waits', label: 'A · Sidebar card' },
+    { step: 'closed', surface: 'home', label: 'B · Card on All decks' },
+    { step: 'closed', surface: 'topbar', label: 'C · Top bar button' },
+    { step: 'pick', label: 'Apply to existing decks' },
+    { step: 'create', label: 'New deck with the style on' },
+  ];
+  const screenIndex = () => Math.max(0, SCREENS.findIndex((x) => x.step === S.step && (!x.surface || x.surface === S.surface)));
+  const screenTitle = (x) => (x.surface ? `Dialog closed: ${x.label}` : x.label);
+  function goScreen(i) {
+    const x = SCREENS[i];
+    if (!x) return;
+    if (x.surface) S.surface = x.surface;
+    go(x.step);
+  }
   const LOOKS = [
     { id: 'clean', name: 'Clean' }, { id: 'bold', name: 'Bold' },
     { id: 'soft', name: 'Soft' }, { id: 'split', name: 'Split' },
@@ -72,6 +98,7 @@
     picked: new Set(), applied: new Set(), used: false, hidden: false, seen: false,
     designPick: 'look:clean', busy: false, building: false,
     gen: 0, // bumps on every step jump so stale async work stops
+    after: null, // step an email link lands on after sign-in
   };
 
   /* ---------- copy helpers ---------- */
@@ -107,28 +134,96 @@
 
   /* ---------- review bar ---------- */
   function syncBar() {
-    $('#rb-step').value = S.step;
-    $('#rb-surface').value = S.surface;
     $('#rb-brand').value = S.domain;
     const nm = $('#rb-name');
     nm.value = S.name;
     [...nm.options].forEach((o) => { o.textContent = `${S.brand.name} ${NOUN[o.value]}`; });
-    const i = STEPS.findIndex((s) => s.id === S.step);
+    const i = screenIndex(), x = SCREENS[i];
+    $('#rb-now').innerHTML = `<b>${i + 1}/${SCREENS.length}</b><span>${esc(screenTitle(x))}</span>`;
+    $('#rb-now').title = screenTitle(x);
     $('#rb-prev').disabled = i <= 0;
-    $('#rb-next').disabled = i >= STEPS.length - 1;
+    $('#rb-next').disabled = i >= SCREENS.length - 1;
+    $$('#sp-list [data-screen]').forEach((el) => {
+      const on = +el.dataset.screen === i;
+      el.classList.toggle('is-on', on);
+      on ? el.setAttribute('aria-current', 'step') : el.removeAttribute('aria-current');
+    });
+    keepBarIn();
+  }
+  /* The bar floats: drag the grip (or use arrow keys on it); the spot is kept between visits */
+  const RB_KEY = 'cs-rb-pos';
+  let barPos = null; // where the reviewer put the bar; re-applied whenever its width or the window changes
+  function keepBarIn() {
+    const rb = $('#rb');
+    if (barPos) placeBar(barPos.x, barPos.y);
+  }
+  function placeBar(x, y) {
+    const rb = $('#rb'), m = 8;
+    const sp = parseFloat(getComputedStyle(document.body).getPropertyValue('--sp-w')) || 0; // stay clear of the open screens panel
+    const left = Math.max(sp + m, Math.min(x, window.innerWidth - rb.offsetWidth - m));
+    const top = Math.max(m, Math.min(y, window.innerHeight - rb.offsetHeight - m));
+    rb.style.left = left + 'px'; rb.style.top = top + 'px';
+    rb.classList.add('is-moved');
+    return { x: left, y: top };
+  }
+  function moveBar(x, y) { barPos = placeBar(x, y); }
+  function saveBar() {
+    try { localStorage.setItem(RB_KEY, JSON.stringify(barPos)); } catch (e) { /* private mode */ }
+  }
+  function resetBar() {
+    const rb = $('#rb');
+    barPos = null; rb.classList.remove('is-moved'); rb.style.left = ''; rb.style.top = '';
+    try { localStorage.removeItem(RB_KEY); } catch (e) { /* ignore */ }
+  }
+  function initDrag() {
+    const rb = $('#rb'), grip = $('#rb-grip');
+    try { const p = JSON.parse(localStorage.getItem(RB_KEY) || 'null'); if (p && isFinite(p.x) && isFinite(p.y)) barPos = p; } catch (e) { /* ignore */ }
+    grip.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      const r = rb.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      const ac = new AbortController();
+      if (grip.setPointerCapture) grip.setPointerCapture(e.pointerId);
+      rb.classList.add('is-drag');
+      grip.addEventListener('pointermove', (ev) => moveBar(ev.clientX - dx, ev.clientY - dy), { signal: ac.signal });
+      const end = () => { ac.abort(); rb.classList.remove('is-drag'); if (barPos) saveBar(); };
+      grip.addEventListener('pointerup', end, { signal: ac.signal });
+      grip.addEventListener('pointercancel', end, { signal: ac.signal });
+    });
+    grip.addEventListener('keydown', (e) => {
+      if (e.key === 'Home') { e.preventDefault(); resetBar(); return; }
+      const d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const r = rb.getBoundingClientRect();
+      moveBar(r.left + d[0], r.top + d[1]); saveBar();
+    });
+    grip.addEventListener('dblclick', resetBar);
+    window.addEventListener('resize', keepBarIn);
   }
   function ensureBrandOption(domain) {
     const sel = $('#rb-brand');
     if (![...sel.options].some((o) => o.value === domain)) sel.add(new Option(domain, domain));
   }
+  /* Screens panel: closed by default; the Screens button in the bar opens it */
+  function setPanel(open) {
+    document.body.classList.toggle('sp-open', open);
+    const t = $('#rb-screens');
+    t.classList.toggle('is-on', open); t.setAttribute('aria-expanded', String(open));
+    keepBarIn();
+  }
   function initBar() {
-    $('#rb-step').innerHTML = STEPS.map((s) => `<option value="${s.id}">${s.label}</option>`).join('');
-    $('#rb-step').onchange = (e) => go(e.target.value);
-    $('#rb-surface').onchange = (e) => { S.surface = e.target.value; go(S.step); };
+    initDrag();
+    $('#sp-count').textContent = `${SCREENS.length} screens`;
+    $('#sp-list').innerHTML = SCREENS.map((x, i) => `<li>${x.group ? `<span class="sp-group" aria-hidden="true">${esc(x.group)}</span>` : ''}<button class="sp-item${x.surface ? ' is-sub' : ''}" data-screen="${i}" data-step="${x.step}"${x.surface ? ` data-surface="${x.surface}"` : ''}><span class="sp-n">${i + 1}</span><span>${esc(x.surface ? screenTitle(x) : x.label).replace(/^Dialog closed: /, '<span class="sr">Dialog closed: </span>')}</span></button></li>`).join('');
+    $('#sp-list').onclick = (e) => { const b = e.target.closest('[data-screen]'); if (b) goScreen(+b.dataset.screen); };
+    setPanel(false); // closed by default (Mani, 8 Dec); the Screens button opens it
+    $('#rb-screens').onclick = () => setPanel(!document.body.classList.contains('sp-open'));
+    $('#sp-x').onclick = () => { setPanel(false); $('#rb-screens').focus(); };
     $('#rb-name').onchange = (e) => { S.name = e.target.value; go(S.step); };
     $('#rb-brand').onchange = (e) => { S.domain = e.target.value; go(S.step); };
-    $('#rb-prev').onclick = () => { const i = STEPS.findIndex((s) => s.id === S.step); if (i > 0) go(STEPS[i - 1].id); };
-    $('#rb-next').onclick = () => { const i = STEPS.findIndex((s) => s.id === S.step); if (i < STEPS.length - 1) go(STEPS[i + 1].id); };
+    $('#rb-prev').onclick = () => goScreen(screenIndex() - 1);
+    $('#rb-next').onclick = () => goScreen(screenIndex() + 1);
   }
 
   /* ---------- step control ---------- */
@@ -158,7 +253,13 @@
       case 'email': app.innerHTML = emailHTML(); break;
       case 'auth':
         app.innerHTML = `<div class="au scr"><div><div class="spinner"></div><h2>Signing you in…</h2><p>${esc(email())} · the link opens ${esc(N())}</p></div></div>`;
-        { const g = S.gen; API.signInWithLink('link-token').then(() => { if (g === S.gen) { setStep('ready'); renderShell(); openReady('ready'); } }); }
+        { const g = S.gen, to = S.after; S.after = null; // a way link in the email lands on its own step
+          API.signInWithLink('link-token').then(() => {
+            if (g !== S.gen) return;
+            if (to === 'create') { S.seen = true; renderShell(); startCreate(false); return; } // same as step 6
+            const v = to === 'pick' ? 'pick' : 'ready';
+            setStep(v); renderShell(); openReady(v);
+          }); }
         break;
       case 'ready': renderShell(); openReady('ready'); break;
       case 'closed': renderShell(); setTimeout(() => ping($('#sf')), 350); break;
@@ -598,8 +699,7 @@
     const below = window.innerHeight - r.bottom >= h + 16;
     const left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8));
     tip.style.left = left + 'px';
-    const rbH = $('#rb') ? $('#rb').offsetHeight : 0;
-    tip.style.top = Math.max(rbH + 8, Math.min(below ? r.bottom + 8 : r.top - h - 8, window.innerHeight - h - 8)) + 'px';
+    tip.style.top = Math.max(8, Math.min(below ? r.bottom + 8 : r.top - h - 8, window.innerHeight - h - 8)) + 'px';
     tip.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
     tip.classList.add(below ? 'is-below' : 'is-above');
     tip.style.visibility = '';
@@ -622,27 +722,43 @@
       ['rotate(270deg)', '#FFFFFF'], ['scale(1.9)', c.d], ['scale(.6) rotate(180deg)', c.h],
     ];
     const voice = b.real ? g.voice : (g.voice || ['clear', 'confident', 'friendly']);
-    const d2 = S.decks[1] || S.decks[0];
-    return `<div class="em scr"><div class="em-box">
-      <div class="em-chrome"><i></i><i></i><i></i><span>Inbox</span></div>
-      <div class="em-head"><span class="em-av">P</span><div>
-        <h1 class="em-subj">Your ${esc(N())} is ready${n ? ` for your ${plural(n, 'deck', 'decks')}` : ''}</h1>
+    /* Way 1 picture: the deck picker. Ticked decks show the new look; the last one stays as it is */
+    const pk = S.decks.slice(0, 3), pkOn = pk.length > 1 ? pk.length - 1 : pk.length;
+    const tick = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P.check}"/></svg>`;
+    const subj = `Your ${N()} is ready${n ? ` for your ${plural(n, 'deck', 'decks')}` : ''}`;
+    const pai = '<img src="assets/pai/icon.png" alt="">';
+    /* The rest of Maya's inbox: ordinary work mail, so the new email reads as one message among many */
+    const inbox = [
+      { from: 'Presentations.AI', subj, snip: `We built ${N()} from ${b.domain}: your logo, ${assetBits().join(', ')}.`, time: '15:40', on: true },
+      { from: 'Priya Shah', subj: 'Q1 roadmap review moves to Thursday', snip: 'Same room, 10:00. Bring the latest deck.', time: '14:12', tone: '#1BAF7A' },
+      { from: 'Calendar', subj: 'December all-hands, Fri 16:00', snip: 'Accepted by 42 people. The agenda is attached.', time: '12:30', tone: '#EB6834' },
+      { from: 'Tom Becker', subj: 'Customer onboarding playbook, v3', snip: 'Two new slides on support; the rest is unchanged.', time: '11:05', tone: '#3427FF' },
+      { from: 'Finance', subj: 'Expense report approved', snip: '€184.20 goes out with the next payroll.', time: 'Yesterday', tone: '#EDA100' },
+      { from: 'Lena Ortiz', subj: 'Photos from the offsite', snip: '38 photos are in the shared folder.', time: 'Yesterday', tone: '#C2255C' },
+    ];
+    const folders = [['inbox', 'Inbox', '1'], ['star', 'Starred', ''], ['send', 'Sent', ''], ['draft', 'Drafts', ''], ['archive', 'Archive', '']];
+    return `<div class="em scr mail">
+      <header class="mail-top"><span class="mail-app">${ic('mail', 'ic-20')}Mail</span>
+        <span class="mail-search">${ic('search', 'ic-16')}<span>Search mail</span></span><span class="mail-me">M</span></header>
+      <div class="mail-main">
+      <nav class="mail-rail" aria-label="Folders"><span class="mail-compose">${ic('draft', 'ic-16')}<span>Compose</span></span>
+        ${folders.map(([i, t, k], x) => `<span class="mail-fold${x ? '' : ' is-on'}" title="${t}">${ic(i, 'ic-16')}<span>${t}</span>${k ? `<b>${k}</b>` : ''}</span>`).join('')}</nav>
+      <div class="mail-list"><div class="mail-list-h">Inbox</div>
+        ${inbox.map((m) => `<div class="mail-item${m.on ? ' is-on is-new' : ''}"><span class="mail-av" style="${m.on ? '' : `background:${m.tone}`}">${m.on ? pai : esc(m.from.charAt(0))}</span>
+          <div class="mail-it"><div class="mail-it-top"><b>${esc(m.from)}</b><time>${m.time}</time></div><div class="mail-it-subj">${esc(m.subj)}</div><div class="mail-it-snip">${esc(m.snip)}</div></div></div>`).join('')}</div>
+      <div class="mail-read"><div class="em-box">
+      <div class="mail-tools"><span title="Archive">${ic('archive', 'ic-16')}</span><span title="Star">${ic('star', 'ic-16')}</span><span class="mail-reply">${ic('reply', 'ic-16')}Reply</span></div>
+      <div class="em-head"><span class="em-av">${pai}</span><div>
+        <h1 class="em-subj">${esc(subj)}</h1>
         <div class="em-from">Presentations.AI · to ${esc(email())}</div></div><span class="em-time">Today, 15:40</span></div>
       <div class="em-body">
-        <div class="em-brand"><i></i>Presentations.AI</div>
+        <div class="em-brand"><img src="assets/pai/logo.png" alt="Presentations.AI"></div>
         <div class="em-hero">${CS.collage(b).replace('cs-collage"', 'cs-collage is-still"')}</div>
         <h2>Your decks can match ${esc(b.domain)} now</h2>
         <p>Hi Maya,</p>
         <p>We built ${esc(N())} from ${esc(b.domain)}: your logo, ${andList(assetBits())}, set up for slides. Nothing on your decks has changed; you choose where it goes.</p>
         <div class="em-cta"><button class="btn btn-primary btn-lg" data-act="email-cta">Open ${esc(N())}</button></div>
 
-        ${n ? `<section class="em-sec">
-          <h3>Your ${plural(n, 'deck', 'decks')} in ${esc(N())}</h3>
-          <p class="em-cap">A preview, not a change: each deck stays as it is until you apply the style.</p>
-          <div class="em-decks">${S.decks.map((d) => `<div class="em-deck">
-            <div class="em-ba"><span class="em-th">${CS.slide(b, d.look, d.layout, d.title)}</span><span class="em-arrow">→</span><span class="em-th is-after">${CS.slide(b, 'company', d.layout, d.title)}</span></div>
-            <div class="em-dmeta"><b>${esc(d.title)}</b><span>${d.slides} slides · ${esc(d.edited)}</span></div></div>`).join('')}</div>
-        </section>` : ''}
 
         <section class="em-sec">
           <h3>What we took from ${esc(b.domain)}</h3>
@@ -664,10 +780,22 @@
         <section class="em-sec">
           <h3>Two ways to use it</h3>
           <div class="em-ways">
-            <div class="em-way"><div class="em-way-img em-pair"><span class="em-b">${CS.slide(b, d2.look, d2.layout, d2.title)}</span><span class="em-a">${CS.slide(b, 'company', d2.layout, d2.title)}</span></div>
-              <b>Apply to your decks</b><p>Tick a deck to see it in the new look, then apply. Undo puts the old look back.</p></div>
-            <div class="em-way"><div class="em-way-img em-mock"><div class="em-mock-box"><i></i><i></i><span class="em-mock-chip">${CS.logo(b, { markOnly: true })}${esc(N())}</span></div></div>
-              <b>Start a new deck</b><p>Design opens set to ${esc(N())} on the Create page. Describe the deck; we build it in your style.</p></div>
+            <div class="em-way"><div class="em-way-img em-pick" style="--tint:${c.p}">
+                <div class="em-pk-card">
+                  ${pk.map((d, i) => `<div class="em-pk-row${i < pkOn ? ' is-on' : ''}"><span class="em-pk-cb">${i < pkOn ? tick : ''}</span>
+                    <span class="em-pk-th">${CS.slide(b, i < pkOn ? 'company' : d.look, d.layout, d.title)}</span>
+                    <span class="em-pk-t"><b>${esc(d.title)}</b><span>${i < pkOn ? esc(N()) : `${d.slides} slides`}</span></span></div>`).join('')}
+                  <div class="em-pk-foot"><span class="em-pk-go">Apply to ${plural(pkOn, 'deck', 'decks')}</span></div></div></div>
+              <div class="em-way-txt"><b>Apply to your decks</b>
+                <p>${n ? `Pick from your ${plural(n, 'deck', 'decks')}. ` : 'Pick the decks. '}Each one shows the new look before you apply; one undo puts the old look back.</p>
+                <button class="em-way-go" data-act="email-way" data-to="pick">Choose decks${ic('arrowR', 'ic-16')}</button></div></div>
+            <div class="em-way"><div class="em-way-img em-make" style="--tint:${c.p}">
+                <div class="em-mk-card"><div class="em-mk-q">Q1 plan for the sales team</div>
+                  <div class="em-mk-row"><span class="em-mock-chip">${CS.logo(b, { markOnly: true })}${esc(N())}</span><span class="em-mk-go">${ic('up', 'ic-12')}</span></div></div>
+                <span class="em-mk-slide">${CS.slide(b, 'company', 'title', 'Q1 plan for the sales team')}</span></div>
+              <div class="em-way-txt"><b>Start a new deck</b>
+                <p>Create opens with ${esc(N())} on. Describe the deck in a line; we build the slides with your logo, colours and fonts.</p>
+                <button class="em-way-go" data-act="email-way" data-to="create">Open Create${ic('arrowR', 'ic-16')}</button></div></div>
           </div>
         </section>
 
@@ -687,7 +815,7 @@
 
         <div class="em-cta em-cta-end"><button class="btn btn-primary btn-lg" data-act="email-cta">Open ${esc(N())}</button></div>
         <div class="em-fine">You get this email because ${esc(email())} signed up with a work email. We send it once, when your style is ready.</div>
-      </div></div></div>`;
+      </div></div></div></div></div>`;
   }
 
   /* ---------- toast ---------- */
@@ -714,6 +842,7 @@
     if (act !== 'bell') { const np = $('#np'); np && np.remove(); }
     switch (act) {
       case 'email-cta': go('auth'); break;
+      case 'email-way': S.after = t.dataset.to; go('auth'); break;
       case 'open-ready': setStep('ready'); openReady('ready'); break;
       case 'close-dlg': if (!S.busy) closeReady(); break;
       case 'hide-sf': e.stopPropagation(); S.hidden = true; refreshSurfaces(); toast({ title: `${N()} is in Design`, text: 'Open it from Design on the Create page, any time.' }); break;
