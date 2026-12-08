@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply to a deck: picture options</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300..900&family=DM+Serif+Display&family=DM+Sans:wght@400;700&family=Fraunces:wght@600;700&family=Manrope:wght@400;700&family=Outfit:wght@300..900&family=Inter+Tight:wght@300..900&family=Montserrat:wght@300..900&family=Noto+Sans:wght@300..900&family=Libre+Franklin:wght@300..900&family=Nunito+Sans:wght@300..900&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="slides.css">
+  <link rel="stylesheet" href="app.css">
+  <style>
+    /* Explore page only: options for the "Apply to your decks" picture in the email */
+    body { overflow: auto; background: #EDEDED; }
+    .xh { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 24px; background: #1A1A1A; color: #fff; font-size: 12px; }
+    .xh b { font-size: 13px; font-weight: 600; }
+    .xh > span { color: #B2B2B2; }
+    .xh label { display: inline-flex; align-items: center; gap: 6px; color: #B2B2B2; }
+    .xh label:first-of-type { margin-left: auto; }
+    .xh select { height: 28px; padding: 0 6px; border-radius: 6px; border: 1px solid #3A3A3A; background: #262626; color: #fff; font: inherit; }
+    .xg { display: grid; grid-template-columns: repeat(auto-fill, minmax(600px, 1fr)); gap: 24px; padding: 24px; align-items: start; }
+    .xo { background: #fff; border-radius: 12px; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px -12px rgb(0 0 0 / .18); }
+    .xo-h { display: flex; gap: 10px; align-items: baseline; padding: 16px 20px 0; }
+    .xo-h b { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: rgb(var(--ink)); color: #fff; font-size: 12px; }
+        .xo-h div { min-width: 0; }
+    .xo-h strong { display: block; font-size: 14px; line-height: 20px; font-weight: 600; }
+    .xo-h p { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: rgb(var(--ink-2)); }
+    .xo .em-body { padding: 4px 20px 22px; }
+    .xo .em-sec { margin-top: 14px; padding-top: 16px; }
+    .em-way.is-stack { grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    .em-way.is-stack .em-way-txt p { max-width: 440px; }
+
+    .xp { position: relative; border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--tint, #fff) 10%, rgb(var(--sunken))); }
+    .sh { box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 10px 22px -12px rgb(16 12 60 / .38); }
+    .sh-lg { box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 20px 40px -18px rgb(16 12 60 / .55); }
+
+    /* The dummy slide: placeholder bars, the company's logo and colours. Sized in cqw like every slide. */
+    .dm { padding: 6cqw 7cqw; border-radius: 1.6cqw; }
+    .dm i { display: block; border-radius: 1cqw; }
+    .dm-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4.5cqw; }
+    .dm-top .cs-logo { font-size: 3.4cqw; }
+    .dm-ph { width: 16cqw; height: 4.4cqw; border-radius: 1.2cqw !important; }
+    .dm-tag { width: 9cqw; height: 2.8cqw; border-radius: 2cqw !important; }
+    .dm-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.12fr; gap: 5cqw; }
+    .dm-copy { display: flex; flex-direction: column; justify-content: center; gap: 1.8cqw; }
+    .dm-k { width: 10cqw; height: 1.6cqw; margin-bottom: .8cqw; }
+    .dm-h { width: 100%; height: 4.2cqw; }
+    .dm-h + .dm-h { width: 68%; margin-bottom: 1cqw; }
+    .dm-l { width: 92%; height: 1.5cqw; }
+    .dm-l + .dm-l { width: 84%; }
+    .dm-l + .dm-l + .dm-l { width: 62%; }
+    .dm-b { width: 15cqw; height: 4.4cqw; margin-top: 1.6cqw; border-radius: 1.4cqw !important; }
+    .dm-art { position: relative; min-height: 30cqw; border-radius: 3cqw !important; overflow: hidden; }
+    .dm-art i { position: absolute; }
+    .dm-art .dm-c { width: 62%; aspect-ratio: 1; right: -14%; top: -16%; border-radius: 50% !important; }
+    .dm-art .dm-s { width: 40%; aspect-ratio: 1; left: 13%; bottom: 12%; border-radius: 3cqw !important; }
+
+    /* A: one themed slide in the side picture */
+    .xa { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 0 9%; }
+    .xa > .dm { width: 100%; }
+
+    /* B: the plain slide, and the same slide in the theme over it */
+    .xb { aspect-ratio: 4 / 3; }
+    .xb > .dm { position: absolute; }
+    .xb > .dm.is-plain { top: 11%; left: 8%; width: 62%; }
+    .xb > .dm.is-theme { right: 7%; bottom: 11%; width: 70%; }
+
+    /* C: plain, then themed, full width */
+    .xc { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 24px 22px; }
+    .xc > .dm.is-plain { flex: 0 0 38%; }
+    .xc > .dm.is-theme { flex: 0 0 48%; }
+    .xc-arrow { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: rgb(var(--ink)); box-shadow: 0 0 0 1px rgb(var(--line)); }
+    .xc-arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* D: one big themed slide and its colours */
+    .xd { display: flex; align-items: center; gap: 14px; padding: 18px; }
+    .xd > .dm { flex: 1; min-width: 0; }
+    .xd-sw { display: flex; flex-direction: column; gap: 8px; }
+    .xd-sw i { display: block; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+  </style>
+</head>
+<body>
+  <div class="xh">
+    <b>Apply to a deck: picture options</b>
+    <span>A dummy slide in the new theme and colours. The text and link stay the same. Reply with a letter.</span>
+    <label>Company <select id="x-brand"></select></label>
+    <label>Name <select id="x-name"><option value="style">style</option><option value="look">look</option><option value="theme">theme</option></select></label>
+  </div>
+  <main class="xg" id="xg"></main>
+
+  <script src="brands/brands.js"></script>
+  <script src="api.js"></script>
+  <script src="slides.js"></script>
+  <script>
+  (function () {
+    const $ = (s) => document.querySelector(s);
+    const esc = (s) => CS.esc(s);
+    const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    const ARROW = svg('M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3');
+    const q = new URLSearchParams(location.hash.slice(1));
+    const st = { brand: q.get('brand') || 'dropbox.com', name: ['style', 'look', 'theme'].includes(q.get('name')) ? q.get('name') : 'look' };
+
+    function text() {
+      return `<div class="em-way-txt"><b>Apply to a deck</b>
+        <p>Pick one of your 3 decks. It opens in the editor with the new look on; one undo puts the old look back.</p>
+        <span class="em-way-go">Choose a deck${ARROW.replace('<svg', '<svg class="ic ic-16"')}</span></div>`;
+    }
+    function option(key, title, note, pic, stack) {
+      return `<section class="xo" id="opt-${key}"><div class="xo-h"><b>${key}</b><div><strong>${title}</strong><p>${note}</p></div></div>
+        <div class="em-body"><section class="em-sec"><h3>Two ways to use it</h3><div class="em-ways">
+          <div class="em-way${stack ? ' is-stack' : ''}">${pic}${text()}</div></div></section></div></section>`;
+    }
+
+    /* Dummy slide. theme: the company's logo and colours. plain: the same slide in greys, no logo */
+    function dummy(b, plain, cls) {
+      const c = CS.palette(b);
+      const k = plain
+        ? { bg: '#FFFFFF', top: '<i class="dm-ph" style="background:#E3E3E3"></i>', tag: '#EDEDED', k: '#D6D6D6', h: '#CFCFCF', l: '#E6E6E6', b: '#D6D6D6', art: '#EFEFEF', c1: '#E2E2E2', c2: '#E8E8E8' }
+        : { bg: c.l, top: CS.logo(b, { on: c.l }), tag: c.h, k: c.p, h: c.d, l: c.d + '2e', b: c.p, art: c.p, c1: c.h, c2: c.a };
+      return `<div class="cs-slide dm ${plain ? 'is-plain' : 'is-theme'} ${cls}" style="background:${k.bg}">
+        <div class="dm-top">${k.top}<i class="dm-tag" style="background:${k.tag}"></i></div>
+        <div class="dm-main"><div class="dm-copy"><i class="dm-k" style="background:${k.k}"></i>
+          <i class="dm-h" style="background:${k.h}"></i><i class="dm-h" style="background:${k.h}"></i>
+          <i class="dm-l" style="background:${k.l}"></i><i class="dm-l" style="background:${k.l}"></i><i class="dm-l" style="background:${k.l}"></i>
+          <i class="dm-b" style="background:${k.b}"></i></div>
+          <div class="dm-art" style="background:${k.art}"><i class="dm-c" style="background:${k.c1}"></i><i class="dm-s" style="background:${k.c2}"></i></div></div></div>`;
+    }
+
+    function render() {
+      const b = API.brandFor(st.brand), c = CS.palette(b), N = `${b.name} ${st.name}`;
+      const tint = `style="--tint:${c.p}"`;
+      [...$('#x-name').options].forEach((o) => { o.textContent = `${b.name} ${o.value}`; });
+
+      const A = `<div class="xp xa" ${tint}>${dummy(b, false, 'sh-lg')}</div>`;
+      const B = `<div class="xp xb" ${tint}>${dummy(b, true, 'sh')}${dummy(b, false, 'sh-lg')}</div>`;
+      const C = `<div class="xp xc" ${tint}>${dummy(b, true, 'sh')}<span class="xc-arrow">${ARROW}</span>${dummy(b, false, 'sh-lg')}</div>`;
+      const D = `<div class="xp xd" ${tint}>${dummy(b, false, 'sh-lg')}<div class="xd-sw">${[c.p, c.a, c.h, c.d, c.l].map((x) => `<i style="background:${x}"></i>`).join('')}</div></div>`;
+
+      $('#xg').innerHTML = [
+        option('A', 'One slide in the new theme', `A dummy slide with the ${esc(b.name)} logo and colours, in the side picture.`, A, false),
+        option('B', 'Plain slide, then the theme over it', 'The same dummy slide in greys behind, and in the new theme in front.', B, false),
+        option('C', 'Plain to themed, full width', 'The plain slide and the themed slide side by side, with an arrow.', C, true),
+        option('D', 'Themed slide and its colours', 'One big themed slide with the 5 colours it uses.', D, true),
+      ].join('');
+      history.replaceState(null, '', `#brand=${st.brand}&name=${st.name}`);
+    }
+
+    $('#x-brand').innerHTML = Object.keys(window.REAL_BRANDS).map((d) => `<option value="${d}">${d}</option>`).join('');
+    $('#x-brand').value = st.brand; $('#x-name').value = st.name;
+    $('#x-brand').onchange = (e) => { st.brand = e.target.value; render(); };
+    $('#x-name').onchange = (e) => { st.name = e.target.value; render(); };
+    render();
+  })();
+  </script>
+
+</body>
+</html>

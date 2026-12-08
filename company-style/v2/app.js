@@ -66,7 +66,8 @@
     { id: 'ready', label: '3 · Ready dialog on All decks' },
     { id: 'closed', label: '4 · Dialog closed: where it waits' },
     { id: 'pick', label: '5 · Apply to existing decks' },
-    { id: 'create', label: '6 · New deck with the style on' },
+    { id: 'editor', label: '6 · Editor: the style goes on' },
+    { id: 'create', label: '7 · New deck with the style on' },
   ];
   /* Every screen the reviewer walks, in order. Step 4 has one screen per place the style waits. */
   const SCREENS = [
@@ -76,7 +77,8 @@
     { step: 'closed', surface: 'sidebar', group: 'Dialog closed: where it waits', label: 'A · Sidebar card' },
     { step: 'closed', surface: 'home', label: 'B · Card on All decks' },
     { step: 'closed', surface: 'topbar', label: 'C · Top bar button' },
-    { step: 'pick', label: 'Apply to existing decks' },
+    { step: 'pick', label: 'Pick one deck to apply' },
+    { step: 'editor', label: 'Editor: the style goes on' },
     { step: 'create', label: 'New deck with the style on' },
   ];
   const screenIndex = () => Math.max(0, SCREENS.findIndex((x) => x.step === S.step && (!x.surface || x.surface === S.surface)));
@@ -97,6 +99,8 @@
     brand: null, decks: [], extraDeck: null,
     picked: new Set(), applied: new Set(), used: false, hidden: false, seen: false,
     designPick: 'look:clean', busy: false, building: false,
+    pickedId: null, // the one deck chosen in the picker (one deck at a time)
+    edSlide: 0, edOn: false,
     gen: 0, // bumps on every step jump so stale async work stops
     after: null, // step an email link lands on after sign-in
   };
@@ -229,10 +233,10 @@
   /* ---------- step control ---------- */
   function resetFor(step) {
     S.brand = API.brandFor(S.domain);
-    S.applied = new Set(); S.picked = new Set(S.decks.map((d) => d.id));
+    S.applied = new Set(); S.pickedId = step === 'editor' && S.decks[0] ? S.decks[0].id : null;
     S.used = false; S.hidden = false; S.seen = false; S.extraDeck = null; S.busy = false;
     S.designPick = step === 'create' ? 'company' : 'look:clean';
-    S.seen = ['closed', 'pick', 'create'].includes(step);
+    S.seen = ['closed', 'pick', 'editor', 'create'].includes(step);
     S.building = false;
   }
   function setStep(step) { S.step = step; writeHash(); }
@@ -264,6 +268,7 @@
       case 'ready': renderShell(); openReady('ready'); break;
       case 'closed': renderShell(); setTimeout(() => ping($('#sf')), 350); break;
       case 'pick': renderShell(); openReady('pick'); break;
+      case 'editor': openEditor(S.pickedId); break;
       case 'create': renderShell(); startCreate(false); break;
       default: renderShell();
     }
@@ -422,7 +427,7 @@
     }
     if (where === 'home') {
       return `<div class="sf-home" id="sf">${mark()}<div><b>Your ${esc(N())} is ready</b>
-            <p>Built from ${esc(b.domain)}: logo, ${assetBits().join(', ')}. Put it on your ${plural(S.decks.length, 'deck', 'decks')} or a new one.</p></div>
+            <p>Built from ${esc(b.domain)}: logo, ${assetBits().join(', ')}. Put it on a deck or start a new one.</p></div>
             <button class="btn btn-secondary btn-sm" data-act="open-ready">Open it</button>
             <button class="sf-x" data-act="hide-sf" aria-label="Hide">${ic('x', 'ic-16')}</button></div>`;
     }
@@ -464,13 +469,13 @@
     $('#dlgView').innerHTML = `<div class="dlg-view dlg-body">
       <div class="dlg-eyebrow">${ic('sparkles', 'ic-16')}Built from ${esc(b.domain)}</div>
       <h2 class="dlg-title" id="dlgT">Your ${esc(N())} is ready</h2>
-      <p class="dlg-text">We read ${esc(b.domain)} and set up your logo, colours, fonts and pictures for slides. Put it on your ${plural(S.decks.length, 'deck', 'decks')}, or start a new one with it.</p>
+      <p class="dlg-text">We read ${esc(b.domain)} and set up your logo, colours, fonts and pictures for slides. Put it on a deck, or start a new one with it.</p>
       <ul class="dlg-assets">
         ${[logoLine(), ...assetBits()].map((t) => `<li>${ic('check', 'ic-16')}${t}</li>`).join('')}
       </ul>
       <div class="dlg-actions">
         <button class="btn btn-secondary btn-lg" data-act="to-create">Start a new deck</button>
-        <button class="btn btn-primary btn-lg" data-act="to-pick">Apply to my decks</button>
+        <button class="btn btn-primary btn-lg" data-act="to-pick">Apply to a deck</button>
       </div>
       <p class="dlg-note">Nothing changes on a deck until you apply the style.</p>
     </div>`;
@@ -480,97 +485,104 @@
   function showPick() {
     setStep('pick');
     $('#dlgHero').classList.add('is-gone');
-    const decks = S.decks;
     $('#dlgView').innerHTML = `<div class="dlg-view" style="min-height:0">
       <div class="pk-head"><button class="icon-btn" data-act="back-ready" aria-label="Back">${ic('left', 'ic-16')}</button>
-        <div><h2 class="pk-title" id="dlgT">Choose decks for ${esc(N())}</h2>
-        <p class="pk-sub">The look changes, not your words: text and slide order stay as they are.</p></div></div>
-      <div class="pk-list" id="pkList">
-        <button class="pk-all" data-act="pick-all"><span class="cb" id="pkAllCb">${ic('check')}</span><span id="pkAllTxt"></span></button>
-        ${decks.map((d) => `<button class="pk-row" data-act="pick" data-id="${d.id}" id="pk-${d.id}">
-          <span class="pk-state"><span class="cb">${ic('check')}</span></span>
+        <div><h2 class="pk-title" id="dlgT">Choose a deck for ${esc(N())}</h2>
+        <p class="pk-sub">It opens in the editor with the new look on. Your words and slide order stay.</p></div></div>
+      <div class="pk-list" id="pkList" role="radiogroup" aria-labelledby="dlgT">
+        ${S.decks.map((d) => `<button class="pk-row" role="radio" aria-checked="false" data-act="pick" data-id="${d.id}" id="pk-${d.id}">
+          <span class="pk-state"><span class="rd"></span></span>
           <span class="pk-thumb"><span class="dk-art">${CS.slide(S.brand, d.look, d.layout, d.title)}</span><span class="dk-art pk-after">${CS.slide(S.brand, 'company', d.layout, d.title)}</span></span>
           <span style="flex:1;min-width:0"><b>${esc(d.title)}</b><span>${d.slides} slides · ${esc(d.edited)}</span></span>
         </button>`).join('')}
       </div>
-      <div class="pk-foot"><p id="pkNote">Ticked decks show the new look. Each old look stays in version history.</p>
+      <div class="pk-foot"><p id="pkNote">One deck at a time. The old look stays in version history.</p>
         <button class="btn btn-ghost" data-act="close-dlg">Cancel</button>
-        <button class="btn btn-primary" data-act="apply" id="applyBtn"></button></div>
+        <button class="btn btn-primary" data-act="apply" id="applyBtn">Open in editor</button></div>
     </div>`;
     syncPick();
   }
   function syncPick() {
-    const n = S.picked.size, total = S.decks.length;
-    S.decks.forEach((d) => { const r = $('#pk-' + d.id); r && r.classList.toggle('is-on', S.picked.has(d.id)); });
-    const cb = $('#pkAllCb');
-    cb.classList.toggle('is-on', n === total); cb.classList.toggle('is-some', n > 0 && n < total);
-    $('#pkAllTxt').textContent = `All decks · ${total}`;
-    const btn = $('#applyBtn');
-    btn.disabled = n === 0;
-    btn.textContent = n === 0 ? 'Tick a deck first' : `Apply to ${plural(n, 'deck', 'decks')}`;
+    S.decks.forEach((d) => {
+      const r = $('#pk-' + d.id); if (!r) return;
+      const on = S.pickedId === d.id;
+      r.classList.toggle('is-on', on); r.setAttribute('aria-checked', String(on));
+    });
+    $('#applyBtn').disabled = !S.pickedId;
   }
 
-  async function doApply() {
-    if (S.busy || !S.picked.size) return;
-    S.busy = true;
-    const g = S.gen;
-    const ids = S.decks.filter((d) => S.picked.has(d.id)).map((d) => d.id);
-    const btn = $('#applyBtn');
-    $$('.pk-row, .pk-all, [data-act="back-ready"], .pk-foot .btn-ghost').forEach((x) => { x.disabled = true; });
-    $('.dlg-x').style.visibility = 'hidden';
-    const spin = (id) => { const s = $('#pk-' + id + ' .pk-state'); if (s) s.innerHTML = '<span class="spinner"></span>'; };
-    btn.disabled = true; btn.textContent = `Applying 1 of ${ids.length}…`;
-    $('#pkNote').textContent = 'One deck at a time. Your words stay as they are.';
-    spin(ids[0]);
-    await API.applyMode(ids, (id, i) => {
-      if (g !== S.gen) return;
-      const s = $('#pk-' + id + ' .pk-state'); if (s) s.innerHTML = `<span class="pk-done">${ic('check')}</span>`;
-      if (ids[i + 1]) { spin(ids[i + 1]); btn.textContent = `Applying ${i + 2} of ${ids.length}…`; }
-    });
-    if (g !== S.gen) return;
-    btn.textContent = 'Done';
-    await wait(450);
-    if (g !== S.gen) return;
-    S.busy = false;
-    closeDialogPlain();
-    ids.forEach((id) => S.applied.add(id));
-    S.used = true; refreshSurfaces();
-    await wait(200);
-    if (g !== S.gen) return;
-    const grid = $('#grid');
-    const sc = $('#hmScroll');
-    if (grid && sc) sc.scrollTo({ top: grid.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 72, behavior: 'smooth' });
-    await wait(450);
-    if (g !== S.gen) return;
-    ids.forEach((id, i) => setTimeout(() => { if (g === S.gen) restyleCard(id, true); }, i * 260));
-    toast({
-      title: `${N()} is on ${plural(ids.length, 'deck', 'decks')}`,
-      text: 'Old looks stay in version history; Undo here puts them back.',
-      action: 'Undo',
-      onAction: () => undoApply(ids),
-    });
+  /* ---------- editor: the chosen deck opens and the style goes on while you watch ---------- */
+  const ED_TITLES = ['Where we are', 'Numbers that matter', 'What customers say', 'What changed this quarter', 'Risks and asks', 'Plan for next quarter', 'Team and owners', 'Timeline', 'Next steps', 'Questions', 'Appendix'];
+  const ED_LAYOUTS = ['chart', 'image', 'title'];
+  const edDeck = () => S.decks.find((x) => x.id === S.pickedId) || S.decks[0];
+  const edSlides = (d) => Array.from({ length: d.slides }, (_, i) => (i ? { layout: ED_LAYOUTS[(i - 1) % 3], title: ED_TITLES[(i - 1) % ED_TITLES.length] } : { layout: d.layout, title: d.title }));
+  const lookName = (d) => (LOOKS.find((l) => l.id === d.look) || LOOKS[0]).name;
+  function edPaint(el, look, s) {
+    if (!el) return;
+    el.innerHTML = CS.slide(S.brand, look, s.layout, s.title);
+    el.dataset.look = look;
+    el.classList.remove('is-flip'); void el.offsetWidth; el.classList.add('is-flip');
   }
-  function restyleCard(id, glow) {
-    const card = $('#dk-' + id); if (!card) return;
-    const d = allDecks().find((x) => x.id === id);
-    const thumb = $('.dk-thumb', card), old = $('.dk-art', thumb);
-    const next = document.createElement('div');
-    next.className = 'dk-art is-next';
-    next.innerHTML = CS.slide(S.brand, lookOf(d), d.layout, d.title);
-    thumb.insertBefore(next, $('.dk-star', thumb));
-    void next.offsetWidth;
-    next.classList.remove('is-next'); old.style.opacity = '0';
-    setTimeout(() => old.remove(), 650);
-    $('.dk-meta', card).innerHTML = esc(d.edited) + (lookOf(d) === 'company' ? ` · <b>${esc(N())}</b>` : '');
-    if (glow) { card.classList.add('is-glow'); setTimeout(() => card.classList.remove('is-glow'), 1600); }
+  function openEditor(id) {
+    setStep('editor');
+    S.pickedId = id || (S.decks[0] && S.decks[0].id); S.edSlide = 0; S.edOn = false; S.used = true;
+    const d = edDeck(), b = S.brand, slides = edSlides(d);
+    $('#app').innerHTML = `<div class="ed scr">
+      <header class="ed-top">
+        <button class="icon-btn" data-act="ed-back" aria-label="Back to All decks">${ic('left', 'ic-16')}</button>
+        <div class="ed-name"><b>${esc(d.title)}</b><span>${d.slides} slides · Saved</span></div>
+        <div class="ed-tools">
+          <span class="ed-design" id="edDesign" title="Design">${ic('palette', 'ic-16')}${esc(lookName(d))}</span>
+          <button class="btn btn-secondary btn-sm">${ic('userPlus', 'ic-16')}Share</button>
+          <button class="btn btn-primary btn-sm">Present</button>
+        </div>
+      </header>
+      <div class="ed-main">
+        <nav class="ed-rail" aria-label="Slides">${slides.map((s, i) => `<button class="ed-th${i ? '' : ' is-on'}" data-act="ed-slide" data-i="${i}" aria-label="Slide ${i + 1}"><span class="ed-n">${i + 1}</span><span class="ed-art" data-look="${d.look}">${CS.slide(b, d.look, s.layout, s.title)}</span></button>`).join('')}</nav>
+        <div class="ed-stage">
+          <div class="ed-status" id="edStatus" aria-live="polite"><span class="spinner"></span>Applying ${esc(N())}</div>
+          <div class="ed-canvas" id="edCanvas"><span class="ed-art" data-look="${d.look}">${CS.slide(b, d.look, slides[0].layout, slides[0].title)}</span></div>
+        </div>
+      </div></div>`;
+    edApply(true);
   }
-  async function undoApply(ids) {
-    await API.undoApply(ids);
-    ids.forEach((id) => S.applied.delete(id));
-    ids.forEach((id) => restyleCard(id, false));
-    S.used = S.designPick === 'company' || !!S.extraDeck;
-    refreshSurfaces();
-    toast({ title: `Old looks are back on ${plural(ids.length, 'deck', 'decks')}`, text: `${N()} stays in Design for your next deck.` });
+  /* on: the style goes on, canvas first, then slide by slide down the rail. off: Undo, the old look comes back the same way */
+  async function edApply(on) {
+    const g = S.gen, d = edDeck(), slides = edSlides(d), look = on ? 'company' : d.look, st = $('#edStatus');
+    st.classList.remove('is-done');
+    st.innerHTML = `<span class="spinner"></span>${on ? `Applying ${esc(N())}` : 'Putting the old look back'}`;
+    on ? API.applyMode([d.id]) : API.undoApply([d.id]);
+    await wait(on ? 500 : 200);
+    if (g !== S.gen || !$('#edCanvas')) return;
+    edPaint($('#edCanvas .ed-art'), look, slides[S.edSlide]);
+    const th = $$('.ed-th .ed-art');
+    for (let i = 0; i < th.length; i++) {
+      await wait(110);
+      if (g !== S.gen || !$('#edCanvas')) return;
+      edPaint(th[i], look, slides[i]);
+      if (on) st.innerHTML = `<span class="spinner"></span>Applying ${esc(N())} · slide ${i + 1} of ${slides.length}`;
+    }
+    S.edOn = on;
+    on ? S.applied.add(d.id) : S.applied.delete(d.id);
+    st.classList.add('is-done');
+    st.innerHTML = `${ic('check', 'ic-16')}${on ? `${esc(N())} is on all ${slides.length} slides` : 'Old look is back'}`;
+    $('#edDesign').innerHTML = on ? `<span class="dz-logo">${CS.logo(S.brand, { markOnly: true })}</span>${esc(N())}` : `${ic('palette', 'ic-16')}${esc(lookName(d))}`;
+    if (on) toast({ title: `${N()} is on ${d.title}`, text: 'Your words and slide order stay. Undo puts the old look back.', action: 'Undo', onAction: () => edApply(false) });
+    else toast({ title: `Old look is back on ${d.title}`, text: `${N()} stays in Design for your next deck.` });
+  }
+  function edShow(i) {
+    const d = edDeck(), s = edSlides(d)[i], art = $$('.ed-th .ed-art')[i];
+    if (!s || !art) return;
+    S.edSlide = i;
+    $$('.ed-th').forEach((x, k) => x.classList.toggle('is-on', k === i));
+    const c = $('#edCanvas .ed-art');
+    c.innerHTML = CS.slide(S.brand, art.dataset.look, s.layout, s.title); c.dataset.look = art.dataset.look;
+  }
+  function edBack() {
+    const id = S.pickedId;
+    renderShell('decks');
+    const c = $('#dk-' + id);
+    if (c) { c.classList.add('is-glow'); setTimeout(() => c.classList.remove('is-glow'), 1600); }
   }
 
   /* Close the ready dialog: it shrinks into the surface where it waits. */
@@ -708,6 +720,18 @@
   function hideTip() { clearTimeout(tipTimer); const t = $('#tip'); t && t.remove(); }
   window.addEventListener('resize', hideTip);
 
+  /* Dummy slide in the new theme: placeholder bars with the company's logo and colours (Mani picked it, 8 Dec) */
+  function themedSlide(b) {
+    const c = CS.palette(b), l = c.d + '2e';
+    return `<div class="cs-slide dm" style="background:${c.l}">
+      <div class="dm-top">${CS.logo(b, { on: c.l })}<i class="dm-tag" style="background:${c.h}"></i></div>
+      <div class="dm-main"><div class="dm-copy"><i class="dm-k" style="background:${c.p}"></i>
+        <i class="dm-h" style="background:${c.d}"></i><i class="dm-h" style="background:${c.d}"></i>
+        <i class="dm-l" style="background:${l}"></i><i class="dm-l" style="background:${l}"></i><i class="dm-l" style="background:${l}"></i>
+        <i class="dm-b" style="background:${c.p}"></i></div>
+        <div class="dm-art" style="background:${c.p}"><i class="dm-c" style="background:${c.h}"></i><i class="dm-s" style="background:${c.a}"></i></div></div></div>`;
+  }
+
   /* ---------- email (v2: detailed, with a picture of every part) ---------- */
   const lumOf = (h) => { const v = parseInt(h.slice(1), 16); return (0.299 * (v >> 16 & 255) + 0.587 * (v >> 8 & 255) + 0.114 * (v & 255)) / 255; };
   function emailHTML() {
@@ -722,9 +746,6 @@
       ['rotate(270deg)', '#FFFFFF'], ['scale(1.9)', c.d], ['scale(.6) rotate(180deg)', c.h],
     ];
     const voice = b.real ? g.voice : (g.voice || ['clear', 'confident', 'friendly']);
-    /* Way 1 picture: the deck picker. Ticked decks show the new look; the last one stays as it is */
-    const pk = S.decks.slice(0, 3), pkOn = pk.length > 1 ? pk.length - 1 : pk.length;
-    const tick = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P.check}"/></svg>`;
     const subj = `Your ${N()} is ready${n ? ` for your ${plural(n, 'deck', 'decks')}` : ''}`;
     const pai = '<img src="assets/pai/icon.png" alt="">';
     /* The rest of Maya's inbox: ordinary work mail, so the new email reads as one message among many */
@@ -780,15 +801,11 @@
         <section class="em-sec">
           <h3>Two ways to use it</h3>
           <div class="em-ways">
-            <div class="em-way"><div class="em-way-img em-pick" style="--tint:${c.p}">
-                <div class="em-pk-card">
-                  ${pk.map((d, i) => `<div class="em-pk-row${i < pkOn ? ' is-on' : ''}"><span class="em-pk-cb">${i < pkOn ? tick : ''}</span>
-                    <span class="em-pk-th">${CS.slide(b, i < pkOn ? 'company' : d.look, d.layout, d.title)}</span>
-                    <span class="em-pk-t"><b>${esc(d.title)}</b><span>${i < pkOn ? esc(N()) : `${d.slides} slides`}</span></span></div>`).join('')}
-                  <div class="em-pk-foot"><span class="em-pk-go">Apply to ${plural(pkOn, 'deck', 'decks')}</span></div></div></div>
-              <div class="em-way-txt"><b>Apply to your decks</b>
-                <p>${n ? `Pick from your ${plural(n, 'deck', 'decks')}. ` : 'Pick the decks. '}Each one shows the new look before you apply; one undo puts the old look back.</p>
-                <button class="em-way-go" data-act="email-way" data-to="pick">Choose decks${ic('arrowR', 'ic-16')}</button></div></div>
+            <div class="em-way is-stack"><div class="em-way-img em-theme" style="--tint:${c.p}">${themedSlide(b)}
+                <div class="em-sw" aria-hidden="true">${[c.p, c.a, c.h, c.d, c.l].map((x) => `<i style="background:${x}"></i>`).join('')}</div></div>
+              <div class="em-way-txt"><b>Apply to a deck</b>
+                <p>${n ? `Pick one of your ${plural(n, 'deck', 'decks')}. ` : 'Pick a deck. '}It opens in the editor with the new look on; one undo puts the old look back.</p>
+                <button class="em-way-go" data-act="email-way" data-to="pick">Choose a deck${ic('arrowR', 'ic-16')}</button></div></div>
             <div class="em-way"><div class="em-way-img em-make" style="--tint:${c.p}">
                 <div class="em-mk-card"><div class="em-mk-q">Q1 plan for the sales team</div>
                   <div class="em-mk-row"><span class="em-mock-chip">${CS.logo(b, { markOnly: true })}${esc(N())}</span><span class="em-mk-go">${ic('up', 'ic-12')}</span></div></div>
@@ -804,7 +821,7 @@
           <ul class="em-keep">
             <li>${ic('check', 'ic-16')}Your words and slide order, on every deck</li>
             <li>${ic('check', 'ic-16')}Every old look, in version history</li>
-            <li>${ic('check', 'ic-16')}Decks you do not tick</li>
+            <li>${ic('check', 'ic-16')}Decks you do not pick</li>
           </ul>
         </section>
 
@@ -849,9 +866,10 @@
       case 'to-pick': showPick(); break;
       case 'back-ready': setStep('ready'); showReadyView(); break;
       case 'to-create': startCreate(true); break;
-      case 'pick': { const id = t.dataset.id; S.picked.has(id) ? S.picked.delete(id) : S.picked.add(id); syncPick(); break; }
-      case 'pick-all': S.picked = S.picked.size === S.decks.length ? new Set() : new Set(S.decks.map((d) => d.id)); syncPick(); break;
-      case 'apply': doApply(); break;
+      case 'pick': S.pickedId = t.dataset.id; syncPick(); break;
+      case 'apply': if (S.pickedId) { closeDialogPlain(); openEditor(S.pickedId); } break;
+      case 'ed-slide': edShow(+t.dataset.i); break;
+      case 'ed-back': edBack(); break;
       case 'gal': openGallery(); break;
       case 'close-gal': { const g = $('#gal'); g && g.remove(); break; }
       case 'gal-pick': {

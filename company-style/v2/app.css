@@ -304,9 +304,14 @@ body.sp-open .sp { display: flex; }
 .pk-title { font-size: 18px; line-height: 26px; font-weight: 600; margin: 0; }
 .pk-sub { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: rgb(var(--ink-2)); }
 .pk-list { overflow-y: auto; min-height: 0; padding: 0 16px; }
-.pk-all { width: 100%; display: flex; align-items: center; gap: 10px; padding: 8px; font-size: 13px; color: rgb(var(--ink-2)); border-bottom: 1px solid rgb(var(--line)); margin-bottom: 4px; }
 .pk-row { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--r-card); width: 100%; text-align: left; transition: background .15s; }
 .pk-row:hover { background: rgb(var(--sunken)); }
+.pk-row.is-on { background: rgb(var(--brand-50)); }
+/* One deck at a time: a radio, not a checkbox */
+.rd { width: 16px; height: 16px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgb(var(--ink-off)); background: #fff; transition: border-color .15s; }
+.rd::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--brand-600)); transform: scale(0); transition: transform .15s var(--ease); }
+.pk-row.is-on .rd { border-color: rgb(var(--brand-600)); }
+.pk-row.is-on .rd::after { transform: scale(1); }
 .pk-thumb { position: relative; width: 112px; flex: none; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgb(var(--line)); }
 .pk-thumb .dk-art { position: absolute; inset: 0; transition: opacity .45s var(--ease); }
 .pk-thumb .pk-after { opacity: 0; }
@@ -505,23 +510,32 @@ body.sp-open .sp { display: flex; }
 .em-way-go:hover { text-decoration: underline; text-underline-offset: 3px; }
 .em-way-go:hover .ic { transform: translateX(2px); }
 .em-way-img { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: color-mix(in srgb, var(--tint, #fff) 9%, rgb(var(--sunken))); }
-/* Way 1: the deck picker. Two decks ticked in the new look, one left as it is, and the Apply button */
-.em-pick { display: grid; place-items: center; padding: 10px; }
-.em-pk-card { width: 100%; display: flex; flex-direction: column; gap: 1px; padding: 5px; background: #fff; border: 1px solid rgb(var(--line)); border-radius: 10px; box-shadow: 0 1px 2px rgb(16 12 60 / .06), 0 10px 24px -12px rgb(16 12 60 / .3); }
-.em-pk-row { display: flex; align-items: center; gap: 8px; padding: 4px 5px; border-radius: 6px; }
-.em-pk-row.is-on { background: color-mix(in srgb, var(--tint, #fff) 6%, #fff); }
-.em-pk-cb { flex: none; display: grid; place-items: center; width: 14px; height: 14px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px rgb(var(--line)); }
-.em-pk-row.is-on .em-pk-cb { background: rgb(var(--ink)); box-shadow: none; color: #fff; }
-.em-pk-cb svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.em-pk-th { flex: none; display: block; width: 44px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
-.em-pk-row:not(.is-on) .em-pk-th { opacity: .7; }
-.em-pk-t { min-width: 0; display: flex; flex-direction: column; }
-.em-pk-t b, .em-pk-t span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.em-pk-t b { font-size: 10.5px; line-height: 14px; font-weight: 600; color: rgb(var(--ink)); }
-.em-pk-t span { font-size: 10px; line-height: 13px; color: rgb(var(--ink-2)); }
-.em-pk-row:not(.is-on) .em-pk-t b { color: rgb(var(--ink-2)); font-weight: 500; }
-.em-pk-foot { display: flex; justify-content: flex-end; padding: 4px 2px 1px; }
-.em-pk-go { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 6px; background: rgb(var(--ink)); color: #fff; font-size: 10.5px; font-weight: 600; }
+/* Way 1: one dummy slide in the new theme, big, with the 5 colours it uses */
+.em-way.is-stack { grid-template-columns: 1fr; gap: 14px; align-items: start; }
+.em-way.is-stack .em-way-img { aspect-ratio: auto; }
+.em-theme { display: flex; align-items: center; gap: 14px; padding: 18px; }
+.em-theme > .dm { flex: 1; min-width: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 20px 40px -18px rgb(16 12 60 / .5); }
+.em-sw { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.em-sw i { display: block; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+/* The dummy slide: placeholder bars, the company's logo and colours, sized in cqw like every slide */
+.dm { padding: 6cqw 7cqw; border-radius: 1.6cqw; }
+.dm i { display: block; border-radius: 1cqw; }
+.dm-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4.5cqw; }
+.dm-top .cs-logo { font-size: 3.4cqw; }
+.dm .dm-tag { width: 9cqw; height: 2.8cqw; border-radius: 2cqw; }
+.dm-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.12fr; gap: 5cqw; }
+.dm-copy { display: flex; flex-direction: column; justify-content: center; gap: 1.8cqw; }
+.dm-k { width: 10cqw; height: 1.6cqw; margin-bottom: .8cqw; }
+.dm-h { width: 100%; height: 4.2cqw; }
+.dm-h + .dm-h { width: 68%; margin-bottom: 1cqw; }
+.dm-l { width: 92%; height: 1.5cqw; }
+.dm-l + .dm-l { width: 84%; }
+.dm-l + .dm-l + .dm-l { width: 62%; }
+.dm .dm-b { width: 15cqw; height: 4.4cqw; margin-top: 1.6cqw; border-radius: 1.4cqw; }
+.dm .dm-art { position: relative; min-height: 30cqw; border-radius: 3cqw; overflow: hidden; }
+.dm-art i { position: absolute; }
+.dm .dm-c { width: 62%; aspect-ratio: 1; right: -14%; top: -16%; border-radius: 50%; }
+.dm .dm-s { width: 40%; aspect-ratio: 1; left: 13%; bottom: 12%; border-radius: 3cqw; }
 /* Way 2: the Create box with the style on, and the first slide it builds coming up below */
 .em-make { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 7% 8% 0; }
 .em-mk-card { position: relative; z-index: 1; width: 100%; padding: 8px 8px 8px 10px; background: #fff; border: 1px solid rgb(var(--line)); border-radius: 10px; box-shadow: 0 1px 2px rgb(16 12 60 / .06), 0 8px 24px -10px rgb(16 12 60 / .24); }
@@ -550,6 +564,32 @@ body.sp-open .sp { display: flex; }
   .em-part-h span { text-align: left; }
   .em-type > b { font-size: 44px; }
 }
+
+/* ---------- Editor: one deck, the style goes on while you watch ---------- */
+.ed { display: flex; flex-direction: column; background: rgb(var(--canvas)); }
+.ed-top { flex: none; height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #fff; border-bottom: 1px solid rgb(var(--line)); }
+.ed-name { min-width: 0; display: flex; flex-direction: column; }
+.ed-name b { font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-name span { font-size: 12px; line-height: 16px; color: rgb(var(--ink-2)); }
+.ed-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.ed-design { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid rgb(var(--line)); border-radius: var(--r-control); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.ed-design .ic { width: 16px; height: 16px; }
+.ed-main { flex: 1; min-height: 0; display: flex; }
+.ed-rail { flex: none; width: 196px; display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 24px; overflow-y: auto; background: #fff; border-right: 1px solid rgb(var(--line)); }
+.ed-th { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; }
+.ed-n { flex: none; width: 14px; font-size: 11px; line-height: 16px; color: rgb(var(--ink-2)); text-align: right; font-variant-numeric: tabular-nums; }
+.ed-art { display: block; }
+.ed-th .ed-art { flex: 1; min-width: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgb(var(--line)); }
+.ed-th.is-on .ed-art { box-shadow: 0 0 0 2px rgb(var(--brand-600)); }
+.ed-art.is-flip > .cs-slide { animation: edFlip .55s var(--ease) both; }
+@keyframes edFlip { from { opacity: 0; transform: scale(.97); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.ed-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: clamp(16px, 3vh, 24px) 32px; }
+.ed-canvas { width: min(100%, 880px, calc((100vh - 160px) * 16 / 9)); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 12px 32px -12px rgb(0 0 0 / .18); }
+.ed-status { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 8px; background: #fff; box-shadow: 0 0 0 1px rgb(var(--line)); font-size: 13px; color: rgb(var(--ink-2)); white-space: nowrap; }
+.ed-status .spinner { width: 14px; height: 14px; border-width: 2px; margin: 0; }
+.ed-status.is-done { color: rgb(var(--good)); }
+.ed-status .ic { width: 16px; height: 16px; }
+@media (max-width: 760px) { .ed-rail { display: none; } .ed-tools .btn-secondary { display: none; } }
 
 /* ---------- Sign in ---------- */
 .au { height: 100%; display: grid; place-items: center; text-align: center; }
