@@ -95,7 +95,7 @@
   ];
 
   const S = {
-    step: 'email', surface: 'sidebar', name: 'style', domain: 'dropbox.com',
+    step: 'email', surface: 'sidebar', name: 'style', domain: 'dropbox.com', mail: 'full', // mail: 'full' | 'plain' (text and one button)
     brand: null, decks: [], extraDeck: null,
     applied: new Set(), used: false, hidden: false, seen: false,
     designPick: 'look:clean', busy: false, building: false,
@@ -128,11 +128,12 @@
     if (STEPS.some((s) => s.id === q.get('step'))) S.step = q.get('step');
     if (['sidebar', 'home', 'topbar'].includes(q.get('surface'))) S.surface = q.get('surface');
     if (NOUN[q.get('name')]) S.name = q.get('name');
+    if (['full', 'plain'].includes(q.get('mail'))) S.mail = q.get('mail');
     const br = (q.get('brand') || '').toLowerCase().trim();
     if (br) S.domain = br;
   }
   function writeHash() {
-    const q = new URLSearchParams({ step: S.step, surface: S.surface, name: S.name, brand: S.domain });
+    const q = new URLSearchParams({ step: S.step, surface: S.surface, name: S.name, brand: S.domain, mail: S.mail });
     history.replaceState(null, '', '#' + q.toString());
     syncBar();
   }
@@ -146,6 +147,8 @@
     $('#rb-co-mark').innerHTML = CS.logo(S.brand, { markOnly: true });
     $('#rb-co-name').textContent = S.brand.name;
     $('#rb-co').setAttribute('aria-label', `Company: ${S.brand.name}`);
+    $('#rb-mail').hidden = S.step !== 'email';
+    $('#rb-mail').value = S.mail;
     const i = screenIndex(), x = SCREENS[i];
     $('#rb-now').innerHTML = `<b>${i + 1}/${SCREENS.length}</b><span>${esc(screenTitle(x))}</span>`;
     $('#rb-now').title = screenTitle(x);
@@ -290,6 +293,7 @@
     $('#sp-x').onclick = () => { setPanel(false); $('#rb-screens').focus(); };
     $('#rb-name').onchange = (e) => { S.name = e.target.value; go(S.step); };
     $('#rb-brand').onchange = (e) => { S.domain = e.target.value; go(S.step); };
+    $('#rb-mail').onchange = (e) => { S.mail = e.target.value; go(S.step); };
     initCo();
     $('#rb-prev').onclick = () => goScreen(screenIndex() - 1);
     $('#rb-next').onclick = () => goScreen(screenIndex() + 1);
@@ -844,7 +848,7 @@
       <div class="em-head"><span class="em-av">${pai}</span><div>
         <h1 class="em-subj">${esc(subj)}</h1>
         <div class="em-from">Presentations.AI · to ${esc(email())}</div></div><span class="em-time">Today, 15:40</span></div>
-      <div class="em-body">
+      ${S.mail === 'plain' ? plainBody() : `<div class="em-body">
         <div class="em-brand"><img src="assets/pai/logo.png" alt="Presentations.AI"></div>
         <div class="em-hero">${CS.collage(b).replace('cs-collage"', 'cs-collage is-still"')}</div>
         <h2>Your decks can match ${esc(b.domain)} now</h2>
@@ -904,7 +908,18 @@
 
         <div class="em-cta em-cta-end"><button class="btn btn-primary btn-lg" data-act="email-cta">Open ${esc(N())}</button></div>
         <div class="em-fine">You get this email because ${esc(email())} signed up with a work email. We send it once, when your style is ready.</div>
-      </div></div></div></div></div>`;
+      </div>`}</div></div></div></div>`;
+  }
+  /* Plain email: text and one button, no pictures. Light HTML like this is likelier to land in the main inbox, not promotions or spam. */
+  function plainBody() {
+    return `<div class="em-body is-plain">
+        <p>Hi Maya,</p>
+        <p>${esc(N())} is ready. We built it from ${esc(S.brand.domain)}: your logo, ${andList(assetBits())}, set up for slides.</p>
+        <p>Nothing on your decks has changed. Apply it to one deck, or start a new deck with it.</p>
+        <div class="em-cta"><button class="btn btn-primary btn-lg" data-act="email-cta">Open ${esc(N())}</button></div>
+        <p>The Presentations.AI team</p>
+        <div class="em-fine">You get this email because ${esc(email())} signed up with a work email. We send it once, when your style is ready.</div>
+      </div>`;
   }
 
   /* ---------- toast ---------- */
