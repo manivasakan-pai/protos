@@ -106,7 +106,7 @@
   };
 
   /* ---------- copy helpers ---------- */
-  const NOUN = { style: 'style', look: 'look', theme: 'theme' };
+  const NOUN = { style: 'style', theme: 'theme' }; // 'look' dropped (Mani, 8 Dec: call it style)
   const N = () => `${S.brand.name} ${NOUN[S.name]}`;
   const email = () => `maya@${S.brand.domain}`;
   const dots = (b, n = 3) => `<span class="dz-dots">${b.colors.slice(0, n).map((c) => `<i style="background:${c.hex}"></i>`).join('')}</span>`;
@@ -553,7 +553,7 @@
     $('#dlgView').innerHTML = `<div class="dlg-view" style="min-height:0">
       <div class="pk-head"><button class="icon-btn" data-act="back-ready" aria-label="Back">${ic('left', 'ic-16')}</button>
         <div><h2 class="pk-title" id="dlgT">Choose a deck for ${esc(N())}</h2>
-        <p class="pk-sub">It opens in the editor with the new look on. Your words and slide order stay.</p></div></div>
+        <p class="pk-sub">It opens in the editor with the new style on. Your words and slide order stay.</p></div></div>
       <div class="pk-list" id="pkList" role="radiogroup" aria-labelledby="dlgT">
         ${S.decks.map((d) => `<button class="pk-row" role="radio" aria-checked="false" data-act="pick" data-id="${d.id}" id="pk-${d.id}">
           <span class="pk-state"><span class="rd"></span></span>
@@ -561,7 +561,7 @@
           <span style="flex:1;min-width:0"><b>${esc(d.title)}</b><span>${d.slides} slides · ${esc(d.edited)}</span></span>
         </button>`).join('')}
       </div>
-      <div class="pk-foot"><p id="pkNote">One deck at a time. The old look stays in version history.</p>
+      <div class="pk-foot"><p id="pkNote">One deck at a time. The old style stays in version history.</p>
         <button class="btn btn-ghost" data-act="close-dlg">Cancel</button>
         <button class="btn btn-primary" data-act="apply" id="applyBtn">Apply ${esc(N())}</button></div>
     </div>`;
@@ -612,13 +612,13 @@
       </div></div>`;
     edApply(true);
   }
-  /* on: the style goes on, canvas first, then slide by slide down the rail. off: Undo, the old look comes back the same way */
+  /* on: the style goes on, canvas first, then slide by slide down the rail. off: Undo, the old style comes back the same way */
   async function edApply(on) {
     const g = S.gen, run = ++S.edRun, d = edDeck(), slides = edSlides(d), look = on ? 'company' : d.look, st = $('#edStatus');
     if (!st) return;
     const live = () => g === S.gen && run === S.edRun && !!$('#edCanvas');
     st.classList.remove('is-done');
-    st.innerHTML = `<span class="spinner"></span>${on ? `Applying ${esc(N())}` : 'Putting the old look back'}`;
+    st.innerHTML = `<span class="spinner"></span>${on ? `Applying ${esc(N())}` : 'Putting the old style back'}`;
     on ? API.applyMode([d.id]) : API.undoApply([d.id]);
     await wait(on ? 500 : 200);
     if (!live()) return;
@@ -634,10 +634,10 @@
     on ? S.applied.add(d.id) : S.applied.delete(d.id);
     if (!on) S.used = S.designPick === 'company' || !!S.extraDeck; // undone: the ready card comes back
     st.classList.add('is-done');
-    st.innerHTML = `${ic('check', 'ic-16')}${on ? `${esc(N())} is on all ${slides.length} slides` : 'Old look is back'}`;
+    st.innerHTML = `${ic('check', 'ic-16')}${on ? `${esc(N())} is on all ${slides.length} slides` : 'Old style is back'}`;
     $('#edDesign').innerHTML = on ? `<span class="dz-logo">${CS.logo(S.brand, { markOnly: true })}</span>${esc(N())}` : `${ic('palette', 'ic-16')}${esc(lookName(d))}`;
-    if (on) toast({ title: `${N()} is on ${d.title}`, text: 'Your words and slide order stay. Undo puts the old look back.', action: 'Undo', onAction: () => { if (S.pickedId === d.id && $('#edCanvas')) edApply(false); } });
-    else toast({ title: `Old look is back on ${d.title}`, text: `${N()} stays in Design for your next deck.` });
+    if (on) toast({ title: `${N()} is on ${d.title}`, text: 'Your words and slide order stay. Undo puts the old style back.', action: 'Undo', onAction: () => { if (S.pickedId === d.id && $('#edCanvas')) edApply(false); } });
+    else toast({ title: `Old style is back on ${d.title}`, text: `${N()} stays in Design for your next deck.` });
   }
   function edShow(i) {
     const d = edDeck(), s = edSlides(d)[i], art = $$('.ed-th .ed-art')[i];
@@ -746,13 +746,13 @@
     el.innerHTML = `<div class="gal-wrap" role="dialog" aria-modal="true" aria-label="Design">
       <button class="gal-x" data-act="close-gal" aria-label="Close">${ic('x', 'ic-16')}</button><div class="gal">
       <h2>Design</h2>
-      <p>A look for this deck. Items tagged Workspace are shared with everyone in your workspace.</p>
+      <p>A style for this deck. Items tagged Workspace are shared with everyone in your workspace.</p>
       <div class="gal-sec">Your company</div>
       <div class="gal-grid">
         <button class="gal-add">${ic('plus')}Add new Brand Kit</button>
         ${galCard('company', N(), '<span class="sf-badge gal-ws">Workspace</span>')}
       </div>
-      <div class="gal-sec">Looks in ${esc(b.name)} colours</div>
+      <div class="gal-sec">Styles in ${esc(b.name)} colours</div>
       <div class="gal-grid">${LOOKS.map((l) => galCard('look:' + l.id, l.name, dots(b))).join('')}</div>
     </div></div>`;
     el.addEventListener('mousedown', (e) => { if (e.target === el) el.remove(); });
@@ -876,7 +876,7 @@
             <div class="em-way is-stack"><div class="em-way-img em-theme" style="--tint:${c.p}"><span class="em-tbox">${themedSlide(b)}</span>
                 <div class="em-sw" aria-hidden="true">${[c.p, c.a, c.h, c.d, c.l].map((x) => `<i style="background:${x}"></i>`).join('')}</div></div>
               <div class="em-way-txt"><b>Apply to a deck</b>
-                <p>${n ? `Pick one of your ${plural(n, 'deck', 'decks')}. ` : 'Pick a deck. '}It opens in the editor with the new look on; one undo puts the old look back.</p>
+                <p>${n ? `Pick one of your ${plural(n, 'deck', 'decks')}. ` : 'Pick a deck. '}It opens in the editor with the new style on; one undo puts the old style back.</p>
                 <button class="em-way-go" data-act="email-way" data-to="pick">Choose a deck${ic('arrowR', 'ic-16')}</button></div></div>
             <div class="em-way"><div class="em-way-img em-make" style="--tint:${c.p}">
                 <div class="em-mk-card"><div class="em-mk-q">Q1 plan for the sales team</div>
@@ -892,7 +892,7 @@
           <h3>What stays the same</h3>
           <ul class="em-keep">
             <li>${ic('check', 'ic-16')}Your words and slide order, on every deck</li>
-            <li>${ic('check', 'ic-16')}Every old look, in version history</li>
+            <li>${ic('check', 'ic-16')}Every old style, in version history</li>
             <li>${ic('check', 'ic-16')}Decks you do not pick</li>
           </ul>
         </section>
