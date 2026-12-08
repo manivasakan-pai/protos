@@ -324,7 +324,7 @@ body.sp-open .sp { display: flex; }
 .dlg-assets { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: rgb(var(--ink)); }
 .dlg-assets li { display: inline-flex; align-items: center; gap: 6px; }
 .dlg-assets svg { color: rgb(var(--good, 21 128 61)); }
-.dlg-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+.dlg-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 20px; } /* one button: it opens the picker, which holds Apply and Create */
 .dlg-note { margin: 10px 0 0; text-align: center; font-size: 12px; line-height: 16px; color: rgb(var(--ink-2)); }
 .dlg-view { animation: viewIn .3s var(--ease) both; display: flex; flex-direction: column; min-height: 0; }
 @keyframes viewIn { from { opacity: 0; transform: translateX(14px); } }
@@ -354,7 +354,8 @@ body.sp-open .sp { display: flex; }
 .pk-done svg { width: 12px; height: 12px; stroke-width: 2.5; }
 @keyframes pop { from { transform: scale(.4); } }
 .pk-foot { display: flex; align-items: center; gap: 8px; padding: 14px 24px; border-top: 1px solid rgb(var(--line)); flex: none; }
-.pk-foot p { margin: 0 auto 0 0; font-size: 12px; line-height: 16px; color: rgb(var(--ink-2)); }
+.pk-note { flex: none; margin: 0; padding: 8px 24px 12px; font-size: 12px; line-height: 16px; color: rgb(var(--ink-2)); }
+.pk-foot .btn-primary { margin-left: auto; }
 
 /* ---------- Design gallery (LooksGalleryModal) ---------- */
 .gal-wrap { width: min(1120px, 100%); position: relative; animation: dlgIn .3s var(--ease) both; }

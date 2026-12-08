@@ -543,8 +543,7 @@
         ${[logoLine(), ...assetBits()].map((t) => `<li>${ic('check', 'ic-16')}${t}</li>`).join('')}
       </ul>
       <div class="dlg-actions">
-        <button class="btn btn-secondary btn-lg" data-act="to-create">Start a new deck</button>
-        <button class="btn btn-primary btn-lg" data-act="to-pick">Apply to a deck</button>
+        <button class="btn btn-primary btn-lg" data-act="to-pick">Use ${esc(N())}</button>
       </div>
       <p class="dlg-note">Nothing changes on a deck until you apply the style.</p>
     </div>`;
@@ -565,11 +564,12 @@
           <span style="flex:1;min-width:0"><b>${esc(d.title)}</b><span>${d.slides} slides · ${esc(d.edited)}</span></span>
         </button>`).join('')}
       </div>
-      <div class="pk-foot"><p id="pkNote">One deck at a time. The old style stays in version history.</p>
-        <button class="btn btn-ghost" data-act="close-dlg">Cancel</button>
+      <p class="pk-note" id="pkNote">One deck at a time. The old style stays in version history.</p>
+      <div class="pk-foot"><button class="btn btn-secondary" data-act="to-create">${ic('plus', 'ic-16')}Create a deck</button>
         <button class="btn btn-primary" data-act="apply" id="applyBtn">Apply ${esc(N())}</button></div>
     </div>`;
     syncPick();
+    const row = $('#pkList .pk-row[tabindex="0"]'); row && row.focus({ preventScroll: true }); // focus stays in the dialog
   }
   function syncPick() {
     S.decks.forEach((d) => {
