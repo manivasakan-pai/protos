@@ -117,6 +117,17 @@
     return `<div class="cs-bars">${hs.map((h, i) => `<i style="height:${h}%;background:${i === 4 ? c2 : c1}"></i>`).join('')}</div>`;
   }
 
+  /* The deck's own picture in a default look (before the company style): a plain
+     scene in the look's accent, so the slot reads as a picture, not an empty box. */
+  function deckPic(acc) {
+    return `<div class="cs-ph" style="background:linear-gradient(160deg, ${acc}2E, ${acc}12)">
+      <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="118" cy="30" r="12" fill="${acc}" opacity=".8"/>
+        <path d="M0 100 L40 52 L64 74 L96 38 L160 100Z" fill="${acc}" opacity=".38"/>
+        <path d="M0 100 L52 66 L84 88 L120 60 L160 84 V100Z" fill="${acc}" opacity=".62"/>
+      </svg></div>`;
+  }
+
   /* One slide. layout: 'title' | 'chart' | 'image' */
   function slide(b, look, layout, title) {
     const c = palette(b);
@@ -149,7 +160,7 @@
     const body = layout === 'chart'
       ? `<div class="cs-split"><div>${lines(3, L.sub)}</div>${bars(L.sub, L.acc)}</div>`
       : layout === 'image'
-        ? `<div class="cs-split">${lines(3, L.sub)}<div class="cs-ph" style="background:${L.sub}"></div></div>`
+        ? `<div class="cs-split">${lines(3, L.sub)}${deckPic(L.acc)}</div>`
         : lines(2, L.sub, [60, 44]);
 
     return `<div class="cs-slide cs-look-${look} cs-${layout}" style="background:${L.bg};color:${L.ink}">
