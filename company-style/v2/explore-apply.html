@@ -36,7 +36,8 @@
     .sh-lg { box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 20px 40px -18px rgb(16 12 60 / .55); }
 
     /* The dummy slide: placeholder bars, the company's logo and colours. Sized in cqw like every slide. */
-    .dm { padding: 6cqw 7cqw; border-radius: 1.6cqw; }
+    .dm-box { display: block; border-radius: 6px; overflow: hidden; }
+    .dm { padding: 6% 7%; }
     .dm i { display: block; border-radius: 1cqw; }
     .dm-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4.5cqw; }
     .dm-top .cs-logo { font-size: 3.4cqw; }
@@ -58,24 +59,24 @@
 
     /* A: one themed slide in the side picture */
     .xa { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 0 9%; }
-    .xa > .dm { width: 100%; }
+    .xa > .dm-box { width: 100%; }
 
     /* B: the plain slide, and the same slide in the theme over it */
     .xb { aspect-ratio: 4 / 3; }
-    .xb > .dm { position: absolute; }
-    .xb > .dm.is-plain { top: 11%; left: 8%; width: 62%; }
-    .xb > .dm.is-theme { right: 7%; bottom: 11%; width: 70%; }
+    .xb > .dm-box { position: absolute; }
+    .xb > .dm-box.is-plain { top: 11%; left: 8%; width: 62%; }
+    .xb > .dm-box.is-theme { right: 7%; bottom: 11%; width: 70%; }
 
     /* C: plain, then themed, full width */
     .xc { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 24px 22px; }
-    .xc > .dm.is-plain { flex: 0 0 38%; }
-    .xc > .dm.is-theme { flex: 0 0 48%; }
+    .xc > .dm-box.is-plain { flex: 0 0 38%; }
+    .xc > .dm-box.is-theme { flex: 0 0 48%; }
     .xc-arrow { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; color: rgb(var(--ink)); box-shadow: 0 0 0 1px rgb(var(--line)); }
     .xc-arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
     /* D: one big themed slide and its colours */
     .xd { display: flex; align-items: center; gap: 14px; padding: 18px; }
-    .xd > .dm { flex: 1; min-width: 0; }
+    .xd > .dm-box { flex: 1; min-width: 0; }
     .xd-sw { display: flex; flex-direction: column; gap: 8px; }
     .xd-sw i { display: block; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
   </style>
@@ -118,13 +119,13 @@
       const k = plain
         ? { bg: '#FFFFFF', top: '<i class="dm-ph" style="background:#E3E3E3"></i>', tag: '#EDEDED', k: '#D6D6D6', h: '#CFCFCF', l: '#E6E6E6', b: '#D6D6D6', art: '#EFEFEF', c1: '#E2E2E2', c2: '#E8E8E8' }
         : { bg: c.l, top: CS.logo(b, { on: c.l }), tag: c.h, k: c.p, h: c.d, l: c.d + '2e', b: c.p, art: c.p, c1: c.h, c2: c.a };
-      return `<div class="cs-slide dm ${plain ? 'is-plain' : 'is-theme'} ${cls}" style="background:${k.bg}">
+      return `<span class="dm-box ${plain ? 'is-plain' : 'is-theme'} ${cls}"><div class="cs-slide dm" style="background:${k.bg}">
         <div class="dm-top">${k.top}<i class="dm-tag" style="background:${k.tag}"></i></div>
         <div class="dm-main"><div class="dm-copy"><i class="dm-k" style="background:${k.k}"></i>
           <i class="dm-h" style="background:${k.h}"></i><i class="dm-h" style="background:${k.h}"></i>
           <i class="dm-l" style="background:${k.l}"></i><i class="dm-l" style="background:${k.l}"></i><i class="dm-l" style="background:${k.l}"></i>
           <i class="dm-b" style="background:${k.b}"></i></div>
-          <div class="dm-art" style="background:${k.art}"><i class="dm-c" style="background:${k.c1}"></i><i class="dm-s" style="background:${k.c2}"></i></div></div></div>`;
+          <div class="dm-art" style="background:${k.art}"><i class="dm-c" style="background:${k.c1}"></i><i class="dm-s" style="background:${k.c2}"></i></div></div></div></span>`;
     }
 
     function render() {

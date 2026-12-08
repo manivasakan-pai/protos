@@ -32,6 +32,8 @@ svg.ic-16 { width: 16px; height: 16px; } svg.ic-12 { width: 12px; height: 12px; 
 .rb-grip:hover, .rb-grip:focus-visible { color: #fff; background: #262626; }
 .rb.is-drag .rb-grip { cursor: grabbing; color: #fff; }
 .rb-grip svg { width: 10px; height: 16px; fill: currentColor; }
+/* Editor: the unmoved bar sits in the empty middle of the editor top bar, clear of Back and the deck name */
+.rb.is-ed:not(.is-moved) { left: calc(var(--sp-w) + 300px); }
 .rb-tog { flex: none; display: grid; place-items: center; width: 30px; height: 28px; border-radius: 6px; color: #B2B2B2; }
 .rb-tog:hover { color: #fff; background: #262626; }
 .rb-tog.is-on { color: #fff; background: #2E2E2E; }
@@ -42,6 +44,33 @@ svg.ic-16 { width: 16px; height: 16px; } svg.ic-12 { width: 12px; height: 12px; 
 .rb-btn { flex: none; height: 28px; padding: 0 12px; border-radius: 6px; border: 1px solid #3a3a3a; color: #fff; font-size: 12px; }
 .rb-btn-main { background: rgb(var(--brand-600)); border-color: transparent; }
 .rb-btn:disabled { opacity: .4; cursor: default; }
+/* Panel open: it already marks the screen, so the bar keeps only the count (name stays for screen readers) */
+body.sp-open .rb-now { flex: none; width: auto; }
+body.sp-open .rb-now span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Company button + menu: every example company in its own logo and colours */
+.rb-co { flex: none; display: inline-flex; align-items: center; gap: 7px; width: 132px; height: 28px; padding: 0 6px 0 5px; border-radius: 6px; border: 1px solid #3A3A3A; background: #262626; color: #fff; font-size: 12px; }
+.rb-co:hover, .rb-co[aria-expanded="true"] { border-color: #4A4A4A; background: #2E2E2E; }
+.rb-co-mark { flex: none; display: block; width: 18px; height: 18px; border-radius: 4px; overflow: hidden; }
+.rb-co-mark svg { display: block; width: 100%; height: 100%; }
+.rb-co-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.rb-co-chev { flex: none; width: 12px; height: 12px; fill: none; stroke: #B2B2B2; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rb-menu { position: fixed; z-index: 103; width: 288px; overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: #1A1A1A; color: #fff; font-size: 12px; border-radius: 12px; outline: none;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 4px 10px rgb(0 0 0 / .22), 0 20px 44px -10px rgb(0 0 0 / .5); animation: rbMenuIn .16s cubic-bezier(.2, 0, 0, 1); }
+.rb-menu[hidden] { display: none; }
+@keyframes rbMenuIn { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+.rb-menu-cap { padding: 6px 8px; color: #7F7F7F; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.rb-opt { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 8px; border-radius: 6px; cursor: pointer; outline: none; }
+.rb-opt:hover, .rb-opt:focus-visible { background: #262626; }
+.rb-opt.is-on { background: #2E2E2E; }
+.rb-opt:focus-visible { box-shadow: inset 0 0 0 1.5px rgb(var(--brand-600)); }
+.rb-opt .rb-co-mark { width: 28px; height: 28px; border-radius: 6px; }
+.rb-opt-t { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 16px; }
+.rb-opt-t b { font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.rb-opt-t small { color: #8F8F8F; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+.rb-dots { flex: none; display: flex; padding-left: 3px; }
+.rb-dots i { width: 12px; height: 12px; margin-left: -3px; border-radius: 50%; box-shadow: 0 0 0 1.5px #1A1A1A; }
+.rb-tick { flex: none; width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.rb-opt.is-on .rb-tick { visibility: visible; }
 
 /* Screens panel (proto only) */
 body.sp-open { --sp-w: 232px; }
@@ -319,13 +348,6 @@ body.sp-open .sp { display: flex; }
 .pk-row > span:last-child > b { display: block; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pk-row > span:last-child > span { font-size: 12px; line-height: 16px; color: rgb(var(--ink-2)); }
 .pk-state { width: 20px; height: 20px; flex: none; display: grid; place-items: center; }
-.cb { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid rgb(var(--ink-off)); display: grid; place-items: center; flex: none; transition: background .15s, border-color .15s; background: #fff; }
-.cb svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 2.5; opacity: 0; grid-area: 1 / 1; }
-.is-on > .pk-state .cb, .cb.is-on { background: rgb(var(--brand-600)); border-color: rgb(var(--brand-600)); }
-.is-on > .pk-state .cb svg, .cb.is-on svg { opacity: 1; }
-.cb.is-some { background: rgb(var(--brand-600)); border-color: rgb(var(--brand-600)); }
-.cb.is-some svg { display: none; }
-.cb.is-some::after { grid-area: 1 / 1; content: ""; width: 8px; height: 2px; background: #fff; border-radius: 1px; }
 .pk-done { width: 20px; height: 20px; border-radius: 50%; background: rgb(var(--good-bg)); color: rgb(var(--good)); display: grid; place-items: center; animation: pop .3s cubic-bezier(.3,1.5,.5,1); }
 .pk-done svg { width: 12px; height: 12px; stroke-width: 2.5; }
 @keyframes pop { from { transform: scale(.4); } }
@@ -514,11 +536,11 @@ body.sp-open .sp { display: flex; }
 .em-way.is-stack { grid-template-columns: 1fr; gap: 14px; align-items: start; }
 .em-way.is-stack .em-way-img { aspect-ratio: auto; }
 .em-theme { display: flex; align-items: center; gap: 14px; padding: 18px; }
-.em-theme > .dm { flex: 1; min-width: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 20px 40px -18px rgb(16 12 60 / .5); }
+.em-tbox { flex: 1; min-width: 0; display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 20px 40px -18px rgb(16 12 60 / .5); }
 .em-sw { flex: none; display: flex; flex-direction: column; gap: 8px; }
 .em-sw i { display: block; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
 /* The dummy slide: placeholder bars, the company's logo and colours, sized in cqw like every slide */
-.dm { padding: 6cqw 7cqw; border-radius: 1.6cqw; }
+.dm { padding: 6% 7%; }
 .dm i { display: block; border-radius: 1cqw; }
 .dm-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4.5cqw; }
 .dm-top .cs-logo { font-size: 3.4cqw; }

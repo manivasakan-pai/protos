@@ -97,10 +97,10 @@
   const S = {
     step: 'email', surface: 'sidebar', name: 'style', domain: 'dropbox.com',
     brand: null, decks: [], extraDeck: null,
-    picked: new Set(), applied: new Set(), used: false, hidden: false, seen: false,
+    applied: new Set(), used: false, hidden: false, seen: false,
     designPick: 'look:clean', busy: false, building: false,
     pickedId: null, // the one deck chosen in the picker (one deck at a time)
-    edSlide: 0, edOn: false,
+    edSlide: 0, edRun: 0, // edRun: bumps when the editor opens or closes, so stale apply work stops
     gen: 0, // bumps on every step jump so stale async work stops
     after: null, // step an email link lands on after sign-in
   };
@@ -128,7 +128,8 @@
     if (STEPS.some((s) => s.id === q.get('step'))) S.step = q.get('step');
     if (['sidebar', 'home', 'topbar'].includes(q.get('surface'))) S.surface = q.get('surface');
     if (NOUN[q.get('name')]) S.name = q.get('name');
-    if (q.get('brand')) S.domain = q.get('brand');
+    const br = (q.get('brand') || '').toLowerCase().trim();
+    if (br) S.domain = br;
   }
   function writeHash() {
     const q = new URLSearchParams({ step: S.step, surface: S.surface, name: S.name, brand: S.domain });
@@ -142,6 +143,9 @@
     const nm = $('#rb-name');
     nm.value = S.name;
     [...nm.options].forEach((o) => { o.textContent = `${S.brand.name} ${NOUN[o.value]}`; });
+    $('#rb-co-mark').innerHTML = CS.logo(S.brand, { markOnly: true });
+    $('#rb-co-name').textContent = S.brand.name;
+    $('#rb-co').setAttribute('aria-label', `Company: ${S.brand.name}`);
     const i = screenIndex(), x = SCREENS[i];
     $('#rb-now').innerHTML = `<b>${i + 1}/${SCREENS.length}</b><span>${esc(screenTitle(x))}</span>`;
     $('#rb-now').title = screenTitle(x);
@@ -159,6 +163,7 @@
   let barPos = null; // where the reviewer put the bar; re-applied whenever its width or the window changes
   function keepBarIn() {
     const rb = $('#rb');
+    rb.classList.toggle('is-ed', S.step === 'editor');
     if (barPos) placeBar(barPos.x, barPos.y);
   }
   function placeBar(x, y) {
@@ -207,7 +212,66 @@
   }
   function ensureBrandOption(domain) {
     const sel = $('#rb-brand');
-    if (![...sel.options].some((o) => o.value === domain)) sel.add(new Option(domain, domain));
+    if (!sel.options.length) Object.keys(window.REAL_BRANDS || {}).forEach((dm) => sel.add(new Option(dm, dm)));
+    if (![...sel.options].some((o) => o.value === domain)) sel.add(new Option(domain, domain), 0); // a domain from the link goes first
+  }
+  /* Company menu on the bar: every example company, each in its own logo and colours */
+  let coDir = null; // 'down' | 'up': picked when the menu opens, kept while it stays open
+  const coList = () => [...$('#rb-brand').options].map((o) => o.value); // same list as the panel select
+  function renderCo() {
+    $('#rb-co-menu').innerHTML = '<div class="rb-menu-cap" aria-hidden="true">Preview with</div>' + coList().map((dm) => {
+      const b = dm === S.domain ? S.brand : API.brandFor(dm), c = CS.palette(b), on = dm === S.domain;
+      return `<div class="rb-opt${on ? ' is-on' : ''}" role="option" aria-selected="${on}" tabindex="-1" data-domain="${esc(dm)}">
+        <span class="rb-co-mark">${CS.logo(b, { markOnly: true })}</span>
+        <span class="rb-opt-t"><b>${esc(b.name)}</b><small>${esc(dm)}</small></span>
+        <span class="rb-dots" aria-hidden="true">${[c.p, c.a, c.h, c.d, c.l].map((x) => `<i style="background:${x}"></i>`).join('')}</span>
+        <svg class="rb-tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></div>`;
+    }).join('');
+  }
+  /* Below when it fits, above when there is more room there; height capped to the space left */
+  function placeCo(keep) {
+    const m = $('#rb-co-menu'), r = $('#rb-co').getBoundingClientRect();
+    const vh = window.innerHeight, below = vh - r.bottom - 14, above = r.top - 14;
+    if (!keep || !coDir) { m.style.maxHeight = 'none'; const h = m.scrollHeight; coDir = h <= below || below >= above ? 'down' : 'up'; }
+    m.style.maxHeight = Math.max(120, coDir === 'down' ? below : above) + 'px';
+    m.style.left = Math.max(8, Math.min(r.left, window.innerWidth - m.offsetWidth - 8)) + 'px';
+    m.style.top = coDir === 'down' ? r.bottom + 6 + 'px' : 'auto';
+    m.style.bottom = coDir === 'up' ? vh - r.top + 6 + 'px' : 'auto';
+  }
+  function openCo() {
+    const m = $('#rb-co-menu');
+    renderCo(); m.hidden = false; coDir = null; placeCo();
+    $('#rb-co').setAttribute('aria-expanded', 'true');
+    const on = m.querySelector('.rb-opt.is-on') || m.querySelector('.rb-opt');
+    on.focus(); on.scrollIntoView && on.scrollIntoView({ block: 'nearest' });
+  }
+  function closeCo(refocus) {
+    const m = $('#rb-co-menu');
+    if (m.hidden) return;
+    m.hidden = true; $('#rb-co').setAttribute('aria-expanded', 'false');
+    if (refocus) $('#rb-co').focus();
+  }
+  function chooseCo(dm) {
+    closeCo(true);
+    if (dm !== S.domain) { S.domain = dm; go(S.step); }
+  }
+  function initCo() {
+    const btn = $('#rb-co'), m = $('#rb-co-menu');
+    btn.onclick = () => (m.hidden ? openCo() : closeCo(true));
+    btn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openCo(); } });
+    m.addEventListener('click', (e) => { const o = e.target.closest('.rb-opt'); if (o) chooseCo(o.dataset.domain); });
+    m.addEventListener('keydown', (e) => {
+      const opts = [...m.querySelectorAll('.rb-opt')], i = opts.indexOf(e.target.closest('.rb-opt'));
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: opts.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); const o = opts[Math.max(0, Math.min(opts.length - 1, to))]; o.focus(); o.scrollIntoView && o.scrollIntoView({ block: 'nearest' }); return; }
+      if (e.key === ' ') { e.preventDefault(); return; } // chosen on keyup, below
+      if (e.key === 'Enter' && i > -1) { e.preventDefault(); chooseCo(opts[i].dataset.domain); return; }
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCo(true); return; }
+      if (e.key === 'Tab') closeCo(false);
+    });
+    m.addEventListener('keyup', (e) => { const o = e.key === ' ' && e.target.closest('.rb-opt'); if (o) { e.preventDefault(); chooseCo(o.dataset.domain); } });
+    document.addEventListener('pointerdown', (e) => { if (!m.hidden && !m.contains(e.target) && !btn.contains(e.target)) closeCo(false); });
+    window.addEventListener('resize', () => { if (!m.hidden) placeCo(true); });
   }
   /* Screens panel: closed by default; the Screens button in the bar opens it */
   function setPanel(open) {
@@ -226,6 +290,7 @@
     $('#sp-x').onclick = () => { setPanel(false); $('#rb-screens').focus(); };
     $('#rb-name').onchange = (e) => { S.name = e.target.value; go(S.step); };
     $('#rb-brand').onchange = (e) => { S.domain = e.target.value; go(S.step); };
+    initCo();
     $('#rb-prev').onclick = () => goScreen(screenIndex() - 1);
     $('#rb-next').onclick = () => goScreen(screenIndex() + 1);
   }
@@ -233,7 +298,7 @@
   /* ---------- step control ---------- */
   function resetFor(step) {
     S.brand = API.brandFor(S.domain);
-    S.applied = new Set(); S.pickedId = step === 'editor' && S.decks[0] ? S.decks[0].id : null;
+    S.applied = new Set(); S.pickedId = step === 'editor' ? (S.pickedId || (S.decks[0] && S.decks[0].id)) : null;
     S.used = false; S.hidden = false; S.seen = false; S.extraDeck = null; S.busy = false;
     S.designPick = step === 'create' ? 'company' : 'look:clean';
     S.seen = ['closed', 'pick', 'editor', 'create'].includes(step);
@@ -498,7 +563,7 @@
       </div>
       <div class="pk-foot"><p id="pkNote">One deck at a time. The old look stays in version history.</p>
         <button class="btn btn-ghost" data-act="close-dlg">Cancel</button>
-        <button class="btn btn-primary" data-act="apply" id="applyBtn">Open in editor</button></div>
+        <button class="btn btn-primary" data-act="apply" id="applyBtn">Apply ${esc(N())}</button></div>
     </div>`;
     syncPick();
   }
@@ -507,6 +572,7 @@
       const r = $('#pk-' + d.id); if (!r) return;
       const on = S.pickedId === d.id;
       r.classList.toggle('is-on', on); r.setAttribute('aria-checked', String(on));
+      r.tabIndex = on || (!S.pickedId && d === S.decks[0]) ? 0 : -1;
     });
     $('#applyBtn').disabled = !S.pickedId;
   }
@@ -525,7 +591,7 @@
   }
   function openEditor(id) {
     setStep('editor');
-    S.pickedId = id || (S.decks[0] && S.decks[0].id); S.edSlide = 0; S.edOn = false; S.used = true;
+    S.pickedId = id || (S.decks[0] && S.decks[0].id); S.edSlide = 0; S.edRun++; S.used = true;
     const d = edDeck(), b = S.brand, slides = edSlides(d);
     $('#app').innerHTML = `<div class="ed scr">
       <header class="ed-top">
@@ -538,7 +604,7 @@
         </div>
       </header>
       <div class="ed-main">
-        <nav class="ed-rail" aria-label="Slides">${slides.map((s, i) => `<button class="ed-th${i ? '' : ' is-on'}" data-act="ed-slide" data-i="${i}" aria-label="Slide ${i + 1}"><span class="ed-n">${i + 1}</span><span class="ed-art" data-look="${d.look}">${CS.slide(b, d.look, s.layout, s.title)}</span></button>`).join('')}</nav>
+        <nav class="ed-rail" aria-label="Slides">${slides.map((s, i) => `<button class="ed-th${i ? '' : ' is-on'}" data-act="ed-slide" data-i="${i}" aria-label="Slide ${i + 1}"${i ? '' : ' aria-current="true"'}><span class="ed-n">${i + 1}</span><span class="ed-art" data-look="${d.look}">${CS.slide(b, d.look, s.layout, s.title)}</span></button>`).join('')}</nav>
         <div class="ed-stage">
           <div class="ed-status" id="edStatus" aria-live="polite"><span class="spinner"></span>Applying ${esc(N())}</div>
           <div class="ed-canvas" id="edCanvas"><span class="ed-art" data-look="${d.look}">${CS.slide(b, d.look, slides[0].layout, slides[0].title)}</span></div>
@@ -548,38 +614,44 @@
   }
   /* on: the style goes on, canvas first, then slide by slide down the rail. off: Undo, the old look comes back the same way */
   async function edApply(on) {
-    const g = S.gen, d = edDeck(), slides = edSlides(d), look = on ? 'company' : d.look, st = $('#edStatus');
+    const g = S.gen, run = ++S.edRun, d = edDeck(), slides = edSlides(d), look = on ? 'company' : d.look, st = $('#edStatus');
+    if (!st) return;
+    const live = () => g === S.gen && run === S.edRun && !!$('#edCanvas');
     st.classList.remove('is-done');
     st.innerHTML = `<span class="spinner"></span>${on ? `Applying ${esc(N())}` : 'Putting the old look back'}`;
     on ? API.applyMode([d.id]) : API.undoApply([d.id]);
     await wait(on ? 500 : 200);
-    if (g !== S.gen || !$('#edCanvas')) return;
+    if (!live()) return;
     edPaint($('#edCanvas .ed-art'), look, slides[S.edSlide]);
     const th = $$('.ed-th .ed-art');
     for (let i = 0; i < th.length; i++) {
       await wait(110);
-      if (g !== S.gen || !$('#edCanvas')) return;
+      if (!live()) return;
       edPaint(th[i], look, slides[i]);
+      if (i === S.edSlide && $('#edCanvas .ed-art').dataset.look !== look) edPaint($('#edCanvas .ed-art'), look, slides[i]); // picked mid-apply
       if (on) st.innerHTML = `<span class="spinner"></span>Applying ${esc(N())} · slide ${i + 1} of ${slides.length}`;
     }
-    S.edOn = on;
     on ? S.applied.add(d.id) : S.applied.delete(d.id);
+    if (!on) S.used = S.designPick === 'company' || !!S.extraDeck; // undone: the ready card comes back
     st.classList.add('is-done');
     st.innerHTML = `${ic('check', 'ic-16')}${on ? `${esc(N())} is on all ${slides.length} slides` : 'Old look is back'}`;
     $('#edDesign').innerHTML = on ? `<span class="dz-logo">${CS.logo(S.brand, { markOnly: true })}</span>${esc(N())}` : `${ic('palette', 'ic-16')}${esc(lookName(d))}`;
-    if (on) toast({ title: `${N()} is on ${d.title}`, text: 'Your words and slide order stay. Undo puts the old look back.', action: 'Undo', onAction: () => edApply(false) });
+    if (on) toast({ title: `${N()} is on ${d.title}`, text: 'Your words and slide order stay. Undo puts the old look back.', action: 'Undo', onAction: () => { if (S.pickedId === d.id && $('#edCanvas')) edApply(false); } });
     else toast({ title: `Old look is back on ${d.title}`, text: `${N()} stays in Design for your next deck.` });
   }
   function edShow(i) {
     const d = edDeck(), s = edSlides(d)[i], art = $$('.ed-th .ed-art')[i];
     if (!s || !art) return;
     S.edSlide = i;
-    $$('.ed-th').forEach((x, k) => x.classList.toggle('is-on', k === i));
+    $$('.ed-th').forEach((x, k) => { x.classList.toggle('is-on', k === i); k === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'); });
     const c = $('#edCanvas .ed-art');
     c.innerHTML = CS.slide(S.brand, art.dataset.look, s.layout, s.title); c.dataset.look = art.dataset.look;
   }
   function edBack() {
     const id = S.pickedId;
+    S.edRun++; // stop any apply still running
+    $('#toasts').innerHTML = ''; // its Undo belonged to the editor
+    if (!S.applied.has(id)) S.used = S.designPick === 'company' || !!S.extraDeck;
     renderShell('decks');
     const c = $('#dk-' + id);
     if (c) { c.classList.add('is-glow'); setTimeout(() => c.classList.remove('is-glow'), 1600); }
@@ -801,7 +873,7 @@
         <section class="em-sec">
           <h3>Two ways to use it</h3>
           <div class="em-ways">
-            <div class="em-way is-stack"><div class="em-way-img em-theme" style="--tint:${c.p}">${themedSlide(b)}
+            <div class="em-way is-stack"><div class="em-way-img em-theme" style="--tint:${c.p}"><span class="em-tbox">${themedSlide(b)}</span>
                 <div class="em-sw" aria-hidden="true">${[c.p, c.a, c.h, c.d, c.l].map((x) => `<i style="background:${x}"></i>`).join('')}</div></div>
               <div class="em-way-txt"><b>Apply to a deck</b>
                 <p>${n ? `Pick one of your ${plural(n, 'deck', 'decks')}. ` : 'Pick a deck. '}It opens in the editor with the new look on; one undo puts the old look back.</p>
@@ -887,6 +959,14 @@
     }
   });
   document.addEventListener('keydown', (e) => {
+    const row = e.target.closest && e.target.closest('#pkList .pk-row');
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (row && step) { // radio group: arrow keys move the one choice
+      e.preventDefault();
+      const rows = $$('#pkList .pk-row'), next = rows[(rows.indexOf(row) + step + rows.length) % rows.length];
+      S.pickedId = next.dataset.id; syncPick(); next.focus();
+      return;
+    }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.sf-card[role="button"]')) { e.preventDefault(); setStep('ready'); openReady('ready'); }
     if (e.key !== 'Escape') return;
     if ($('#gal')) { $('#gal').remove(); return; }
