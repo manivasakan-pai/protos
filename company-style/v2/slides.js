@@ -9,10 +9,40 @@
   function palette(b) {
     return { p: col(b, 'Primary'), a: col(b, 'Accent'), h: col(b, 'Highlight'), d: col(b, 'Dark'), l: col(b, 'Light') };
   }
+  /* Font stacks: the brand's own font first, then the free look-alike the strip uses. */
+  const hfOf = (b) => `font-family:${b.fonts.hcss || `'${b.fonts.heading}',sans-serif`}`;
+  const bfOf = (b) => `font-family:${b.fonts.bcss || `'${b.fonts.body}',sans-serif`}`;
+
+  /* Real brands: the back end cut each logo version off its own background, so pick
+     the version whose background is closest to where the logo sits. */
+  const dist = (x, y) => rgb(x).reduce((t, v, i) => t + Math.abs(v - rgb(y)[i]), 0);
+  function variant(b, bg) {
+    const all = [b.logo, ...b.logos.filter((l) => l.label.toLowerCase() !== 'symbol')];
+    return all.reduce((best, l) => (dist(l.bg, bg) < dist(best.bg, bg) ? l : best), all[0]);
+  }
+  /* Real website picture. i picks one; the list wraps. */
+  function realPic(b, i) {
+    const src = typeof i === 'string' ? i : b.pictures[i % b.pictures.length];
+    return `<div class="cs-photo is-real"><img src="${src}" alt="" decoding="async"></div>`;
+  }
 
   /* Logo mark: rounded tile + letter, then wordmark. Drawn, not fetched. */
   function logo(b, opts = {}) {
     const c = palette(b);
+    if (b.real) {
+      if (opts.markOnly) {
+        /* Square slots: the symbol if the brand has one, else the wordmark on its brand tile */
+        const v = b.symbol || variant(b, c.p), pad = b.symbol ? 5 : 3;
+        if (!b.symbol && v.ar > 2.6) {
+          return `<svg viewBox="0 0 40 40" class="cs-logo-mark" aria-hidden="true"><rect width="40" height="40" fill="${c.p}"/>
+            <text x="20" y="28" text-anchor="middle" font-family="${b.fonts.hcss}" font-weight="700" font-size="22" fill="${lum(c.p) > 0.6 ? c.d : '#FFFFFF'}">${esc(b.name.charAt(0))}</text></svg>`;
+        }
+        return `<svg viewBox="0 0 40 40" class="cs-logo-mark" aria-hidden="true"><rect width="40" height="40" fill="${v.bg}"/>
+          <image href="${v.src}" x="${pad}" y="${pad}" width="${40 - 2 * pad}" height="${40 - 2 * pad}" preserveAspectRatio="xMidYMid meet"/></svg>`;
+      }
+      const v = variant(b, opts.on || (opts.invert ? c.p : c.l));
+      return `<span class="cs-logo is-img"><img src="${v.src}" alt="${esc(b.name)}" style="aspect-ratio:${v.ar}"></span>`;
+    }
     const mark = `<svg viewBox="0 0 40 40" class="cs-logo-mark" aria-hidden="true">
       <rect width="40" height="40" rx="11" fill="${opts.invert ? c.l : c.p}"/>
       <circle cx="31" cy="9" r="4.5" fill="${c.a}"/>
@@ -50,6 +80,7 @@
 
   /* Illustration in the brand's own style (pulled from the website). */
   function illustration(b) {
+    if (b.real) return realPic(b, 2);
     const c = palette(b);
     return `<svg class="cs-illus" viewBox="0 0 160 120" aria-hidden="true">
       <rect x="0" y="0" width="160" height="120" rx="10" fill="${c.l}"/>
@@ -64,6 +95,7 @@
 
   /* Photo from the website, shown with a brand duotone. */
   function photo(b) {
+    if (b.real) return realPic(b, 1);
     const c = palette(b);
     return `<div class="cs-photo" style="background:linear-gradient(160deg, ${c.p}, ${c.d})">
       <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -88,7 +120,7 @@
   /* One slide. layout: 'title' | 'chart' | 'image' */
   function slide(b, look, layout, title) {
     const c = palette(b);
-    const hf = `font-family:'${b.fonts.heading}',sans-serif`;
+    const hf = hfOf(b);
     const t = esc(title || 'Untitled');
 
     if (look === 'company') {
@@ -101,7 +133,7 @@
         <div class="cs-top">${logo(b)}<span class="cs-chip" style="background:${c.h};color:${c.d}">${layout === 'chart' ? 'Q1' : '2027'}</span></div>
         <div class="cs-h" style="${hf}">${t}</div>
         ${body}
-        ${motif(b, 'cs-motif-corner')}
+        ${b.real ? '' : motif(b, 'cs-motif-corner')}
         <div class="cs-foot" style="border-color:${c.d}22">${logo(b, { markOnly: true })}<span>${esc(b.domain)}</span></div>
       </div>`;
     }
@@ -135,6 +167,7 @@
 
   /* Website pictures, drawn as brand duotones. kind: land | people | product | detail */
   function pic(b, kind) {
+    if (b.real) return realPic(b, { land: 0, people: 1, product: 2, detail: 3 }[kind] || 0);
     const c = palette(b);
     if (kind === 'people') {
       return `<div class="cs-photo" style="background:linear-gradient(160deg, ${c.a}, ${c.p})">
@@ -168,11 +201,66 @@
 
   /* The brand guide the back end builds (same sections as the moods_fetch strips):
      cover, logo, colours, type, pictures, cards and buttons, voice. */
+  /* The bits of a strip style we reuse: colours, border, corners (px on a 600px strip -> card units). */
+  function look(style, px) {
+    const get = (k) => ((style || '').match(new RegExp('(?:^|;)\\s*' + k + ':\\s*([^;]+)')) || [])[1];
+    const out = [];
+    ['background', 'color', 'border', 'box-shadow'].forEach((k) => { const v = get(k); if (v) out.push(`${k}:${v.trim()}`); });
+    const r = parseFloat(get('border-radius'));
+    if (!isNaN(r)) out.push(`border-radius:${r >= 40 ? '99px' : px ? r + 'px' : (r / 6).toFixed(2) + 'cqw'}`);
+    return out.join(';');
+  }
+
+  /* Real brand guide: every card filled from the brand's strip. */
+  function realGuideCards(b) {
+    const g = b.guide, hf = hfOf(b), bf = bfOf(b), cv = b.cover, k = b.cards, v = b.voice;
+    const eb = (t) => `<div class="cs-g-eb">${t}</div>`;
+    const card = (inner, cls = '', style = '') => `<div class="cs-g-card ${cls}" style="--d:@D;${style}"><div class="cs-g-in">${inner}</div></div>`;
+    const sw = (x, cls) => `<div class="cs-g-sw ${cls}" style="background:${x.hex};color:${x.ink}"><span>${esc(x.name)}</span><span>${x.hex}</span></div>`;
+    const lh = (l) => Math.max(5, Math.min(11, Math.sqrt(180 / l.ar))).toFixed(2);
+    const own = b.pictures.filter((x) => x !== cv.pic);
+    const coverPic = cv.pic || own[1] || own[0];
+    const pics = cv.pic || own.length < 2 ? own : [own[0], ...own.slice(2), own[1]];
+    const btn = (x) => `<span class="cs-g-btn" style="${bf};${look(x.style)}">${esc(x.label)}</span>`;
+    return [
+      card(`<div class="cs-g-top"><img class="cs-g-logo" src="${b.logo.src}" alt="${esc(b.name)}" style="height:${lh(b.logo)}cqw;aspect-ratio:${b.logo.ar}"><span class="cs-g-eb">Brand guide</span></div>
+        <div class="cs-g-split">
+          <div class="cs-g-copy"><div class="cs-g-hl" style="${hf};font-weight:${cv.weight || 700}">${esc(cv.headline)}</div>${cv.cta ? btn(cv.cta) : ''}</div>
+          <div class="cs-g-pic">${realPic(b, coverPic)}</div>
+        </div>`, 'cs-g-cover', `background:${cv.bg};color:${cv.ink}`),
+      card(`${eb('Logo')}<div class="cs-g-tiles" data-n="${b.logos.length}">${b.logos.map((l) => `<div class="cs-g-tile" style="background:${l.bg};${lum(l.bg) > 0.9 ? `box-shadow:inset 0 0 0 1px ${b.page.line};` : ''}">
+          <span class="cs-g-lbox"><img src="${l.src}" alt="" style="--ar:${l.ar}"></span><em class="cs-g-lab" style="color:${l.labelInk}">${esc(l.label)}</em></div>`).join('')}</div>`),
+      card(`${eb('Colours')}${sw(b.colours[0], 'is-big')}
+        ${b.colours.length > 1 ? `<div class="cs-g-sws" style="grid-template-columns:repeat(${Math.min(b.colours.length - 1, 3)},1fr)">${b.colours.slice(1, 4).map((x) => sw(x, '')).join('')}</div>` : ''}
+        <div class="cs-g-sub">Neutrals</div>
+        <div class="cs-g-ramp" style="box-shadow:inset 0 0 0 1px ${b.page.line}">${b.neutrals.map((h) => `<i style="background:${h}"></i>`).join('')}</div>`),
+      card(`${eb('Type')}
+        <div class="cs-g-type"><b style="${hf}">Aa</b><div>
+          <div class="cs-g-fam"><strong style="${hf}">${esc(b.fonts.heading)}</strong><small>${esc(b.fonts.headingNote)}</small></div>
+          ${b.fonts.count > 1 ? `<div class="cs-g-fam"><strong style="${bf}">${esc(b.fonts.body)}</strong><small>${esc(b.fonts.bodyNote)}</small></div>` : ''}
+        </div></div>
+        <div class="cs-g-sample" style="${hf}">${esc(g.sample)}</div>
+        ${b.type.body ? `<div class="cs-g-tb" style="${bf}">${esc(b.type.body)}</div>` : ''}`),
+      card(`${eb('Pictures')}<div class="cs-g-pics">${pics.slice(0, 3).map((x) => `<div>${realPic(b, x)}</div>`).join('')}</div>`),
+      card(`${eb('Cards and buttons')}
+        <div class="cs-g-cards${k.stat ? '' : ' is-one'}">
+          ${k.stat ? `<div class="cs-g-stat" style="${look(k.statStyle)}"><b style="${hf}">${esc(k.stat[0])}</b><span style="${bf}">${esc(k.stat[1])}</span></div>` : ''}
+          <div class="cs-g-note" style="${look(k.style)}"><b style="${hf}">${esc(k.title)}</b><span class="cs-g-nb" style="${bf}">${esc(k.body)}</span></div>
+        </div>
+        ${k.buttons.length ? `<div class="cs-g-btns">${k.buttons.map(btn).join('')}</div>` : ''}`),
+      card(`${eb('Voice')}
+        ${v.words.length ? `<div class="cs-g-chips">${v.words.map((w) => `<span style="${bf};${look(v.chipStyle)}">${esc(w)}</span>`).join('')}</div>` : ''}
+        <div class="cs-g-vl" style="${bf}">${esc(v.line)}</div>
+        ${v.quote ? `<div class="cs-g-q" style="${hf}">“${esc(v.quote)}”</div>${v.by ? `<div class="cs-g-by">${esc(v.by)}</div>` : ''}` : (v.samples || []).map((t) => `<div class="cs-g-q" style="${hf}">${esc(t)}</div>`).join('')}`),
+    ];
+  }
+
   function guideCards(b) {
+    if (b.real) return realGuideCards(b);
     const c = palette(b);
     const g = b.guide || {};
-    const hf = `font-family:'${b.fonts.heading}',sans-serif`;
-    const bf = `font-family:'${b.fonts.body}',sans-serif`;
+    const hf = hfOf(b);
+    const bf = bfOf(b);
     const on = (hex) => (lum(hex) > 0.6 ? c.d : '#FFFFFF');
     const role = (r) => b.colors.find((x) => x.role === r) || b.colors[0];
     const eb = (t) => `<div class="cs-g-eb">${t}</div>`;
@@ -230,10 +318,11 @@
     const c = palette(b);
     const cards = guideCards(b);
     const row = (from) => cards.map((h, i) => h.replace('--d:@D', `--d:${from + i}`)).join('');
-    return `<div class="cs-collage" aria-hidden="true" style="--gl:${c.l};--gd:${c.d};--gm:${mix(c.d, c.l, 0.38)};background:${mix('#ECECEE', c.p, 0.06)}">
+    const pg = b.real ? b.page : { bg: c.l, ink: c.d, muted: mix(c.d, c.l, 0.38) };
+    return `<div class="cs-collage" aria-hidden="true" style="--gl:${pg.bg};--gd:${pg.ink};--gm:${pg.muted};--gf:${b.fonts.bcss || 'Inter, sans-serif'};background:${mix('#ECECEE', c.p, 0.06)}">
       <div class="cs-g-view"><div class="cs-g-track">${row(0)}${row(cards.length)}</div></div>
     </div>`;
   }
 
-  window.CS = { slide, logo, motif, collage, palette, esc, pic };
+  window.CS = { slide, logo, motif, collage, palette, esc, pic, hfOf, bfOf, look };
 })();

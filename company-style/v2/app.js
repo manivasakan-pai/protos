@@ -67,7 +67,7 @@
   ];
 
   const S = {
-    step: 'email', surface: 'sidebar', name: 'style', domain: 'zindex.com',
+    step: 'email', surface: 'sidebar', name: 'style', domain: 'dropbox.com',
     brand: null, decks: [], extraDeck: null,
     picked: new Set(), applied: new Set(), used: false, hidden: false, seen: false,
     designPick: 'look:clean', busy: false, building: false,
@@ -81,6 +81,15 @@
   const dots = (b, n = 3) => `<span class="dz-dots">${b.colors.slice(0, n).map((c) => `<i style="background:${c.hex}"></i>`).join('')}</span>`;
   const mark = () => `<span class="sf-mark">${CS.logo(S.brand, { markOnly: true })}</span>`;
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  /* What the back end found on the website, counted (real brands differ: Airbnb has 1 font) */
+  const A = () => S.brand.assets;
+  const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  const assetBits = () => {
+    const a = A();
+    return [plural(a.colors, 'colour', 'colours'), plural(a.fonts, 'font', 'fonts'),
+      ...(a.shapes ? [plural(a.shapes, 'shape', 'shapes')] : []), plural(a.pictures, 'picture', 'pictures')];
+  };
+  const logoLine = () => (A().logos > 1 ? `Logo in ${A().logos} versions` : 'Logo');
 
   /* ---------- hash state ---------- */
   function readHash() {
@@ -307,12 +316,12 @@
     const b = S.brand;
     if (where === 'sidebar') {
       return `<div class="sf-card" id="sf" role="button" tabindex="0" data-act="open-ready">${mark()}<div><b>${esc(N())} is ready</b>
-            <p>Logo, 5 colours, 2 fonts and 14 pictures from ${esc(b.domain)}.</p><span class="sf-link">${dots(b)}Open it</span></div>
+            <p>Logo, ${andList(assetBits())} from ${esc(b.domain)}.</p><span class="sf-link">${dots(b)}Open it</span></div>
             <button class="sf-x" data-act="hide-sf" aria-label="Hide">${ic('x', 'ic-12')}</button></div>`;
     }
     if (where === 'home') {
       return `<div class="sf-home" id="sf">${mark()}<div><b>Your ${esc(N())} is ready</b>
-            <p>Built from ${esc(b.domain)}: logo, 5 colours, 2 fonts, 14 pictures. Put it on your ${plural(S.decks.length, 'deck', 'decks')} or a new one.</p></div>
+            <p>Built from ${esc(b.domain)}: logo, ${assetBits().join(', ')}. Put it on your ${plural(S.decks.length, 'deck', 'decks')} or a new one.</p></div>
             <button class="btn btn-secondary btn-sm" data-act="open-ready">Open it</button>
             <button class="sf-x" data-act="hide-sf" aria-label="Hide">${ic('x', 'ic-16')}</button></div>`;
     }
@@ -356,8 +365,7 @@
       <h2 class="dlg-title" id="dlgT">Your ${esc(N())} is ready</h2>
       <p class="dlg-text">We read ${esc(b.domain)} and set up your logo, colours, fonts and pictures for slides. Put it on your ${plural(S.decks.length, 'deck', 'decks')}, or start a new one with it.</p>
       <ul class="dlg-assets">
-        <li>${ic('check', 'ic-16')}Logo in 4 versions</li><li>${ic('check', 'ic-16')}5 colours</li><li>${ic('check', 'ic-16')}2 fonts</li>
-        <li>${ic('check', 'ic-16')}6 shapes</li><li>${ic('check', 'ic-16')}14 pictures</li>
+        ${[logoLine(), ...assetBits()].map((t) => `<li>${ic('check', 'ic-16')}${t}</li>`).join('')}
       </ul>
       <div class="dlg-actions">
         <button class="btn btn-secondary btn-lg" data-act="to-create">Start a new deck</button>
@@ -605,7 +613,7 @@
   function emailHTML() {
     const b = S.brand, c = CS.palette(b), g = b.guide || {};
     const n = S.decks.length;
-    const hf = `font-family:'${b.fonts.heading}',sans-serif`, bf = `font-family:'${b.fonts.body}',sans-serif`;
+    const hf = CS.hfOf(b), bf = CS.bfOf(b), a = A();
     const on = (hex) => (lumOf(hex) > 0.6 ? c.d : '#FFFFFF');
     const line = `box-shadow:inset 0 0 0 1px ${c.d}1a`;
     const part = (title, sub, body) => `<div class="em-part"><div class="em-part-h"><b>${title}</b><span>${sub}</span></div>${body}</div>`;
@@ -613,7 +621,7 @@
       ['none', c.l], ['rotate(90deg)', '#FFFFFF'], ['rotate(180deg)', c.l],
       ['rotate(270deg)', '#FFFFFF'], ['scale(1.9)', c.d], ['scale(.6) rotate(180deg)', c.h],
     ];
-    const voice = g.voice || ['clear', 'confident', 'friendly'];
+    const voice = b.real ? g.voice : (g.voice || ['clear', 'confident', 'friendly']);
     const d2 = S.decks[1] || S.decks[0];
     return `<div class="em scr"><div class="em-box">
       <div class="em-chrome"><i></i><i></i><i></i><span>Inbox</span></div>
@@ -625,7 +633,7 @@
         <div class="em-hero">${CS.collage(b).replace('cs-collage"', 'cs-collage is-still"')}</div>
         <h2>Your decks can match ${esc(b.domain)} now</h2>
         <p>Hi Maya,</p>
-        <p>We built ${esc(N())} from ${esc(b.domain)}: your logo, 5 colours, 2 fonts, 6 shapes and 14 pictures, set up for slides. Nothing on your decks has changed; you choose where it goes.</p>
+        <p>We built ${esc(N())} from ${esc(b.domain)}: your logo, ${andList(assetBits())}, set up for slides. Nothing on your decks has changed; you choose where it goes.</p>
         <div class="em-cta"><button class="btn btn-primary btn-lg" data-act="email-cta">Open ${esc(N())}</button></div>
 
         ${n ? `<section class="em-sec">
@@ -638,16 +646,19 @@
 
         <section class="em-sec">
           <h3>What we took from ${esc(b.domain)}</h3>
-          ${part('Logo in 4 versions', 'Light, brand, dark and symbol', `<div class="em-logos">
+          ${b.real
+            ? part(logoLine(), andList(b.logos.map((l, i) => (i ? l.label.toLowerCase() : l.label))), `<div class="em-logos" style="--n:${b.logos.length}">${b.logos.map((l) => `<div style="background:${l.bg};${lumOf(l.bg) > 0.9 ? line : ''}"><img src="${l.src}" alt="${esc(b.name)} logo, ${esc(l.label.toLowerCase())}"></div>`).join('')}</div>`)
+            : part(logoLine(), 'Light, brand, dark and symbol', `<div class="em-logos">
             <div style="background:#FFFFFF;${line}">${CS.logo(b)}</div>
             <div style="background:${c.p}">${CS.logo(b, { invert: true })}</div>
             <div style="background:${c.d}">${CS.logo(b, { invert: true })}</div>
             <div style="background:#FFFFFF;${line}">${CS.logo(b, { markOnly: true })}</div></div>`)}
-          ${part('5 colours', 'With the hex codes from your website', `<div class="em-colours">${b.colors.map((x) => `<div><i style="background:${x.hex}"></i><b>${esc(x.role)}</b><span>${x.hex}</span></div>`).join('')}</div>`)}
-          ${part('2 fonts', `${esc(b.fonts.heading)} for headings, ${esc(b.fonts.body)} for text`, `<div class="em-type" style="background:${c.l};color:${c.d}"><b style="${hf}">Aa</b><div><strong style="${hf}">${esc(g.sample || b.name)}</strong><span style="${bf}">${esc(g.voiceLine || '')}</span></div></div>`)}
-          ${part('14 pictures', '4 shown here; all 14 are in the style', `<div class="em-pics">${['land', 'people', 'product', 'detail'].map((k) => `<div>${CS.pic(b, k)}</div>`).join('')}</div>`)}
-          ${part('6 shapes', 'Cut from the shapes on your website', `<div class="em-shapes">${shapes.map(([t, bg]) => `<div style="background:${bg};${line}"><span style="transform:${t}">${CS.motif(b)}</span></div>`).join('')}</div>`)}
-          ${part(`Voice in ${voice.length} words`, `How ${esc(b.name)} sounds on its website`, `<div class="em-voice">${voice.map((v) => `<span style="${bf};background:${c.p};color:${on(c.p)}">${esc(v)}</span>`).join('')}</div>`)}
+          ${part(plural(a.colors, 'colour', 'colours'), 'With the hex codes from your website', `<div class="em-colours" style="--n:${a.colors > 5 ? 4 : Math.max(a.colors, 3)}">${(b.real ? b.colours.map((x) => ({ hex: x.hex, role: x.name })) : b.colors).map((x) => `<div><i style="background:${x.hex}"></i><b>${esc(x.role)}</b><span>${x.hex}</span></div>`).join('')}</div>`)}
+          ${part(plural(a.fonts, 'font', 'fonts'), a.fonts > 1 ? `${esc(b.fonts.heading)} for headings, ${esc(b.fonts.body)} for text` : `${esc(b.fonts.heading)} for headings and text`, `<div class="em-type" style="background:${c.l};color:${c.d}"><b style="${hf}">Aa</b><div><strong style="${hf}">${esc(g.sample || b.name)}</strong><span style="${bf}">${esc(b.real ? b.type.body : (g.voiceLine || ''))}</span></div></div>`)}
+          ${part(plural(a.pictures, 'picture', 'pictures'), a.pictures > 4 ? `4 shown here; all ${a.pictures} are in the style` : 'From your website, ready for slides', `<div class="em-pics">${['land', 'people', 'product', 'detail'].map((k) => `<div>${CS.pic(b, k)}</div>`).join('')}</div>`)}
+          ${a.shapes ? part(plural(a.shapes, 'shape', 'shapes'), 'Cut from the shapes on your website', `<div class="em-shapes">${shapes.map(([t, bg]) => `<div style="background:${bg};${line}"><span style="transform:${t}">${CS.motif(b)}</span></div>`).join('')}</div>`) : ''}
+          ${part(voice.length ? `Voice in ${voice.length} words` : 'Voice', `How ${esc(b.name)} sounds on its website`, `${voice.length ? `<div class="em-voice">${voice.map((v) => `<span style="${bf};${b.real ? CS.look(b.voice.chipStyle, true) : `background:${c.p};color:${on(c.p)}`}">${esc(v)}</span>`).join('')}</div>` : ''}
+            ${b.real ? `<p class="em-vline" style="${bf}">${esc(b.voice.line)}</p>${(b.voice.quote ? [`“${b.voice.quote}”`] : b.voice.samples || []).map((t) => `<p class="em-vsample" style="${hf}">${esc(t)}</p>`).join('')}${b.voice.quote && b.voice.by ? `<p class="em-vby">${esc(b.voice.by)}</p>` : ''}` : ''}`)}
         </section>
 
         <section class="em-sec">

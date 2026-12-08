@@ -8,73 +8,25 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const log = (name, payload) => console.log('[fake api]', name, payload || '');
 
-  /* Sample brands. Fictional companies, drawn here, not fetched. */
-  const BRANDS = {
-    'zindex.com': {
-      name: 'Zindex', domain: 'zindex.com',
-      colors: [
-        { hex: '#0B6E4F', role: 'Primary' },
-        { hex: '#FF6B4A', role: 'Accent' },
-        { hex: '#B8E15A', role: 'Highlight' },
-        { hex: '#14213D', role: 'Dark' },
-        { hex: '#F4EFE6', role: 'Light' },
-      ],
-      fonts: { heading: 'Space Grotesk', body: 'Inter' },
-      motif: 'arcs',
-      logo: 'z',
-      /* Brand guide copy, as the back end reads it off the website */
+  /* Real brands: the brand guides the back end built for 8 companies (the moods_fetch
+     strips). Data and pictures come from brands/brands.js, made by tools/extract_brands.py. */
+  const REAL = window.REAL_BRANDS || {};
+  function fromReal(r) {
+    const btn = r.cards.buttons || [];
+    return {
+      ...r,
       guide: {
-        headline: 'Find anything your team has ever made',
-        sample: 'Every file, one search away',
-        cta: 'Try Zindex free', cta2: 'See how it works',
-        stat: ['2.4M', 'Files found every day'],
-        voice: ['clear', 'curious', 'practical', 'warm'],
-        voiceLine: 'A sharp, friendly guide that gets your team to the right file fast.',
+        headline: r.cover.headline,
+        sample: r.type.sample || r.cards.title || r.cover.headline,
+        cta: (r.cover.cta && r.cover.cta.label) || (btn[0] || {}).label || `Visit ${r.name}`,
+        cta2: (btn[1] || {}).label || '',
+        stat: r.cards.stat,
+        voice: r.voice.words, voiceLine: r.voice.line,
+        samples: r.voice.samples, quote: r.voice.quote, by: r.voice.by,
       },
-    },
-    'northwind.io': {
-      name: 'Northwind', domain: 'northwind.io',
-      colors: [
-        { hex: '#1E3A8A', role: 'Primary' },
-        { hex: '#F59E0B', role: 'Accent' },
-        { hex: '#38BDF8', role: 'Highlight' },
-        { hex: '#0F172A', role: 'Dark' },
-        { hex: '#F1F5F9', role: 'Light' },
-      ],
-      fonts: { heading: 'DM Serif Display', body: 'DM Sans' },
-      motif: 'waves',
-      logo: 'n',
-      guide: {
-        headline: 'Freight across the sea, on time',
-        sample: 'Every container, tracked to the dock',
-        cta: 'Get a quote', cta2: 'Track a shipment',
-        stat: ['98%', 'Shipments on time'],
-        voice: ['steady', 'direct', 'expert', 'calm'],
-        voiceLine: 'A calm, expert partner that keeps every shipment moving.',
-      },
-    },
-    'lumenhealth.com': {
-      name: 'Lumen Health', domain: 'lumenhealth.com',
-      colors: [
-        { hex: '#6D28D9', role: 'Primary' },
-        { hex: '#EC4899', role: 'Accent' },
-        { hex: '#FDE68A', role: 'Highlight' },
-        { hex: '#1E1B2E', role: 'Dark' },
-        { hex: '#FAF5FF', role: 'Light' },
-      ],
-      fonts: { heading: 'Fraunces', body: 'Manrope' },
-      motif: 'dots',
-      logo: 'l',
-      guide: {
-        headline: 'Care that fits around your life',
-        sample: 'See a doctor the same day',
-        cta: 'Book a visit', cta2: 'Find a clinic',
-        stat: ['40k', 'Patients seen each month'],
-        voice: ['kind', 'clear', 'reassuring', 'human'],
-        voiceLine: 'A kind, clear voice that makes care feel simple and close.',
-      },
-    },
-  };
+      assets: { logos: r.logos.length, colors: r.colours.length, fonts: r.fonts.count, shapes: 0, pictures: r.pictures.length },
+    };
+  }
 
   /* Any other domain: build a steady palette from the domain name. */
   function brandFromDomain(domain) {
@@ -112,15 +64,16 @@
         { hex: hsl(h, 45, 14), role: 'Dark' },
         { hex: hsl(h, 40, 96), role: 'Light' },
       ],
-      fonts: fontsList[h % 3],
+      fonts: { ...fontsList[h % 3], hcss: `'${fontsList[h % 3].heading}', sans-serif`, bcss: `'${fontsList[h % 3].body}', sans-serif`, count: 2 },
+      assets: { logos: 4, colors: 5, fonts: 2, shapes: 6, pictures: 14 },
       motif: ['arcs', 'waves', 'dots'][h % 3],
       logo: word.charAt(0).toLowerCase(),
     };
   }
 
   function brandFor(domain) {
-    const d = (domain || 'zindex.com').toLowerCase().trim();
-    return BRANDS[d] || brandFromDomain(d);
+    const d = (domain || 'dropbox.com').toLowerCase().trim();
+    return REAL[d] ? fromReal(REAL[d]) : brandFromDomain(d);
   }
 
   const DECKS = [
@@ -149,7 +102,7 @@
         status: state, // 'building' | 'ready'. The UI shows nothing until 'ready'.
         etaHours: state === 'building' ? 4 : 0,
         brand: b,
-        assets: { colors: 5, fonts: 2, logos: 4, shapes: 6, pictures: 14 }, // logos: light, brand, dark, symbol
+        assets: b.assets, // counted from what the back end found on the website
         source: b.domain,
       };
     },
