@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumanth voice copy: engineer hand-off</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{background:rgb(var(--canvas));color:rgb(var(--ink));margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(16px,4vh,40px) 16px 64px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.top h1{margin:6px 0 4px} .sub{color:rgb(var(--ink-3));margin:0;max-width:640px}
+.dl{display:flex;gap:8px;flex-wrap:wrap}
+.bar{position:sticky;top:0;z-index:5;background:rgb(var(--canvas)/.92);backdrop-filter:blur(8px);border-bottom:1px solid rgb(var(--line));margin:20px -16px 0;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap} .bar nav a{font-size:13px;color:rgb(var(--ink-2));text-decoration:none;padding:4px 8px;border-radius:6px} .bar nav a:hover{background:rgb(var(--sunken))}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:rgb(var(--sunken));padding:2px;border-radius:6px}
+.seg button{font:inherit;font-size:13px;border:0;background:none;color:rgb(var(--ink-2));padding:4px 10px;border-radius:5px;cursor:pointer}
+.seg button[aria-pressed=true]{background:rgb(var(--surface));color:rgb(var(--ink));box-shadow:var(--sh-hairline)}
+.seg button span{color:rgb(var(--ink-3))}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px} @media (max-width:820px){.intro{grid-template-columns:1fr}}
+.intro ol{margin:8px 0 0;padding-left:20px} .intro li{margin:6px 0;font-size:14px;line-height:20px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px} td{padding:6px 8px 6px 0;border-top:1px solid rgb(var(--line));vertical-align:top}
+pre{background:rgb(var(--sunken));border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:12px;margin:6px 0}
+code{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;background:rgb(var(--sunken));padding:1px 4px;border-radius:4px;word-break:break-word}
+pre code{background:none;padding:0}
+h2.t-heading{margin:32px 0 8px}
+.row{margin:8px 0;padding:14px 16px}
+.row header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num{font-weight:600;font-size:13px;color:rgb(var(--ink-3));min-width:22px}
+.shots{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:12px} .shots a{color:rgb(var(--brand-fg));text-decoration:none} .shots a:hover{text-decoration:underline}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px} @media (max-width:640px){.pair{grid-template-columns:1fr}}
+.lbl{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--ink-3))}
+.before{margin:0;color:rgb(var(--ink-2))} .after{margin:0;font-weight:600}
+.where{margin:10px 0 0;font-size:13px;color:rgb(var(--ink-2))}
+.note{margin:6px 0 0;font-size:13px;line-height:19px;color:rgb(var(--ink-2))}
+.ref{margin:6px 0 0;font-size:12px;color:rgb(var(--ink-3))}
+.row[hidden]{display:none}
+figure{margin:16px 0 0;padding:12px;background:rgb(var(--surface));border:1px solid rgb(var(--line));border-radius:12px;scroll-margin-top:64px}
+figcaption{font-weight:600;margin-bottom:8px}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:640px){.imgs{grid-template-columns:1fr}}
+.imgs img{width:100%;height:auto;border:1px solid rgb(var(--line));border-radius:6px;display:block}
+.row{scroll-margin-top:64px} section.area{scroll-margin-top:56px}
+</style></head>
+<body><div class="wrap">
+<div class="top"><div><p class="eyebrow">Engineer hand-off · Sumanth voice</p>
+<h1 class="t-title">39 copy changes across 22 screens</h1>
+<p class="sub t-body">Onboarding, create flow, editor, templates and import. From the before/after review of 8 December 2026. Nothing is in the code yet.</p></div>
+<div class="dl"><a class="btn btn-primary btn-sm" href="sumanth-voice-copy-handoff.zip" download>Download all · zip</a><a class="btn btn-secondary btn-sm" href="copy-changes.csv" download>CSV</a><a class="btn btn-secondary btn-sm" href="HANDOFF.md" download>Markdown</a></div></div>
+
+<div class="intro">
+<div class="card"><p class="eyebrow">How to apply</p><ol>
+<li>Change the label in <code>public/assets/language/ui/en.json</code> for each key below. Keys were checked on <code>origin/main</code> (10 Dec) and <code>origin/madhu-new-createflow</code>.</li>
+<li>Sync the 12 locales with <code>node .claude/skills/sync-language-keys/scripts/langsync.js</code>: <code>report --keys &lt;keys&gt; --out lang_work.json</code>, fill in the translations, <code>apply lang_work.json</code>, then <code>verify --keys &lt;keys&gt;</code> (must print 0 errors). The login page (row 1) is in the pdlogin repo, which this script does not cover.</li>
+<li>Where a row names an in-code fallback, change that string too, or it shows when the label is missing.</li>
+<li>Keep every <code>{placeholder}</code> as it is. Numbers in Before and After are sample values from the review screens.</li>
+<li>Use the curly ellipsis <code>…</code>, never 3 dots.</li></ol></div>
+<div class="card"><p class="eyebrow">What kind of change</p><table><tr><td><span class="badge badge-neutral">Text</span></td><td class="tabular">24</td><td>Change the en.json label.</td></tr>
+<tr><td><span class="badge badge-brand">New key</span></td><td class="tabular">4</td><td>The key is shared with other screens. Add a new key for this screen; leave the old one.</td></tr>
+<tr><td><span class="badge badge-warn">Code</span></td><td class="tabular">4</td><td>The words need a code change: a new value passed in, a fixed line or an ellipsis fix.</td></tr>
+<tr><td><span class="badge badge-neutral">Not built yet</span></td><td class="tabular">6</td><td>The screen or line is not in main or madhu-new-createflow yet. Use this copy when it is built.</td></tr>
+<tr><td><span class="badge badge-good">Already done</span></td><td class="tabular">1</td><td>Listed so the count matches the review page. No change.</td></tr></table>
+<p class="eyebrow" style="margin-top:16px">Code fix, row 16</p>
+<p class="t-caption ink-2" style="margin:4px 0 0"><code>src/chat/components/CyclingLabel.jsx:45</code>, today:</p>
+<pre><code>const withEllipsis = (phrase) =&gt; `${(phrase || "").replace(/\.+$/, "")}...`;</code></pre>
+<p class="t-caption ink-2" style="margin:0">Change to:</p>
+<pre><code>const withEllipsis = (phrase) =&gt; `${(phrase || "").replace(/(\.+|…)$/, "")}…`;</code></pre></div>
+</div>
+
+<div class="bar"><nav><a href="#onboarding">Onboarding</a><a href="#create-flow">Create flow</a><a href="#editor">Editor</a><a href="#templates">Templates</a><a href="#import">Import</a><a href="#screens">Screens</a></nav>
+<div class="seg" role="group" aria-label="Show rows"><button type="button" data-k="" aria-pressed="true">All <span class="tabular">39</span></button><button type="button" data-k="Text" aria-pressed="false">Text <span class="tabular">24</span></button><button type="button" data-k="New key" aria-pressed="false">New key <span class="tabular">4</span></button><button type="button" data-k="Code" aria-pressed="false">Code <span class="tabular">4</span></button><button type="button" data-k="Not built yet" aria-pressed="false">Not built yet <span class="tabular">6</span></button><button type="button" data-k="Already done" aria-pressed="false">Already done <span class="tabular">1</span></button></div></div>
+
+<section class="area" id="onboarding"><h2 class="t-heading">Onboarding</h2><article class="card row" data-kind="Text" id="r1">
+  <header><span class="num tabular">1</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-o01-log-in">Log in</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">2× free credits with your work email.</p></div><div><p class="lbl">After</p><p class="after">Use a work email for $80 in free credits.</p></div></div>
+  <p class="where"><code>auth_work_bonus</code> · pdlogin repo · public/assets/json/login/en.json</p><p class="note">Separate repo (login page), branch qa-main. langsync does not cover pdlogin; update its 12 locale files by hand. The same page still says 2× in <code>auth_hint_work</code>, <code>auth_hint_personal</code> and <code>auth_continue_claim</code>. Those are not in this list, so hold this row until Mani decides on them. Branch feature/login-v2 reads &quot;Use your work email for 2x free credits.&quot;.</p>
+</article><article class="card row" data-kind="Text" id="r2">
+  <header><span class="num tabular">2</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-o04-project-step">Project step</a> <a href="#s-o05-project-advanced">Project step, Advanced options open</a> <a href="#s-o07-project-filled">Project step, filled in</a> <a href="#s-o10-project-no-website">Project step, no website</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Create project reads the site&#x27;s public pages: about, products, pricing, customers and news.</p></div><div><p class="lbl">After</p><p class="after">We read only the site&#x27;s public pages: about, products, pricing, customers and news.</p></div></div>
+  <p class="where"><code>nob_site_help</code> · madhu-new-createflow</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/newonboarding/newOnboardingCopy.js:44 siteHelp</code></p>
+</article><article class="card row" data-kind="Text" id="r3">
+  <header><span class="num tabular">3</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-o04-project-step">Project step</a> <a href="#s-o11-website-error">Website error</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Skip now and set up a project any time from the sidebar.</p></div><div><p class="lbl">After</p><p class="after">You can set up a project later from Projects in the sidebar.</p></div></div>
+  <p class="where"><code>nob_skip_note</code> · madhu-new-createflow</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/newonboarding/newOnboardingCopy.js:36 emptyNote</code></p>
+</article><article class="card row" data-kind="New key" id="r4">
+  <header><span class="num tabular">4</span><span class="badge badge-brand">New key</span><span class="shots"><a href="#s-o05-project-advanced">Project step, Advanced options open</a> <a href="#s-o10-project-no-website">Project step, no website</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Click to upload</p></div><div><p class="lbl">After</p><p class="after">Choose files</p></div></div>
+  <p class="where"><code>clicktoupload</code> · madhu-new-createflow</p><p class="note">Onboarding project step upload box: <code>NewOnboardingProject.jsx:182 to 186</code> (madhu-new-createflow only). The key is shared with the Import screen (<code>ImportScreen.jsx</code>), the create page (<code>OnboardLandingUI.jsx</code>) and the Projects page (<code>ProjectsKnowledge.jsx</code>). Import takes 1 file, so &quot;Choose files&quot; does not fit there. Add a new key for the onboarding box only.</p>
+</article><article class="card row" data-kind="New key" id="r5">
+  <header><span class="num tabular">5</span><span class="badge badge-brand">New key</span><span class="shots"><a href="#s-o05-project-advanced">Project step, Advanced options open</a> <a href="#s-o10-project-no-website">Project step, no website</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">or drag and drop</p></div><div><p class="lbl">After</p><p class="after">or drop them here</p></div></div>
+  <p class="where"><code>ordraganddrop</code> · madhu-new-createflow</p><p class="note">Same as the row above: a new key for the onboarding upload box only.</p>
+</article><article class="card row" data-kind="Text" id="r6">
+  <header><span class="num tabular">6</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-o05-project-advanced">Project step, Advanced options open</a> <a href="#s-o10-project-no-website">Project step, no website</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">PDFs, documents or other text to</p></div><div><p class="lbl">After</p><p class="after">Every deck in this project</p></div></div>
+  <p class="where"><code>pdfsdocumentsorothertextto</code> · main and madhu-new-createflow</p><p class="note">Reads as one sentence with the next row; change both together. Both keys also label the Projects page upload box (<code>ProjectsKnowledge.jsx</code>), where the new words read right too.</p>
+</article><article class="card row" data-kind="Text" id="r7">
+  <header><span class="num tabular">7</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-o05-project-advanced">Project step, Advanced options open</a> <a href="#s-o10-project-no-website">Project step, no website</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">reference in the project</p></div><div><p class="lbl">After</p><p class="after">can use what you add here</p></div></div>
+  <p class="where"><code>referenceintheproject</code> · main and madhu-new-createflow</p><p class="note">Second half of the row above.</p>
+</article><article class="card row" data-kind="Text" id="r8">
+  <header><span class="num tabular">8</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-o06-instructions-dialog">Instructions dialog</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Describe your project. AI uses this to match your style and preferences in every deck.</p></div><div><p class="lbl">After</p><p class="after">Every deck in this project follows them. Name the tone, the numbers to use and what to avoid.</p></div></div>
+  <p class="where"><code>tellusaboutyourproject</code> · main and madhu-new-createflow</p><p class="note">Used by 2 dialogs with the same title: <code>ProjectInstructionsPopup.jsx</code> and the onboarding one (<code>NewOnboardingProject.jsx</code>). The new words fit both.</p>
+</article><article class="card row" data-kind="Not built yet" id="r9">
+  <header><span class="num tabular">9</span><span class="badge badge-neutral">Not built yet</span><span class="shots"><a href="#s-o13-files-ready-dialog">Files ready, dialog</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Your Zendesk project knowledge is ready</p></div><div><p class="lbl">After</p><p class="after">All 7 Zendesk files are ready</p></div></div>
+  <p class="where">Not in main or madhu-new-createflow</p><p class="note">Template: &quot;Your {company} project knowledge is ready&quot; becomes &quot;All {n} {company} files are ready&quot;. Needs the file count.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/newonboarding/newOnboardingCopy.js:109 title</code></p>
+</article><article class="card row" data-kind="Not built yet" id="r10">
+  <header><span class="num tabular">10</span><span class="badge badge-neutral">Not built yet</span><span class="shots"><a href="#s-o13-files-ready-dialog">Files ready, dialog</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">This deck was made before your 7 files finished processing. Regenerate it to use them. Regenerating writes every slide again and replaces your edits.</p></div><div><p class="lbl">After</p><p class="after">This deck was made before they finished. Regenerating rewrites every slide with them and replaces your edits. New decks use them from now on.</p></div></div>
+  <p class="where">Not in main or madhu-new-createflow</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/newonboarding/newOnboardingCopy.js:111 body</code></p>
+</article></section><section class="area" id="create-flow"><h2 class="t-heading">Create flow</h2><article class="card row" data-kind="New key" id="r11">
+  <header><span class="num tabular">11</span><span class="badge badge-brand">New key</span><span class="shots"><a href="#s-d10-add-menu">Add files menu</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Project knowledge</p></div><div><p class="lbl">After</p><p class="after">Add from a project</p></div></div>
+  <p class="where"><code>project_knowledge</code> · madhu-new-createflow</p><p class="note">Add files menu item (<code>OnboardLandingUI.jsx:3085</code>). <code>project_knowledge</code> also labels the pricing table row (<code>FeatureTableScreen.jsx</code>). Add a new key for the menu item; keep <code>project_knowledge</code>.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/goldenhour/promptBoxV2Copy.js:123 projectLabel</code></p>
+</article><article class="card row" data-kind="Text" id="r12">
+  <header><span class="num tabular">12</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-d10b-design-gallery">Design gallery</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">A look for this deck. Items tagged Workspace are shared with everyone in your workspace.</p></div><div><p class="lbl">After</p><p class="after">Choose a look for this deck. Items tagged Workspace are shared with everyone in your workspace.</p></div></div>
+  <p class="where"><code>looks_modal_sub</code> · main and madhu-new-createflow</p><p class="note">Also update the in-code fallback for <code>looks_modal_sub</code> in <code>LooksPicker.jsx</code>.</p>
+</article><article class="card row" data-kind="Text" id="r13">
+  <header><span class="num tabular">13</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-d10b-design-gallery">Design gallery</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Add new Brand Kit</p></div><div><p class="lbl">After</p><p class="after">Create a Brand Kit</p></div></div>
+  <p class="where"><code>brandkit_add_new</code> · main and madhu-new-createflow</p><p class="note">Read once, by the add card in <code>BrandKitList.jsx</code> (AddNewCard). That card shows on the Brand Kits page and in the Design gallery; the new words fit both.</p>
+</article><article class="card row" data-kind="Text" id="r14">
+  <header><span class="num tabular">14</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-d11-improve-prompt">Improve prompt</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Undo improve</p></div><div><p class="lbl">After</p><p class="after">Undo rewrite</p></div></div>
+  <p class="where"><code>cpb_improve_undo</code> · madhu-new-createflow</p><p class="note">On madhu-new-createflow this key reads &quot;Undo improvement&quot;. Same change.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/goldenhour/promptBoxV2Copy.js:48 improveUndo</code></p>
+</article><article class="card row" data-kind="Text" id="r15">
+  <header><span class="num tabular">15</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-d12-reading-prompt">Reading your prompt</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">We check what your deck needs before we ask anything. Nothing is made yet.</p></div><div><p class="lbl">After</p><p class="after">We check what your deck needs before we ask anything. No slides are written yet.</p></div></div>
+  <p class="where"><code>cpq_reading_sub</code> · madhu-new-createflow</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/maniflow/maniFlowQuestionsCopy.js:62 loadingSub</code></p>
+</article><article class="card row" data-kind="Code" id="r16">
+  <header><span class="num tabular">16</span><span class="badge badge-warn">Code</span><span class="shots"><a href="#s-d12-reading-prompt">Reading your prompt</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Checking who this deck is for…...</p></div><div><p class="lbl">After</p><p class="after">Checking who this deck is for…</p></div></div>
+  <p class="where"><code>chat_step_audience_check</code> · main and madhu-new-createflow</p><p class="note">The label is right; the code adds a second ellipsis. src/chat/components/<code>CyclingLabel.jsx:45</code> withEllipsis strips trailing dots but not &quot;…&quot;, then adds 3 dots. Strip both and add one &quot;…&quot;. See Code fixes above. <code>CreationBottomLoader.jsx</code> already handles &quot;…&quot;; no change there.</p>
+</article><article class="card row" data-kind="Text" id="r17">
+  <header><span class="num tabular">17</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-d04-after-create">Questions after Create</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">All 4 are optional. Anything to read, add it under the questions.</p></div><div><p class="lbl">After</p><p class="after">All 4 are optional. Add anything we should read under the questions.</p></div></div>
+  <p class="where"><code>cpq_one_sub_material</code> · madhu-new-createflow</p><p class="note">The key uses {n} for the count; keep it.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/maniflow/maniFlowQuestionsCopy.js:6 sub</code></p>
+</article><article class="card row" data-kind="New key" id="r18">
+  <header><span class="num tabular">18</span><span class="badge badge-brand">New key</span><span class="shots"><a href="#s-d05b-streaming-polish">Streaming generation, final touches</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Final touches</p></div><div><p class="lbl">After</p><p class="after">Polishing your deck</p></div></div>
+  <p class="where"><code>gs_title_polish</code> · main and madhu-new-createflow</p><p class="note">Change the heading only. <code>gs_title_polish</code> is also the step label in the step list, which stays &quot;Final touches&quot; (<code>DeckBuildingScreen.jsx:151</code> on main, :153 on madhu-new-createflow). Add a new key for the heading (:389 on main, :391 on madhu-new-createflow).</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/maniflow/maniFlowCopy.js:257 titles.polish</code></p>
+</article><article class="card row" data-kind="Text" id="r19">
+  <header><span class="num tabular">19</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-d05b-streaming-polish">Streaming generation, final touches</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">One last pass over all 13 slides</p></div><div><p class="lbl">After</p><p class="after">Polishing all 13 slides</p></div></div>
+  <p class="where"><code>gs_now_polish</code> · main and madhu-new-createflow</p><p class="note">The key uses {total} for the count; keep it.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/maniflow/maniFlowCopy.js:270 polish</code></p>
+</article><article class="card row" data-kind="Code" id="r20">
+  <header><span class="num tabular">20</span><span class="badge badge-warn">Code</span><span class="shots"><a href="#s-d05b-streaming-polish">Streaming generation, final touches</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Your slides are drawn. Skip to open your deck now.</p></div><div><p class="lbl">After</p><p class="after">All 13 slides are drawn. Skip to open the deck now.</p></div></div>
+  <p class="where"><code>gs_bar_drawn</code> · main and madhu-new-createflow</p><p class="note">Key text becomes &quot;All {total} slides are drawn. Skip to open the deck now.&quot; In <code>DeckBuildingScreen.jsx</code> (:599 on main, :601 on madhu-new-createflow), change lang(&quot;<code>gs_bar_drawn</code>&quot;) to fill(&quot;<code>gs_bar_drawn</code>&quot;, { total }).</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/maniflow/maniFlowCopy.js:278 barDrawn</code></p>
+</article></section><section class="area" id="editor"><h2 class="t-heading">Editor</h2><article class="card row" data-kind="Not built yet" id="r21">
+  <header><span class="num tabular">21</span><span class="badge badge-neutral">Not built yet</span><span class="shots"><a href="#s-e02-editor-plan">Editor, Plan</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">3 different layouts · most used on 46% · longest run 6</p></div><div><p class="lbl">After</p><p class="after">3 layouts · most used on 46% of slides · up to 6 in a row</p></div></div>
+  <p class="where">Not in main or madhu-new-createflow</p><p class="note">Template: &quot;{n} layouts · most used on {p}% of slides · up to {r} in a row&quot;.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/sumanthreview/editor/sumanthEditorCopy.js:110 layoutsLine</code></p>
+</article><article class="card row" data-kind="Not built yet" id="r22">
+  <header><span class="num tabular">22</span><span class="badge badge-neutral">Not built yet</span><span class="shots"><a href="#s-e04-editor-sources">Editor, Sources</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Figures backed</p></div><div><p class="lbl">After</p><p class="after">Figures sourced</p></div></div>
+  <p class="where">Not in main or madhu-new-createflow</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/sumanthreview/editor/sumanthEditorCopy.js:68 and :203 backed</code></p>
+</article><article class="card row" data-kind="Not built yet" id="r23">
+  <header><span class="num tabular">23</span><span class="badge badge-neutral">Not built yet</span><span class="shots"><a href="#s-e05-editor-style">Editor, Style</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">The design tokens every slide is drawn with, read from this deck&#x27;s theme. A change applies to every slide and is one undo.</p></div><div><p class="lbl">After</p><p class="after">The design tokens every slide is drawn with, read from this deck&#x27;s theme. A change applies to every slide; one undo reverts it.</p></div></div>
+  <p class="where"><code>sg_intro</code> · madhu-new-createflow</p><p class="note">Nothing to change today: on madhu-new-createflow <code>sg_intro</code> has the first sentence only. Use the new second sentence if it ships.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/sumanthreview/editor/sumanthEditorCopy.js:225 sub</code></p>
+</article><article class="card row" data-kind="Text" id="r24">
+  <header><span class="num tabular">24</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-e05-editor-style">Editor, Style</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Presentation style</p></div><div><p class="lbl">After</p><p class="after">Deck style</p></div></div>
+  <p class="where"><code>sg_presentation_style</code> · madhu-new-createflow</p><p class="note">Style panel only. Do not change presentationstyle: <code>MoodSelectorScreen.jsx</code> uses it.</p>
+</article><article class="card row" data-kind="Text" id="r25">
+  <header><span class="num tabular">25</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-e05-editor-style">Editor, Style</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">3 different, the most used on 46% of slides</p></div><div><p class="lbl">After</p><p class="after">3 layouts · most used on 46% of slides</p></div></div>
+  <p class="where"><code>sg_layouts_value</code> · madhu-new-createflow</p><p class="note">Key text: &quot;{n} different, the most used on {p}% of slides&quot; becomes &quot;{n} layouts · most used on {p}% of slides&quot;.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/sumanthreview/editor/sumanthEditorCopy.js:230 layoutsValue</code></p>
+</article><article class="card row" data-kind="Already done" id="r26">
+  <header><span class="num tabular">26</span><span class="badge badge-good">Already done</span><span class="shots"><a href="#s-e05-editor-style">Editor, Style</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Brand kit</p></div><div><p class="lbl">After</p><p class="after">Brand Kit</p></div></div>
+  <p class="where"><code>brandkit</code> · madhu-new-createflow</p><p class="note">Already right: the Style card title uses brandkit, which reads &quot;Brand Kit&quot; (<code>StyleGuideView.jsx:305</code>).</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/sumanthreview/editor/sumanthEditorCopy.js:252 brandKit</code></p>
+</article><article class="card row" data-kind="Text" id="r27">
+  <header><span class="num tabular">27</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-e05-editor-style">Editor, Style</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">This deck has a brand kit applied. Change or swap it in the Style panel.</p></div><div><p class="lbl">After</p><p class="after">This deck has a Brand Kit applied. Change or swap it in the Style panel.</p></div></div>
+  <p class="where"><code>sg_kit_on</code> · madhu-new-createflow</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/sumanthreview/editor/sumanthEditorCopy.js:253 kitOn</code></p>
+</article><article class="card row" data-kind="Text" id="r28">
+  <header><span class="num tabular">28</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-e05-editor-style">Editor, Style</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Apply a brand kit</p></div><div><p class="lbl">After</p><p class="after">Apply a Brand Kit</p></div></div>
+  <p class="where"><code>sg_apply_kit</code> · madhu-new-createflow</p><p class="note">Brand Kit is a named feature, so it takes capitals. Not in this list: <code>sg_kit_none</code>, <code>sg_save_to_kit</code>, <code>sg_look_confirm_title</code>, <code>sg_look_kit_new</code>, <code>sg_look_create_note</code> and <code>sg_look_kit_edit_note</code> also say &quot;brand kit&quot;. Leave them until Mani confirms.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/sumanthreview/editor/sumanthEditorCopy.js:255 applyKit</code></p>
+</article></section><section class="area" id="templates"><h2 class="t-heading">Templates</h2><article class="card row" data-kind="Text" id="r29">
+  <header><span class="num tabular">29</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-t02-template-context">Template, your context</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Share your own context,</p></div><div><p class="lbl">After</p><p class="after">Add your own content,</p></div></div>
+  <p class="where"><code>use_template_context_title</code> · main and madhu-new-createflow</p><p class="note">Used only in <code>RefreshContextScreen.jsx</code>. The line runs on into one of 3 subtitles (<code>use_template_context_subtitle</code>, <code>ref_context_subtitle_deck</code>, <code>ref_context_subtitle_ppt</code>); all 3 read right after the change.</p>
+</article></section><section class="area" id="import"><h2 class="t-heading">Import</h2><article class="card row" data-kind="Text" id="r30">
+  <header><span class="num tabular">30</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-i01-import-reading">Import, reading the deck</a> <a href="#s-i02-import-options">Import, options</a> <a href="#s-i02b-import-settings">Import, settings after picking Redesign</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Uploaded your content</p></div><div><p class="lbl">After</p><p class="after">Uploaded your deck</p></div></div>
+  <p class="where"><code>pptimport_uploaded_content_title</code> · main and madhu-new-createflow</p><p class="note">Also update the fallback in <code>PptxImportChatFlow.jsx</code>.</p>
+</article><article class="card row" data-kind="Not built yet" id="r31">
+  <header><span class="num tabular">31</span><span class="badge badge-neutral">Not built yet</span><span class="shots"><a href="#s-i01-import-reading">Import, reading the deck</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Pieces are clicking...</p></div><div><p class="lbl">After</p><p class="after">Unpacking your slides…</p></div></div>
+  <p class="where">Not in main or madhu-new-createflow</p><p class="note">Today&#x27;s import reading screen (PptxAnalyzeProgress) shows fixed status lines, so nothing to change there. The new import screen in the design build shows a rotating filler line (ResearchProgress, from GENERIC_PHRASES in src/chat/<code>loadingPhrases.js</code>). When it is built, show one fixed line, &quot;Unpacking your slides…&quot;, under a new key.</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/maniflow/ManiImportPage.jsx:174 ResearchProgress</code></p>
+</article><article class="card row" data-kind="Text" id="r32">
+  <header><span class="num tabular">32</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-i02-import-options">Import, options</a> <a href="#s-i02b-import-settings">Import, settings after picking Redesign</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Pick one. We fill in the rest from what is on your slides; change anything.</p></div><div><p class="lbl">After</p><p class="after">Pick one. We fill in the rest from your slides; you can change any of it.</p></div></div>
+  <p class="where"><code>pim_ready_sub</code> · madhu-new-createflow</p><p class="ref">Design build: <code>src/listing/core/screens/views/dashboard/maniflow/maniImportCopy.js:105 readySub</code></p>
+</article><article class="card row" data-kind="Text" id="r33">
+  <header><span class="num tabular">33</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-i02-import-options">Import, options</a> <a href="#s-i02b-import-settings">Import, settings after picking Redesign</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Analysed your content</p></div><div><p class="lbl">After</p><p class="after">Read every slide</p></div></div>
+  <p class="where"><code>pptimport_analyzed_content_title</code> · main and madhu-new-createflow</p><p class="note">Also update the in-code fallbacks in <code>PptxImportChatFlow.jsx</code> (3 on madhu-new-createflow: lines 187, 230, 252).</p>
+</article><article class="card row" data-kind="Text" id="r34">
+  <header><span class="num tabular">34</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-i02-import-options">Import, options</a> <a href="#s-i02b-import-settings">Import, settings after picking Redesign</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Fix words and narrative</p></div><div><p class="lbl">After</p><p class="after">Same look, new words and flow</p></div></div>
+  <p class="where"><code>pptimport_cat_edit_tagline</code> · main and madhu-new-createflow</p><p class="note">Also update taglineFallback in <code>PptxQuestionFlowCard.jsx</code>.</p>
+</article><article class="card row" data-kind="Text" id="r35">
+  <header><span class="num tabular">35</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-i02-import-options">Import, options</a> <a href="#s-i02b-import-settings">Import, settings after picking Redesign</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Different audience or purpose</p></div><div><p class="lbl">After</p><p class="after">Same deck, new audience or goal</p></div></div>
+  <p class="where"><code>pptimport_cat_adapt_tagline</code> · main and madhu-new-createflow</p><p class="note">Also update taglineFallback in <code>PptxQuestionFlowCard.jsx</code>.</p>
+</article><article class="card row" data-kind="Code" id="r36">
+  <header><span class="num tabular">36</span><span class="badge badge-warn">Code</span><span class="shots"><a href="#s-i03-import-over-limit">Import, over the slide limit</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Your PPT has 40 slides. Starter plan supports up to 12 slides.</p></div><div><p class="lbl">After</p><p class="after">This deck has 40 slides. Starter imports the first 12.</p></div></div>
+  <p class="where"><code>pptx_import_cap_title</code> · main and madhu-new-createflow</p><p class="note">Key text becomes &quot;This deck has {0} slides. {1} imports the first {2}.&quot; (main reads &quot;{1} supports up to {2} slides.&quot;, madhu-new-createflow &quot;The {1} supports up to {2} slides.&quot;). {1} must be the plan name alone (Starter, Pro, Gold). Do not relabel <code>pptx_import_plan_</code>*: <code>pim_gate_sub</code>, <code>pim_gate_bar</code> and <code>pim_paid_on</code> use them. Add plan-name-only keys for this card, update PLAN_NAME_FALLBACKS (<code>PptxSlideCapCard.jsx:21</code>) and the <code>cap_title</code> fallbacks.</p>
+</article><article class="card row" data-kind="Text" id="r37">
+  <header><span class="num tabular">37</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-i03-import-over-limit">Import, over the slide limit</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Get Pro plan</p></div><div><p class="lbl">After</p><p class="after">Move to Pro</p></div></div>
+  <p class="where"><code>pptx_import_get_pro</code> · main and madhu-new-createflow</p><p class="note">Also update the fallback in <code>PptxSlideCapCard.jsx</code> (&quot;Get Pro Plan&quot;). Not in this list: people on education plans see <code>pptx_import_get_student</code> / <code>pptx_import_get_teacher</code> (&quot;Get Student plan&quot;) here instead; leave them until Mani confirms.</p>
+</article><article class="card row" data-kind="Text" id="r38">
+  <header><span class="num tabular">38</span><span class="badge badge-neutral">Text</span><span class="shots"><a href="#s-i03-import-over-limit">Import, over the slide limit</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Get Gold plan</p></div><div><p class="lbl">After</p><p class="after">Move to Gold</p></div></div>
+  <p class="where"><code>pptx_import_get_gold</code> · main and madhu-new-createflow</p><p class="note">Also update the fallback in <code>PptxSlideCapCard.jsx</code> (&quot;Get Gold Plan&quot;).</p>
+</article><article class="card row" data-kind="Code" id="r39">
+  <header><span class="num tabular">39</span><span class="badge badge-warn">Code</span><span class="shots"><a href="#s-i03-import-over-limit">Import, over the slide limit</a></span></header>
+  <div class="pair"><div><p class="lbl">Before</p><p class="before">Continue with Starter plan</p></div><div><p class="lbl">After</p><p class="after">Stay on Starter</p></div></div>
+  <p class="where"><code>pptx_import_continue_plan</code> · main and madhu-new-createflow</p><p class="note">The card builds this from <code>pptx_import_continue_plan</code>, &quot;Continue with {0}&quot;, which becomes &quot;Stay on {0}&quot; with the plan name alone (see row 36). Do not change orcontinuewithfreeplan: same words, but every upgrade pop-up uses it (<code>TriggerPopUp.jsx</code>).</p>
+</article></section>
+
+<section id="screens"><h2 class="t-heading">Screens</h2><p class="t-caption ink-2" style="margin:0">Red boxes mark the words that change. Select a shot to open it full size.</p>
+<figure id="s-o01-log-in"><figcaption class="t-body">Log in</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/o01-log-in-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o01-log-in-before.webp" alt="Log in, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/o01-log-in-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o01-log-in-after.webp" alt="Log in, after"></a></div></div></figure>
+<figure id="s-o04-project-step"><figcaption class="t-body">Project step</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/o04-project-step-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o04-project-step-before.webp" alt="Project step, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/o04-project-step-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o04-project-step-after.webp" alt="Project step, after"></a></div></div></figure>
+<figure id="s-o05-project-advanced"><figcaption class="t-body">Project step, Advanced options open</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/o05-project-advanced-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o05-project-advanced-before.webp" alt="Project step, Advanced options open, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/o05-project-advanced-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o05-project-advanced-after.webp" alt="Project step, Advanced options open, after"></a></div></div></figure>
+<figure id="s-o06-instructions-dialog"><figcaption class="t-body">Instructions dialog</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/o06-instructions-dialog-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o06-instructions-dialog-before.webp" alt="Instructions dialog, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/o06-instructions-dialog-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o06-instructions-dialog-after.webp" alt="Instructions dialog, after"></a></div></div></figure>
+<figure id="s-o07-project-filled"><figcaption class="t-body">Project step, filled in</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/o07-project-filled-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o07-project-filled-before.webp" alt="Project step, filled in, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/o07-project-filled-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o07-project-filled-after.webp" alt="Project step, filled in, after"></a></div></div></figure>
+<figure id="s-o10-project-no-website"><figcaption class="t-body">Project step, no website</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/o10-project-no-website-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o10-project-no-website-before.webp" alt="Project step, no website, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/o10-project-no-website-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o10-project-no-website-after.webp" alt="Project step, no website, after"></a></div></div></figure>
+<figure id="s-o11-website-error"><figcaption class="t-body">Website error</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/o11-website-error-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o11-website-error-before.webp" alt="Website error, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/o11-website-error-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o11-website-error-after.webp" alt="Website error, after"></a></div></div></figure>
+<figure id="s-o13-files-ready-dialog"><figcaption class="t-body">Files ready, dialog</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/o13-files-ready-dialog-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o13-files-ready-dialog-before.webp" alt="Files ready, dialog, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/o13-files-ready-dialog-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/o13-files-ready-dialog-after.webp" alt="Files ready, dialog, after"></a></div></div></figure>
+<figure id="s-d10-add-menu"><figcaption class="t-body">Add files menu</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/d10-add-menu-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d10-add-menu-before.webp" alt="Add files menu, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/d10-add-menu-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d10-add-menu-after.webp" alt="Add files menu, after"></a></div></div></figure>
+<figure id="s-d10b-design-gallery"><figcaption class="t-body">Design gallery</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/d10b-design-gallery-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d10b-design-gallery-before.webp" alt="Design gallery, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/d10b-design-gallery-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d10b-design-gallery-after.webp" alt="Design gallery, after"></a></div></div></figure>
+<figure id="s-d11-improve-prompt"><figcaption class="t-body">Improve prompt</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/d11-improve-prompt-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d11-improve-prompt-before.webp" alt="Improve prompt, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/d11-improve-prompt-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d11-improve-prompt-after.webp" alt="Improve prompt, after"></a></div></div></figure>
+<figure id="s-d12-reading-prompt"><figcaption class="t-body">Reading your prompt</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/d12-reading-prompt-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d12-reading-prompt-before.webp" alt="Reading your prompt, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/d12-reading-prompt-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d12-reading-prompt-after.webp" alt="Reading your prompt, after"></a></div></div></figure>
+<figure id="s-d04-after-create"><figcaption class="t-body">Questions after Create</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/d04-after-create-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d04-after-create-before.webp" alt="Questions after Create, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/d04-after-create-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d04-after-create-after.webp" alt="Questions after Create, after"></a></div></div></figure>
+<figure id="s-d05b-streaming-polish"><figcaption class="t-body">Streaming generation, final touches</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/d05b-streaming-polish-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d05b-streaming-polish-before.webp" alt="Streaming generation, final touches, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/d05b-streaming-polish-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/d05b-streaming-polish-after.webp" alt="Streaming generation, final touches, after"></a></div></div></figure>
+<figure id="s-e02-editor-plan"><figcaption class="t-body">Editor, Plan</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/e02-editor-plan-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/e02-editor-plan-before.webp" alt="Editor, Plan, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/e02-editor-plan-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/e02-editor-plan-after.webp" alt="Editor, Plan, after"></a></div></div></figure>
+<figure id="s-e04-editor-sources"><figcaption class="t-body">Editor, Sources</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/e04-editor-sources-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/e04-editor-sources-before.webp" alt="Editor, Sources, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/e04-editor-sources-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/e04-editor-sources-after.webp" alt="Editor, Sources, after"></a></div></div></figure>
+<figure id="s-e05-editor-style"><figcaption class="t-body">Editor, Style</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/e05-editor-style-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/e05-editor-style-before.webp" alt="Editor, Style, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/e05-editor-style-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/e05-editor-style-after.webp" alt="Editor, Style, after"></a></div></div></figure>
+<figure id="s-t02-template-context"><figcaption class="t-body">Template, your context</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/t02-template-context-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/t02-template-context-before.webp" alt="Template, your context, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/t02-template-context-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/t02-template-context-after.webp" alt="Template, your context, after"></a></div></div></figure>
+<figure id="s-i01-import-reading"><figcaption class="t-body">Import, reading the deck</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/i01-import-reading-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/i01-import-reading-before.webp" alt="Import, reading the deck, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/i01-import-reading-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/i01-import-reading-after.webp" alt="Import, reading the deck, after"></a></div></div></figure>
+<figure id="s-i02-import-options"><figcaption class="t-body">Import, options</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/i02-import-options-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/i02-import-options-before.webp" alt="Import, options, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/i02-import-options-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/i02-import-options-after.webp" alt="Import, options, after"></a></div></div></figure>
+<figure id="s-i02b-import-settings"><figcaption class="t-body">Import, settings after picking Redesign</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/i02b-import-settings-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/i02b-import-settings-before.webp" alt="Import, settings after picking Redesign, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/i02b-import-settings-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/i02b-import-settings-after.webp" alt="Import, settings after picking Redesign, after"></a></div></div></figure>
+<figure id="s-i03-import-over-limit"><figcaption class="t-body">Import, over the slide limit</figcaption>
+  <div class="imgs"><div><p class="lbl">Before</p><a href="screens/i03-import-over-limit-before.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/i03-import-over-limit-before.webp" alt="Import, over the slide limit, before"></a></div>
+  <div><p class="lbl">After</p><a href="screens/i03-import-over-limit-after.webp" target="_blank" rel="noopener"><img loading="lazy" src="screens/i03-import-over-limit-after.webp" alt="Import, over the slide limit, after"></a></div></div></figure></section>
+</div>
+<script>
+const btns=[...document.querySelectorAll(".seg button")];
+function show(k){btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
+document.querySelectorAll(".row").forEach(r=>{r.hidden=!!k&&r.dataset.kind!==k});
+document.querySelectorAll("section.area").forEach(s=>{s.hidden=![...s.querySelectorAll(".row")].some(r=>!r.hidden)});
+const u=new URL(location.href);k?u.searchParams.set("change",k):u.searchParams.delete("change");history.replaceState(null,"",u)}
+btns.forEach(b=>b.addEventListener("click",()=>show(b.dataset.k)));
+const q=new URLSearchParams(location.search).get("change");if(q&&btns.some(b=>b.dataset.k===q))show(q);
+</script>
+</body></html>
