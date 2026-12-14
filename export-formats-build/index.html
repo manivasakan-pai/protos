@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to build every export in the E5 Export menu</title>
+<style>
+:root{--bg:#F8F8FA;--card:#fff;--ink:#14141F;--ink2:#5B5B6B;--line:#E4E4EC;--brand:#007BE5;--code:#F1F2F6}
+@media (prefers-color-scheme:dark){:root{--bg:#121218;--card:#1B1B23;--ink:#ECECF2;--ink2:#A3A3B3;--line:#2C2C38;--brand:#5AA9FF;--code:#23232D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,-apple-system,system-ui,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(20px,5vh,48px) 16px 80px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+nav a{font-size:13px;color:var(--ink);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+nav a:hover{border-color:var(--brand);color:var(--brand)}
+.dl{font-size:13px;margin:0 0 12px}
+h1{font-size:clamp(22px,3.2vh + 8px,30px);line-height:1.2;margin:0 0 6px}
+h2{font-size:21px;margin:36px 0 10px;padding-top:8px;scroll-margin-top:12px}
+h3{font-size:16px;margin:26px 0 8px}
+p,li{max-width:78ch}
+a{color:var(--brand)}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+code{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto}
+pre code{background:none;padding:0;font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid var(--line)}
+thead th{border-top:0;font-weight:600;color:var(--ink2)}
+@media (max-height:700px){.wrap{padding-top:20px}h2{margin-top:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="dl"><a href="EXPORTS-BUILD.md" download>Download the Markdown file</a></p>
+<h1>How to build every export in the E5 Export menu</h1>
+<p>14 December 2026 · for the engineers building the editor&#39;s Export menu</p><nav aria-label="Sections"><a href="#s1">1. In short</a><a href="#s2">2. Is Madhu&#39;s explainer artifact right?</a><a href="#s3">3. Every row at a glance</a><a href="#s4">4. Where decisions, asks and evidence come from</a><a href="#s5">5. The five text files, one by one</a><a href="#s6">6. The other rows</a><a href="#s7">7. Decisions for Mani</a><a href="#s8">8. Build order</a></nav>
+<p>Built from three sources, then checked against the code:</p>
+<ul>
+<li><strong>Deck Pipeline Lab</strong> (Sumanth&#39;s artifact, live version <code>1795882287-cca4</code>): where every Export menu row and sub-line came from, word for word. It builds all of them.</li>
+<li><strong>Mani&#39;s design page</strong> (export formats examples, 11 Dec): the target for the pre-read, the evidence appendix and the decision log, on the sample deck &quot;Q3 2026 Sales Review&quot;. Live at <a href="https://manivasakan-pai.github.io/protos/export-formats-examples/?v=1#preread">https://manivasakan-pai.github.io/protos/export-formats-examples/?v=1#preread</a></li>
+<li><strong>The app today</strong>: branch <code>origin/madhu-new-createflow</code>, head <code>45f10b6b98</code> (14 Dec). Files: <code>TopMenu.jsx</code> (menu and handler), <code>ExportRepack.js</code> (the builders), <code>outlineRows.js</code>, <code>EditorSourcesView.jsx</code>, <code>en.json</code>.</li>
+</ul>
+<hr>
+<h2 id="s1">1. In short</h2>
+<ol>
+<li><strong>8 of 12 file rows work today.</strong> Editable PowerPoint, Google Slides, PDF and Slide images are built on the server. PowerPoint pictures, Web slideshow, Self-playing slideshow, Kiosk loop and Speaker script are built in the app. The PowerPoint pictures row is free; the rest are on every paid plan.</li>
+<li><strong>3 rows are parked as Coming soon:</strong> One-page memo, Pre-read and Decision log (<code>E5_DOCS_SOON = true</code>). Their builders work, but they leave out the decisions and the asks.</li>
+<li><strong>Evidence appendix was removed on 14 Dec,</strong> along with its strings in 13 language files. The Lab and Mani&#39;s design both have it.</li>
+<li><strong>The Lab never calls AI at export time, and no export costs credits.</strong> It reads decisions, options, recommendations and asks from the slide text when you export. It recalculates figures from the attached data. Its only saved AI output, the claims check and red team, comes from 2 build steps at 3 credits each.</li>
+<li><strong>The Lab&#39;s parser only works because the Lab&#39;s planner writes decision slides on purpose</strong> (its &quot;decision frame&quot;). Our planner has no decision frame, so copying the parser alone would find few decisions in our decks.</li>
+<li><strong>The fix is one server change plus client work:</strong> the planner saves decisions, asks and evidence with the plan, and the exports read them. The Lab&#39;s parser stays as the fallback for decks built before that.</li>
+</ol>
+<hr>
+<h2 id="s2">2. Is Madhu&#39;s explainer artifact right?</h2>
+<p>The artifact &quot;Memo, pre-read and decision log exports&quot; is correct about the code: the three Coming soon rows, the single switch that turns them on, what each file holds today, what is missing, and the memo&#39;s original menu line. Where it falls short:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>What it says</th>
+<th>What is true</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Which exports</td>
+<td>Memo, pre-read, decision log; &quot;Evidence appendix is not in the menu&quot;</td>
+<td>Mani&#39;s design is Pre-read, Evidence appendix, Decision log. Evidence was dropped on 14 Dec; the artifact does not say this departs from the design. The design pre-read ends with &quot;Every calculation is in the evidence appendix&quot;, which now points nowhere.</td>
+</tr>
+<tr>
+<td>&quot;What changed and why&quot;</td>
+<td>Listed as built</td>
+<td>Design: the 3 to 5 changes that matter. Code: one bullet for every slide after the cover (11 for a 12-slide deck). Lab: the first 6 slide titles that are not the cover, a decision slide or an appendix.</td>
+</tr>
+<tr>
+<td>Decision log missing items</td>
+<td>Decision rows only</td>
+<td>Also the meeting line: the design fills &quot;Leadership meeting · Thursday 8 October 2026, 10:00&quot;; the code writes &quot;Meeting: ____ · Date: ____&quot;.</td>
+</tr>
+<tr>
+<td>Plans</td>
+<td>Not mentioned</td>
+<td>Since 14 Dec all three sit under &quot;On every paid plan&quot; on a free workspace, as in the design.</td>
+</tr>
+<tr>
+<td>&quot;Without the server: a rough guess&quot;</td>
+<td>The weakest option</td>
+<td>That parser is exactly what the Lab ships (section 4.2). It is useful as the fallback, but on its own it finds few decisions in our decks.</td>
+</tr>
+<tr>
+<td>Option cost</td>
+<td>&quot;the options with their cost&quot;</td>
+<td>The Lab has no cost field; a cost only appears inside an option&#39;s own text. The cost columns come from Mani&#39;s design and need the server to save them.</td>
+</tr>
+<tr>
+<td>Samples</td>
+<td>Hand-written</td>
+<td>The memo sample starts at slide 2, but the code keeps the cover when it has a headline. The row &quot;13.3% conversion rate (Q1 2027) | 160&quot; shows a real weakness: figures come straight from KPI cards, so a card&#39;s label can carry the number.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="s3">3. Every row at a glance</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Lab</th>
+<th>App today</th>
+<th>Gap</th>
+<th>Server work</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Editable PowerPoint (.pptx)</td>
+<td>Own converter, native shapes, notes</td>
+<td>Server, live, notes sent</td>
+<td>None to copy</td>
+<td>No</td>
+</tr>
+<tr>
+<td>PowerPoint, pictures (.pptx)</td>
+<td>One picture a slide <strong>plus speaker notes</strong></td>
+<td>App repack of the image zip, live, free</td>
+<td>No notes; same file name as the editable one</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Google Slides</td>
+<td>Not in the Lab</td>
+<td>Server .pptx, then Drive</td>
+<td>None</td>
+<td>No</td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Picture pages, 960 × 540 pt</td>
+<td>Server, live</td>
+<td>Sub-line &quot;960 × 540 pt&quot; is true only for the default slide size</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Web slideshow (.html)</td>
+<td>Pictures, arrow keys</td>
+<td>App repack, live</td>
+<td>None</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Self-playing slideshow (.html)</td>
+<td>Timed from notes, narration on</td>
+<td>App repack, live, narration optional</td>
+<td>The narration voice is always English</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Kiosk loop (.html)</td>
+<td>Loops, 8 s without notes</td>
+<td>App repack, live</td>
+<td>None</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Slide images (.zip)</td>
+<td>1920 × 1080 JPEG</td>
+<td>Server, live</td>
+<td>The size is never requested; the server picks it</td>
+<td>Ask for 1920 × 1080</td>
+</tr>
+<tr>
+<td>Speaker script (.md)</td>
+<td>Clock per slide, audience, fallback lines</td>
+<td>App, live</td>
+<td>No running clock, no fallback lines, file name</td>
+<td>No</td>
+</tr>
+<tr>
+<td>One-page memo (.md)</td>
+<td>Headlines, key figure, <strong>asks</strong>, sources</td>
+<td>App, Coming soon</td>
+<td>No asks, no lead line; cover and section slides kept</td>
+<td>Asks (S1)</td>
+</tr>
+<tr>
+<td>Pre-read (.md)</td>
+<td>Changes, <strong>decisions</strong>, unsupported claims, computed figures</td>
+<td>App, Coming soon</td>
+<td>No decisions, no meeting line, no prior period, too many changes</td>
+<td>S1, S2, S3, S6</td>
+</tr>
+<tr>
+<td>Evidence appendix (.md)</td>
+<td>Computed figures, claims check, red team, sources</td>
+<td><strong>Removed</strong></td>
+<td>Everything</td>
+<td>S3, S4, S5</td>
+</tr>
+<tr>
+<td>Decision log (.md)</td>
+<td>Rows from decision slides</td>
+<td>App, Coming soon</td>
+<td>Rows blank, meeting blank</td>
+<td>S1, S2</td>
+</tr>
+<tr>
+<td>Share a link instead</td>
+<td>Not a file</td>
+<td>Opens Share</td>
+<td>None</td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>Not in our menu on purpose: <strong>Video (.webm)</strong> and <strong>GML bundle (.zip)</strong> (Mani removed both on 4 Dec), and <strong>Deck v2 original</strong> (Lab only).</p>
+<hr>
+<h2 id="s4">4. Where decisions, asks and evidence come from</h2>
+<p>This is the one gap that keeps the three document rows parked.</p>
+<h3>4.1 How the Lab does it</h3>
+<ul>
+<li><strong>Decisions and options: read from slide text at export (<code>cQ</code>).</strong><ul>
+<li>Only slides whose title has one of these words: decide, decision, approve, approval, choose, fund, ask, recommend, recommendation, option.</li>
+<li>Options are lines that start &quot;Option A&quot;, &quot;A.&quot;, &quot;Keep&quot;, &quot;Hold&quot;, &quot;Stop&quot;, &quot;Invest&quot;, &quot;Cut&quot;, &quot;Raise&quot;, &quot;Delay&quot;, &quot;Pilot&quot;, &quot;Expand&quot;, &quot;Roll back&quot;, &quot;Revert&quot; or &quot;Do nothing&quot;, up to 4 a slide.</li>
+<li>The recommendation is the first line containing &quot;recommend&quot;, &quot;we propose&quot; or &quot;our recommendation&quot;.</li>
+<li>An asks slide (&quot;decide today&quot;, &quot;what we need&quot;, &quot;decisions needed&quot;) makes each line of 3 or more words its own decision, up to 6 a slide.</li>
+<li>At most 8 decisions per deck.</li>
+</ul>
+</li>
+<li><strong>Asks: read from the closing slide.</strong> The memo puts an &quot;asks&quot; slide&#39;s lines under &quot;What we ask&quot;. That slide is found by its role (a numbered list in the last quarter of the deck) or its title (ask, decision, approve, next steps, what we need, call to action).</li>
+<li><strong>Why that works: the decision frame.</strong> For decision decks (QBR, board meeting, investor update, business case, budget review and about 12 more), the planner is told to build three slots in this order:<ol>
+<li>What changed, by how much, against what, and why.</li>
+<li>The two or three decisions it forces, one slide each: the question, 2 or 3 options, one line for and against each with the figure that weighs most, and the recommended option.</li>
+<li>A &quot;Decide today&quot; slide listing each ask as an imperative, with owner and date only when the request gives them, never invented.</li>
+</ol>
+</li>
+<li><strong>Figures: recalculated at export from the attached data.</strong> That gives up to 36 facts, each with its id (C1 to C36) and its calculation: totals, changes, drivers, shares, trends, gaps. &quot;Last period&quot; is only the second-to-last period column in a table.</li>
+<li><strong>Claims check (build step, AI, 3 credits).</strong> It runs after drafting and tests every cause-and-effect claim against the computed facts. The verdict is supported, contradicted or untested, citing a C id. It rewrites contradicted claims and hedges untested ones. Saved as <code>deck.claimReport</code>, up to 16 claims.</li>
+<li><strong>Red team (build step, code checks plus AI, 3 credits).</strong> Code finds figures that do not reconcile across slides, shares that do not add to 100% and totals the parts do not reach. Then one AI call fixes them and names the weakest claim, says why it is weak and what would sink it. Saved as <code>deck.redTeam</code>.</li>
+<li><strong>Never stored in the Lab:</strong> meeting name, date and attendees, owners and dates as fields, option cost as a field, last period as a field, and slides to read first.</li>
+</ul>
+<h3>4.2 What our app has today</h3>
+<ul>
+<li>Nothing marks a decision, an ask, an option, a recommendation, a meeting, a claims check or a red team.</li>
+<li>The plan call (<code>GET .../decks/{id}/plan</code>) holds <code>central_question</code>, plus <code>beat</code>, <code>main_point</code> and <code>support[]</code> for each slide. No client code reads those yet.</li>
+<li>It also holds the settings (<code>audience</code>, <code>delivery</code>, <code>narrative</code> and more), the sources, <code>details[]</code> (estimates and missing items), <code>plan.plan.figures[]</code>, and the user&#39;s own answers, which the create chat treats as facts.</li>
+<li>The outline&#39;s <code>figureCheck.missing_values[]</code> has estimates with a <code>basis</code>. That is the nearest thing to &quot;a figure and its calculation&quot;.</li>
+<li>The server already runs <code>financial_model</code>, <code>plan_review</code> and <code>gap_analysis</code> during the build, but their results are not stored for the client.</li>
+</ul>
+<h3>4.3 What the server should save at build time (proposal; agree the names with the server team)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Add to the plan</th>
+<th>Fields</th>
+<th>Fed by</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S1</td>
+<td><code>decisions[]</code></td>
+<td><code>slide_id</code>, <code>question</code>, <code>options[{label, for, against, figure, cost}]</code>, <code>recommend{option, reason}</code></td>
+<td>Decision frame in the planner (4.1), for decision decks only</td>
+</tr>
+<tr>
+<td>S1</td>
+<td><code>asks[]</code></td>
+<td><code>slide_id</code>, <code>text</code>, <code>owner</code>, <code>by</code> (owner and by only when the person gave them; never invented)</td>
+<td>Same frame, &quot;Decide today&quot; slot</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><code>meeting</code></td>
+<td><code>name</code>, <code>date</code>, <code>time</code>, <code>minutes</code></td>
+<td>Create chat, asked only when the deck is for a meeting</td>
+</tr>
+<tr>
+<td>S3</td>
+<td><code>evidence.figures[]</code></td>
+<td><code>id</code>, <code>slide_id</code>, <code>text</code>, <code>calculation</code>, <code>source</code></td>
+<td><code>financial_model</code> output, frozen at build so ids stay stable</td>
+</tr>
+<tr>
+<td>S4</td>
+<td><code>evidence.claims[]</code></td>
+<td><code>slide_id</code>, <code>claim</code>, <code>result</code> (backed, not backed, assumption), <code>note</code>, <code>figure_id</code></td>
+<td>New claims check step (Lab: 3 credits)</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><code>evidence.red_team[]</code></td>
+<td><code>question</code>, <code>answer</code>, <code>slide_id</code></td>
+<td>New red team step (Lab: 3 credits)</td>
+</tr>
+<tr>
+<td>S6</td>
+<td><code>changes[]</code></td>
+<td><code>slide_id</code>, <code>headline</code>, <code>why</code>, <code>this_period</code>, <code>last_period</code></td>
+<td>Planner&#39;s &quot;what changed&quot; slot plus the data&#39;s period columns</td>
+</tr>
+</tbody></table></div>
+<p>S1 alone unlocks the memo&#39;s asks, the pre-read&#39;s decisions and the decision log&#39;s rows. S3 to S5 unlock the evidence appendix.</p>
+<p><strong>Fallback for decks built before S1:</strong> run the Lab&#39;s parser (4.1) on the slide text. It never invents anything; it finds nothing when the deck has no decision slides, and the file then falls back to today&#39;s output.</p>
+<hr>
+<h2 id="s5">5. The five text files, one by one</h2>
+<p>All five are built in the app from the deck (no AI, no credits), saved as <code>.md</code>, and named after their heading. Headings use a colon, not the Lab&#39;s long dash.</p>
+<h3>5.1 Speaker script (.md) · live</h3>
+<p><strong>Menu:</strong> &quot;Speaker script (.md)&quot; / &quot;Each slide&#39;s notes, timed, with the hand-off to the next&quot;</p>
+<p><strong>Target</strong></p>
+<pre><code># Speaker script: {deck}
+
+{N} slides · about {M} minutes · for {audience}
+
+## 1. {slide title} · 0:00 to 0:45
+
+{notes as written}
+
+**Next: {next slide title}**
+
+## 2. {slide title} · 0:45 to 2:10
+
+- {slide line}            (no notes: up to 4 lines from the slide)
+- {slide line}
+
+**Next: {next slide title}**
+</code></pre>
+<p><strong>Rules</strong></p>
+<ul>
+<li>Each slide&#39;s time: the writer&#39;s own seconds when the plan saved them, otherwise note words at the speaking rate. The Lab uses 140 words a minute with at least 20 s; the app uses 130 with at least 5 s (decision 7.4).</li>
+<li>The clock is cumulative, &quot;start to end&quot;, so the presenter knows where they should be.</li>
+<li>With no notes, show up to 4 lines from the slide that differ from its title, instead of &quot;<em>No notes for this slide.</em>&quot;.</li>
+<li>&quot;for {audience}&quot; comes from <code>plan.settings.audience</code>; leave it out when empty.</li>
+</ul>
+<p><strong>App today:</strong> &quot;# Speaker script: {name}&quot;, total time, &quot;## Slide {n}: {title}&quot;, &quot;Speaking time: about {time}&quot;, notes or &quot;<em>No notes for this slide.</em>&quot;, &quot;<strong>Next: {title}</strong>&quot;.</p>
+<p><strong>Change</strong></p>
+<ol>
+<li>Add the running clock to each slide heading.</li>
+<li>Add the fallback lines.</li>
+<li>Add the audience to the top line.</li>
+<li>Save as <code>Speaker script {deck}.md</code>: today it saves as <code>{deck}.md</code>, which goes against the code&#39;s own comment.</li>
+</ol>
+<h3>5.2 One-page memo (.md) · Coming soon</h3>
+<p><strong>Menu:</strong> &quot;One-page memo (.md)&quot; / restore &quot;Every headline, its key figure, the asks and the sources&quot; once asks work. The 14 Dec copy pass changed it to &quot;Every headline, its key figures and the links in the deck&quot;.</p>
+<p><strong>Target (Lab layout)</strong></p>
+<pre><code># One-page memo: {deck}
+
+For {audience} · {export date}
+
+{lead line: the cover&#39;s subtitle}
+
+## What the deck says
+
+- **{slide title}**: {key figure line}
+- **{slide title}**
+
+## What we ask
+
+- {ask}[ · {owner}, by {date}]
+
+## Sources
+
+- {source, day} &lt;{link}&gt;
+
+*From the deck &quot;{deck}&quot; ({N} slides).*
+</code></pre>
+<p><strong>Rules (Lab)</strong></p>
+<ul>
+<li>Skip the cover, section dividers and the asks slide; the asks slide goes under &quot;What we ask&quot;.</li>
+<li>A slide&#39;s key figure: none when the title already has a number. Otherwise use the first slide line that has a figure and is 3 to 14 words; KPI cards come first in our app.</li>
+<li>Sources: lines starting &quot;Source:&quot; on any slide, plus the plan&#39;s sources with their links, de-duplicated in order.</li>
+<li>&quot;What we ask&quot; and &quot;Sources&quot; appear only when they have lines.</li>
+<li>Asks come from <code>plan.asks[]</code> (S1), otherwise from the Lab parser.</li>
+</ul>
+<p><strong>App today:</strong> &quot;## Headlines&quot; with numbered blocks (title, subtitle, up to 3 KPI figures), then &quot;## Sources and links&quot; (web links in slide text). It keeps the cover and section slides, has no asks, no lead line and no footer.</p>
+<p><strong>Change</strong></p>
+<ol>
+<li>Switch to the Lab layout above.</li>
+<li>Skip the cover and section slides.</li>
+<li>Add &quot;What we ask&quot;.</li>
+<li>Add the plan&#39;s sources.</li>
+<li>Keep the KPI figures as the first choice for the key figure.</li>
+</ol>
+<h3>5.3 Pre-read (.md) · Coming soon</h3>
+<p><strong>Menu:</strong> &quot;Pre-read (.md)&quot; / restore &quot;What changed and why, the decisions and their options, key figures&quot; once decisions ship. The 14 Dec copy pass cut it to &quot;What changed and why, with the key figures&quot;.</p>
+<p><strong>Target (Mani&#39;s design)</strong></p>
+<pre><code># {deck}: pre-read
+
+For the {meeting} on {day date}, {time}. About {n} minutes to read. The deck has {N} slides; read slides {a}, {b} and {c} first.
+
+## What changed and why
+
+- **{change with its number}.** {why, one or two sentences}
+  (3 to 5 items)
+
+## Decisions for this meeting
+
+### 1. {decision} (slide {n})
+
+| Option | {measure} | {measure} |
+|---|---|---|
+| A. {option} | {figure} | {figure} |
+| B. {option} | {figure} | {figure} |
+
+{context line}. Recommended: A. {reason with its figure}.
+
+## Key figures
+
+| Figure | {this period} | {last period} |
+|---|---|---|
+| {figure} | {value} | {value} |
+
+Sources: {source, day} · {source, day}. Every calculation is in the evidence appendix.
+</code></pre>
+<p><strong>Where each part comes from</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Source</th>
+<th>Without the server data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Meeting, date, time</td>
+<td><code>plan.meeting</code> (S2)</td>
+<td>&quot;For {audience}.&quot; as today</td>
+</tr>
+<tr>
+<td>Read first</td>
+<td>The decision slides plus the first &quot;what changed&quot; slide (inferred rule; the design names 3)</td>
+<td>Leave it out</td>
+</tr>
+<tr>
+<td>What changed and why</td>
+<td><code>plan.changes[]</code> (S6), 3 to 5</td>
+<td>Lab rule: the first 6 slide titles after the cover, skipping decision and appendix slides, each with its subtitle as the reason</td>
+</tr>
+<tr>
+<td>Decisions</td>
+<td><code>plan.decisions[]</code> (S1) as option tables</td>
+<td>Lab parser, as a list: the question (slide n), options indented, the recommendation in italics</td>
+</tr>
+<tr>
+<td>Key figures</td>
+<td><code>evidence.figures[]</code> with <code>this_period</code>/<code>last_period</code> (S3, S6)</td>
+<td>KPI cards, 2 columns, as today</td>
+</tr>
+<tr>
+<td>Evidence line</td>
+<td>Only when the evidence appendix is on</td>
+<td>Leave it out</td>
+</tr>
+</tbody></table></div>
+<p><strong>Rules:</strong> about 1 page, reading time at 200 words a minute (as today), at most 8 decisions, sections left out when empty.</p>
+<p><strong>The Lab has, the design does not:</strong> &quot;What the data does not (yet) support&quot;, which lists the claims the check found contradicted or untested (decision 7.6).</p>
+<p><strong>App today:</strong> an audience, minutes and slide-count line; a bullet for every slide after the cover; KPI figures in 2 columns; sources without their links.</p>
+<p><strong>Change</strong></p>
+<ul>
+<li>Now, client only: cap &quot;What changed and why&quot; at 6, skip appendix and decision slides, keep source links.</li>
+<li>Next, with S1: the decisions section.</li>
+<li>Then, with S2, S3 and S6: the meeting line, read first, and last period&#39;s numbers.</li>
+</ul>
+<h3>5.4 Evidence appendix (.md) · removed, bring back as Coming soon</h3>
+<p><strong>Menu:</strong> &quot;Evidence appendix (.md)&quot; / &quot;Every computed figure and its calculation, the claims check, the red team&quot;</p>
+<p><strong>Target (Mani&#39;s design)</strong></p>
+<pre><code># {deck}: evidence appendix
+
+Every figure in the deck and its pre-read, how it was worked out and where it came from. Then each claim checked against the sources, and the hardest questions with their answers.
+
+Sources: {source (detail), day} · {source, day}
+
+## Computed figures
+
+| Slide | Figure | Calculation | Source |
+|---|---|---|---|
+
+## Claims check
+
+| Slide | Claim | Result | Note |
+|---|---|---|---|
+                (Result: Backed, Not backed or Assumption)
+
+## Red team
+
+1. **&quot;{the question a sceptic asks}&quot;** {the answer the deck can give, with its figure}
+</code></pre>
+<p><strong>Where each part comes from:</strong> figures from S3, claims from S4, red team from S5, sources from the plan.</p>
+<ul>
+<li><strong>The Lab differs in two places:</strong><ul>
+<li>Its verdicts are supported, contradicted and untested.</li>
+<li>Its red team is the weakest claim: why it is weak, what would sink it, what was done.</li>
+<li>Mani&#39;s design is the target (decision 7.6).</li>
+</ul>
+</li>
+<li><strong>With no data:</strong> the file is the heading plus &quot;No computed figures, claims check or red team for this deck yet.&quot; (Lab). Until S3 to S5 exist, keep the row Coming soon.</li>
+<li><strong>Partial, without the server:</strong> a &quot;Figures and their basis&quot; table from <code>figureCheck.missing_values[]</code> (estimates with <code>basis</code>) and <code>details[]</code>, plus the plan&#39;s sources (inferred; not in the Lab or the design).</li>
+</ul>
+<p><strong>App today:</strong> nothing. <strong>Change:</strong> put the row back as Coming soon now (decision 7.1), and build it after S3 to S5.</p>
+<h3>5.5 Decision log (.md) · Coming soon</h3>
+<p><strong>Menu:</strong> &quot;Decision log (.md)&quot; / &quot;The decisions to fill in after the meeting: decided, owner, by when&quot;</p>
+<p><strong>Target (Mani&#39;s design)</strong></p>
+<pre><code># {deck}: decision log
+
+{meeting} · {day date}, {time}                (else &quot;Meeting: ____ · Date: ____&quot;)
+
+Fill this in during the meeting or right after. One row for each decision the deck asks for.
+
+## Decisions
+
+| # | Decision asked for | Slide | Decided | Owner | By when |
+|---|---|---|---|---|---|
+| 1 | {decision} | {n} |  |  |  |
+
+## Other actions from the meeting
+
+| Action | Owner | By when |
+|---|---|---|
+|  |  |  |
+
+## Not decided yet
+
+| Question | What it waits for | Next look |
+|---|---|---|
+|  |  |  |
+</code></pre>
+<p><strong>Rules</strong></p>
+<ul>
+<li>Rows come from <code>plan.decisions[]</code> (S1), otherwise from the Lab parser, at most 8.</li>
+<li>With none found, keep 3 empty numbered rows (today&#39;s behaviour). The Lab instead writes one row: &quot;(the deck names no decision slide; add the decisions taken)&quot;.</li>
+<li>Asks that carry an owner or date go under &quot;Other actions from the meeting&quot;, pre-filled.</li>
+<li>Decided, Owner and By when stay empty for the meeting to fill in.</li>
+</ul>
+<p><strong>The Lab differs:</strong> one table with &quot;Options on the table&quot; and &quot;Notes&quot; columns, a &quot;Present: ____&quot; field, and a &quot;Follow-ups&quot; checklist (decision 7.5).</p>
+<p><strong>App today:</strong> the design&#39;s three tables, with only the deck name filled in.</p>
+<p><strong>Change</strong></p>
+<ol>
+<li>Fill &quot;Decision asked for&quot; and &quot;Slide&quot; from S1 or the parser.</li>
+<li>Fill the meeting line from S2.</li>
+</ol>
+<hr>
+<h2 id="s6">6. The other rows</h2>
+<ul>
+<li><strong>Editable PowerPoint (.pptx).</strong> Server, live. Nothing to take from the Lab: its converter is its own. Keep it free for education workspaces.</li>
+<li><strong>PowerPoint, pictures (.pptx).</strong><ul>
+<li>Built in the app from the server&#39;s image zip; free.</li>
+<li>The Lab adds speaker notes to each picture slide; add them.</li>
+<li>Save as <code>{deck} (pictures).pptx</code>, so it no longer shares a name with the editable file.</li>
+</ul>
+</li>
+<li><strong>Google Slides.</strong> App only. Nothing to change.</li>
+<li><strong>PDF.</strong> Server, live. The sub-line &quot;960 × 540 pt pages&quot; holds only for the default 1280 × 720 slide size. Show the deck&#39;s real size, or drop the figure from the sub-line.</li>
+<li><strong>Web slideshow (.html).</strong> App repack, live, matches its sub-line. The Lab also plays the mood&#39;s slide transitions (later, optional).</li>
+<li><strong>Self-playing slideshow (.html).</strong><ul>
+<li>App repack, live. Each slide gets at least 8 s.</li>
+<li>Narration is optional and waits for speech to finish, which is better than the Lab: the Lab&#39;s timer moves on mid-sentence.</li>
+<li>Fix: narration speaks with <code>lang=&quot;en&quot;</code> on every deck. Set it to the deck&#39;s language.</li>
+<li>Timing and pictures are matched by position, so they drift if the image zip ever has a different count. Check the counts and fall back to even timing.</li>
+</ul>
+</li>
+<li><strong>Kiosk loop (.html).</strong> App repack, live, matches the Lab: 8 s a slide without notes, notes timing otherwise, loops forever.</li>
+<li><strong>Slide images (.zip).</strong> Server, live. The sub-line promises 1920 × 1080, but the request sends the slide size and never asks for it. Ask the server for 1920 × 1080 explicitly.</li>
+<li><strong>Share a link instead.</strong> Opens Share. Nothing to change.</li>
+</ul>
+<p><strong>Plans (keep as is):</strong> PowerPoint pictures and sharing a link are free; education also gets the editable PowerPoint free; everything else is on every paid plan. The Lab has no plan gating at all.</p>
+<p><strong>Lab features outside the menu (later, not in scope):</strong></p>
+<ul>
+<li>The &quot;Would you present this as is?&quot; prompt after an export.</li>
+<li>The Send pack: one zip with the PowerPoint, PDF, pre-read, evidence appendix (named &quot;sources&quot;), decision log and release note.</li>
+<li>Copy buttons for the five text files in the deck&#39;s Studio tab.</li>
+</ul>
+<p><strong>Lab bugs not to copy:</strong></p>
+<ul>
+<li>Its Agent API &quot;editable-pptx&quot; returns the picture file.</li>
+<li>Its self-playing and kiosk files share one file name.</li>
+</ul>
+<hr>
+<h2 id="s7">7. Decisions for Mani</h2>
+<ol>
+<li><strong>Evidence appendix:</strong> put it back in the menu as Coming soon, to match the design? Madhu removed it on 14 Dec.</li>
+<li><strong>Ship order:</strong> lift Coming soon on the memo, pre-read and decision log once the client parser fallback is in? Or wait for the server&#39;s decision data (S1)? With the parser alone, most of our decks show no decisions, because our planner writes no decision slides yet.</li>
+<li><strong>Menu sub-lines:</strong> restore the original memo and pre-read lines when asks and decisions ship.</li>
+<li><strong>Speaking rate:</strong> keep 130 words a minute (app, also used for kiosk timing) or move to the Lab&#39;s 140?</li>
+<li><strong>Decision log layout:</strong> keep the design&#39;s three tables, or add the Lab&#39;s &quot;Options on the table&quot; column and &quot;Present: ____&quot;?</li>
+<li><strong>Claims and red team wording:</strong> design (Backed, Not backed, Assumption; sceptic questions with answers) or Lab (supported, contradicted, untested; the weakest claim)? And add the Lab&#39;s &quot;What the data does not (yet) support&quot; section to the pre-read?</li>
+<li><strong>Decision log menu line:</strong> it says &quot;fill in after the meeting&quot;; the file and the design say &quot;during or right after&quot;.</li>
+<li><strong>Build-step cost:</strong> the claims check and red team cost 3 credits each in the Lab. Charge them in the app, or include them in the build?</li>
+</ol>
+<hr>
+<h2 id="s8">8. Build order</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Who</th>
+<th>Work</th>
+<th>Unlocks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Client</td>
+<td>Script clock, fallback lines, file name · picture PowerPoint notes and file name · narration language · pre-read capped at 6 changes, source links kept · memo in the Lab layout without asks</td>
+<td>Better live rows; memo and pre-read closer to target</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Client</td>
+<td>The Lab&#39;s decision and ask parser as a shared helper</td>
+<td>Decisions, asks and decision-log rows on decks that have decision slides</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Server</td>
+<td>S1 decision frame and <code>decisions[]</code>, <code>asks[]</code> · S2 meeting fields</td>
+<td>Full memo, pre-read decisions, filled decision log</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Server</td>
+<td>S3 figures with calculations · S6 changes with last period</td>
+<td>Pre-read key figures against last period</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Server</td>
+<td>S4 claims check · S5 red team</td>
+<td>Evidence appendix</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Client</td>
+<td>Read S1 to S6 into the templates in section 5; lift Coming soon</td>
+<td>All five text files to design</td>
+</tr>
+</tbody></table></div>
+<hr>
+<p>Detail behind this file (kept locally, not published): <code>lab-exports.md</code> (every Lab writer with exact strings and offsets, and both build-step prompts) and <code>build-exports.md</code> (every app row with file:line), in <code>~/code/handoff/export-formats-build/sources/</code>.</p>
+
+</div>
+</body>
+</html>
