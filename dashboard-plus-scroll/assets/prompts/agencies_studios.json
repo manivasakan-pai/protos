@@ -1,0 +1,61 @@
+{
+  "agencies_studios": [
+    {
+      "label": "aicr_agencyclientpitch",
+      "icon": "🎯",
+      "prompt": "New client pitch presentation showcasing agency capabilities, relevant case studies, and proposed approach. Target 14–18 slides, tailored per prospect",
+      "required_slides": [
+        "Agency Overview",
+        "Relevant Case Studies",
+        "Understanding of Client Challenge",
+        "Proposed Approach",
+        "Team & Capabilities",
+        "Timeline & Investment"
+      ],
+      "planning_instruction": "Pull agency portfolio, relevant case studies, client research, and competitive analysis. Lead with the client's problem, not your agency's history—show you understand their world."
+    },
+    {
+      "label": "aicr_agencycampaignreport",
+      "icon": "📈",
+      "prompt": "Client campaign performance report covering results, insights, and optimisation recommendations. Keep to 12–16 slides with automatic weekly/monthly data refresh",
+      "required_slides": [
+        "Campaign Overview",
+        "Key Performance Metrics",
+        "Channel Breakdown",
+        "Creative Performance",
+        "Audience Insights",
+        "Optimisation Recommendations",
+        "Next Steps"
+      ],
+      "planning_instruction": "Integrate ad platform data, analytics, conversion tracking, and creative asset performance. Show what you learned and what you'll do differently—clients value strategic thinking over data dumps."
+    },
+    {
+      "label": "aicr_agencyprojectscope",
+      "icon": "📝",
+      "prompt": "Project scope and creative brief presentation for client alignment on deliverables, timeline, and expectations. Concise at 8–12 slides",
+      "required_slides": [
+        "Project Objectives",
+        "Scope & Deliverables",
+        "Creative Direction",
+        "Timeline & Milestones",
+        "Roles & Responsibilities",
+        "Budget Overview"
+      ],
+      "planning_instruction": "Pull project requirements, creative references, client brand guidelines, and resource plans. Define what's in scope and out of scope explicitly to avoid scope creep."
+    },
+    {
+      "label": "aicr_agencycasestudy",
+      "icon": "🏆",
+      "prompt": "Agency case study showcasing client work, creative process, and measurable results for business development. Target 10–14 slides",
+      "required_slides": [
+        "Client Background",
+        "Challenge / Brief",
+        "Strategic Approach",
+        "Creative Execution",
+        "Results & Impact",
+        "Key Learnings"
+      ],
+      "planning_instruction": "Include campaign visuals, performance data, client testimonials, and award recognitions. Quantify results wherever possible—impressions, conversions, revenue lift, brand lift scores."
+    }
+  ]
+}

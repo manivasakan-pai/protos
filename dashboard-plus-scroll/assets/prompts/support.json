@@ -1,0 +1,315 @@
+{
+  "support": [
+    {
+      "label": "aicr_supportsupportstrategy",
+      "icon": "📊",
+      "prompt": "Customer satisfaction dashboard review for Q4 results",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Customer Satisfaction Overview",
+        "CSAT / NPS Trends",
+        "Top Drivers of Satisfaction",
+        "Top Pain Points",
+        "Action Plans in Motion",
+        "Next Quarter Targets",
+        "Q&A"
+      ],
+      "planning_instruction": "Auto-add segment-level breakdowns, verbatim quotes, and ticket-tag correlations if data is present."
+    },
+    {
+      "label": "aicr_supportknowledgebaseframework",
+      "icon": "⚠️",
+      "prompt": "Escalation trends analysis for leadership insight",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Escalation Volume Trend",
+        "Severity Levels",
+        "Top Escalation Categories",
+        "Root Cause Insights",
+        "Owner & Follow-Up Actions",
+        "Next Prevention Steps"
+      ],
+      "planning_instruction": "Auto-include heatmap of origin teams and time-to-resolution trend."
+    },
+    {
+      "label": "aicr_supportescalationprotocol",
+      "icon": "📈",
+      "prompt": "Support team performance review for quarterly planning",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Ticket Volume & Type Breakdown",
+        "SLA Achievement",
+        "Agent Productivity",
+        "Customer Sentiment Metrics",
+        "Coaching & Training Needs",
+        "Next Quarter Plan"
+      ],
+      "planning_instruction": "Auto-add FCR rate, backlog trend, and agent leaderboard sections."
+    },
+    {
+      "label": "aicr_supportteamperformancedashboard",
+      "icon": "🧮",
+      "prompt": "Ticket volume forecasting presentation for capacity planning",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Historical Ticket Trends",
+        "Seasonal Factors",
+        "Forecast Model",
+        "Expected Volume vs Capacity",
+        "Hiring / Outsourcing Plan",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-insert forecast confidence intervals and scenario planning slides."
+    },
+    {
+      "label": "aicr_supportcustomersuccessstrategy",
+      "icon": "⚙️",
+      "prompt": "Workflow optimization proposal for faster resolution times",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Current Support Workflow",
+        "Bottlenecks Identified",
+        "Proposed Workflow Changes",
+        "Expected Resolution Time Impact",
+        "Tech / Process Requirements",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add side-by-side before/after flow diagrams and system handoff chart."
+    },
+    {
+      "label": "aicr_supportsupportprocessoptimization",
+      "icon": "📚",
+      "prompt": "Knowledge base improvement plan for self-service adoption",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Current KB Performance",
+        "Search / View / Deflection Stats",
+        "Top Missing Articles",
+        "Content Rewrite Plan",
+        "Self-Service KPIs",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add article quality scorecard, taxonomy audit, and writing style guide."
+    },
+    {
+      "label": "aicr_supporttrainingprogramdesign",
+      "icon": "🎓",
+      "prompt": "Agent training session on empathy and communication",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Why Empathy Matters",
+        "Traits of Effective Support Interactions",
+        "Do’s & Don’ts",
+        "Real Chat Examples",
+        "Role-Play Exercise",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-insert script templates, empathy phrases, and tone coaching checklist."
+    },
+    {
+      "label": "aicr_supportcustomersatisfactionanalysis",
+      "icon": "🚨",
+      "prompt": "Post-incident summary presentation for critical outage response",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Incident Timeline",
+        "Customer Impact",
+        "Support Response Actions",
+        "What Worked / What Didn’t",
+        "Root Cause & Fix",
+        "Future Prevention Plan",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add communication log, severity score, and CSAT dip chart."
+    },
+    {
+      "label": "aicr_supportsupporttechnologyevaluation",
+      "icon": "💬",
+      "prompt": "Customer experience insights from support analytics",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Ticket & Sentiment Overview",
+        "Top Friction Themes",
+        "Product-Level Insights",
+        "Experience Impact Metrics",
+        "Recommended Fixes & Owners",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add friction heatmap, feature correlation, and verbatim cluster slides."
+    },
+    {
+      "label": "aicr_supportservicelevelagreement",
+      "icon": "🧭",
+      "prompt": "Leadership sync on key support metrics",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Support Health Overview",
+        "SLA & Response Time",
+        "Volume & Backlog",
+        "Top Risks & Escalations",
+        "Next Actions"
+      ],
+      "planning_instruction": "Auto-insert dashboard export and performance deltas vs last quarter."
+    },
+    {
+      "label": "aicr_supportsupportmetricsreview",
+      "icon": "📊",
+      "prompt": "Weekly ticket trends",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Weekly Volume Snapshot",
+        "New vs Resolved",
+        "Top Ticket Categories",
+        "Emerging Issues",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add daily spike chart and agent-level load graph."
+    },
+    {
+      "label": "aicr_supportcustomerfeedbackanalysis",
+      "icon": "⏱️",
+      "prompt": "SLA compliance review",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "SLA Performance Summary",
+        "Breach Breakdown",
+        "Root Causes",
+        "Fix Plan",
+        "Next Monitoring Period"
+      ],
+      "planning_instruction": "Auto-add resolution time funnel, FRT heatmap, and response stage charts."
+    },
+    {
+      "label": "aicr_supportsupportteamonboarding",
+      "icon": "💡",
+      "prompt": "Customer feedback highlights",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Top Positive Themes",
+        "Top Negative Themes",
+        "Feedback Sources",
+        "Action Items",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-embed quote wall, emoji sentiment tracker, and CSAT trend."
+    },
+    {
+      "label": "aicr_supportticketmanagementsystem",
+      "icon": "⚙️",
+      "prompt": "Response time improvement plan",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Current Response Times",
+        "Root Causes of Delay",
+        "Proposed Fixes",
+        "Expected Timeline Gains",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add SLA tier table and technology/process dependency chart."
+    },
+    {
+      "label": "aicr_supportcustomercommunicationstrategy",
+      "icon": "⚠️",
+      "prompt": "Escalation pattern insights",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Escalation Volume & Severity",
+        "Recurring Sources",
+        "Top Root Causes",
+        "Proposed Mitigations",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-include RAG view and product owner routing table."
+    },
+    {
+      "label": "aicr_supportsupportqualityassurance",
+      "icon": "📞",
+      "prompt": "Support channel performance",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Channel Mix (Email, Chat, Phone, etc.)",
+        "CSAT by Channel",
+        "Response & Resolution Time",
+        "Deflection Rate",
+        "Next Optimization Actions"
+      ],
+      "planning_instruction": "Auto-add channel cost per ticket and self-service deflection metrics."
+    },
+    {
+      "label": "aicr_supportselfserviceportalstrategy",
+      "icon": "📚",
+      "prompt": "Help center content update",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Existing Article Overview",
+        "Outdated / Low-Performing Articles",
+        "Rewrite & New Content Plan",
+        "Ownership & Timeline",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-insert article performance heatmap and priority tagging."
+    },
+    {
+      "label": "aicr_supportsupportresourceplanning",
+      "icon": "💻",
+      "prompt": "Agent productivity summary",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Ticket Handling Speed",
+        "Quality Scores",
+        "Agent Utilization",
+        "Training / Coaching Needs",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add agent leaderboard, ticket-per-day ratio, and improvement tracking."
+    },
+    {
+      "label": "aicr_supportcustomerretentionprogram",
+      "icon": "💰",
+      "prompt": "Support cost breakdown",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Support Cost Categories",
+        "Cost per Ticket",
+        "Vendor / Tool Spend",
+        "Cost Reduction Levers",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add headcount vs deflection curve and L1/L2/L3 split."
+    },
+    {
+      "label": "aicr_supportsupportcostanalysis",
+      "icon": "🧠",
+      "prompt": "Churn risk analysis",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Ticket Patterns Linked to Churn",
+        "Product / Feature Correlation",
+        "Customer Risk Segments",
+        "Intervention Playbook",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-embed retention curves, risk scoring matrix, and CRM action mapping."
+    }
+  ]
+}

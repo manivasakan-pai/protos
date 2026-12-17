@@ -1,0 +1,60 @@
+{
+  "design": [
+    {
+      "label": "aicr_designportfoliocasestudy",
+      "icon": "🎨",
+      "prompt": "Portfolio and case study presentation showcasing design work—problem statement, design process, solutions, and measurable results. Typically 16–22 slides, updated per project completion",
+      "required_slides": [
+        "Project Overview",
+        "Problem / Opportunity",
+        "Research & Insights",
+        "Design Process / Iterations",
+        "Final Design Solution",
+        "Impact / Results"
+      ],
+      "planning_instruction": "Include project metrics (user engagement improvement %), user feedback, usage analytics, and before/after comparisons. Pull visuals directly from design files and annotate key decisions."
+    },
+    {
+      "label": "aicr_designpitchproposal",
+      "icon": "✏️",
+      "prompt": "Design pitch presenting a creative direction or concept for stakeholder approval. Includes mood boards, design rationale, and alternatives considered. Keep to 10–14 slides, refreshed per design iteration",
+      "required_slides": [
+        "Creative Brief Recap",
+        "Design Direction / Concept",
+        "Mood Boards / Visual References",
+        "Design Rationale",
+        "Alternatives Considered",
+        "Next Steps"
+      ],
+      "planning_instruction": "Integrate mood boards, visual assets, brand guidelines, user research insights, and competitive design analysis. Present alternatives with clear trade-offs so stakeholders can make informed decisions."
+    },
+    {
+      "label": "aicr_designbrandguidelines",
+      "icon": "🎨",
+      "prompt": "Comprehensive brand guidelines and design system overview for internal alignment and external partner communication. A thorough 18–24 slide deck evolving with the brand",
+      "required_slides": [
+        "Brand Story",
+        "Logo & Identity",
+        "Color Palette",
+        "Typography",
+        "Design Patterns / Components",
+        "Do's & Don'ts"
+      ],
+      "planning_instruction": "Pull brand assets, style guide documentation, design tokens, and component library links. Include usage examples across mediums (web, print, social) and common misuse patterns to avoid."
+    },
+    {
+      "label": "aicr_designcreativebrief",
+      "icon": "📝",
+      "prompt": "Detailed creative brief outlining design requirements, constraints, and success metrics for the design team or external vendor. Concise at 8–12 slides",
+      "required_slides": [
+        "Project Objectives",
+        "Target Audience",
+        "Design Requirements",
+        "Brand Guidelines",
+        "Technical Constraints",
+        "Timeline & Deliverables"
+      ],
+      "planning_instruction": "Integrate user research findings, competitive analysis, brand guidelines, and technical specifications. Be explicit about non-negotiable constraints versus areas open to creative interpretation."
+    }
+  ]
+}

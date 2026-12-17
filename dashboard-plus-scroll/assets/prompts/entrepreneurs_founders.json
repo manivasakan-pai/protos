@@ -1,0 +1,60 @@
+{
+  "entrepreneurs_founders": [
+    {
+      "label": "aicr_entrepreneursinvestorpitch",
+      "icon": "🎯",
+      "prompt": "Compelling investor pitch deck for fundraising including vision, market opportunity, traction, and the ask. The quintessential founder deck at 15–18 slides, iterated per pitch",
+      "required_slides": [
+        "Problem Statement",
+        "Solution / Product",
+        "Market Size & Opportunity",
+        "Traction / Metrics",
+        "Team",
+        "Use of Funds"
+      ],
+      "planning_instruction": "Integrate user metrics, revenue data, customer testimonials, financial projections, and competitive analysis. Tailor depth to stage—pre-seed needs vision, Series A needs unit economics."
+    },
+    {
+      "label": "aicr_entrepreneursbusinessplan",
+      "icon": "📝",
+      "prompt": "Comprehensive business plan presentation covering strategy, market, operations, and financials. Thorough at 20–24 slides, updated annually or per fundraising cycle",
+      "required_slides": [
+        "Executive Summary",
+        "Business Overview",
+        "Market Analysis",
+        "Business Model",
+        "Go-to-Market",
+        "Financial Projections"
+      ],
+      "planning_instruction": "Pull market research, financial modelling, customer data, competitive analysis, and operational plans. Ground projections in testable assumptions and clearly state what you know vs. what you believe."
+    },
+    {
+      "label": "aicr_entrepreneursinvestorupdate",
+      "icon": "📋",
+      "prompt": "Quarterly investor update covering progress, metrics, and financial performance for existing investors. Keep to 10–14 slides with automatic monthly metric refresh",
+      "required_slides": [
+        "Executive Summary",
+        "Key Metrics",
+        "Highlights / Wins",
+        "Challenges",
+        "Financial Update",
+        "Next Priorities"
+      ],
+      "planning_instruction": "Integrate usage metrics, revenue data, customer metrics, operational KPIs, and financial statements. Be honest about challenges—investors respect transparency and lose trust with spin."
+    },
+    {
+      "label": "aicr_entrepreneursproductdemo",
+      "icon": "🚀",
+      "prompt": "Product demo and launch presentation showcasing features and benefits for launches, investor showcases, or customer demos. Target 12–16 slides, updated per product iteration",
+      "required_slides": [
+        "Problem Statement",
+        "Product Features / Demo",
+        "Use Cases",
+        "Competitive Advantage",
+        "Pricing",
+        "Call to Action"
+      ],
+      "planning_instruction": "Pull product demo video/screenshots, customer testimonials, usage data, and competitive positioning. Show the product in action early—don't make the audience wait through 10 slides of context."
+    }
+  ]
+}

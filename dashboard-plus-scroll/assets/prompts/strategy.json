@@ -1,0 +1,64 @@
+{
+  "strategy": [
+    {
+      "label": "aicr_strategycorporatestrategy",
+      "icon": "🧭",
+      "prompt": "Corporate strategy presentation covering vision, strategic pillars, competitive positioning, and a 3–5 year roadmap. Comprehensive at 20–28 slides, updated annually",
+      "required_slides": [
+        "Vision & Mission",
+        "Market & Competitive Landscape",
+        "Strategic Pillars",
+        "Key Initiatives per Pillar",
+        "Financial Targets",
+        "Resource Allocation",
+        "Execution Roadmap"
+      ],
+      "planning_instruction": "Integrate market research, competitive intelligence, financial modelling, and internal capability assessments. Ground each strategic pillar in data and tie it to measurable outcomes."
+    },
+    {
+      "label": "aicr_strategymarketentry",
+      "icon": "🌍",
+      "prompt": "Market entry or expansion strategy covering opportunity sizing, competitive dynamics, go-to-market plan, and investment requirements. Target 16–20 slides",
+      "required_slides": [
+        "Market Opportunity (TAM / SAM / SOM)",
+        "Competitive Landscape",
+        "Customer Segments",
+        "Entry Strategy & Go-to-Market",
+        "Investment Required",
+        "Risk Analysis",
+        "Success Metrics"
+      ],
+      "planning_instruction": "Pull market sizing data, competitive analysis, customer research, and financial projections. Model scenarios for organic entry, partnerships, and M&A with clear recommendation rationale."
+    },
+    {
+      "label": "aicr_strategyscenarioplanning",
+      "icon": "🔮",
+      "prompt": "Scenario planning and strategic options analysis exploring alternative futures and their implications for the business. Keep to 14–18 slides",
+      "required_slides": [
+        "Strategic Context",
+        "Key Uncertainties",
+        "Scenario Definitions",
+        "Impact Analysis per Scenario",
+        "Strategic Options",
+        "Recommended Hedging Actions",
+        "Decision Framework"
+      ],
+      "planning_instruction": "Integrate macroeconomic data, industry trends, competitive signals, and internal capability data. Present scenarios as plausible futures, not predictions—the goal is robust strategy, not accurate forecasting."
+    },
+    {
+      "label": "aicr_strategybusinesscase",
+      "icon": "📝",
+      "prompt": "Business case presentation for a strategic initiative including problem definition, options analysis, financial impact, and recommendation. Target 12–16 slides",
+      "required_slides": [
+        "Problem / Opportunity Statement",
+        "Options Considered",
+        "Analysis & Comparison",
+        "Financial Impact",
+        "Implementation Plan",
+        "Risks & Mitigation",
+        "Recommendation"
+      ],
+      "planning_instruction": "Pull financial analysis, benchmark data, stakeholder input, and implementation estimates. Present options objectively before making the recommendation—let the data lead."
+    }
+  ]
+}

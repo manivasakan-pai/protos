@@ -1,0 +1,60 @@
+{
+  "healthcare": [
+    {
+      "label": "aicr_healthcarepatienteducation",
+      "icon": "🏥",
+      "prompt": "Educational presentation for patients covering a medical condition, treatment options, or preventive health. Keep to 10–14 slides, updated per clinical guideline change",
+      "required_slides": [
+        "Condition Overview",
+        "Symptoms & Signs",
+        "Diagnostic Process",
+        "Treatment Options",
+        "Expected Outcomes",
+        "Patient Resources"
+      ],
+      "planning_instruction": "Pull clinical guidelines, treatment outcome data, patient education materials, and success rates. Use plain language, clear visuals, and avoid medical jargon—patients should leave feeling informed, not overwhelmed."
+    },
+    {
+      "label": "aicr_healthcareclinicalcase",
+      "icon": "🩺",
+      "prompt": "Formal clinical case presentation for peer learning, journal club, or case review conference. Typically 14–18 slides",
+      "required_slides": [
+        "Patient Presentation",
+        "History & Physical",
+        "Diagnostic Workup",
+        "Differential Diagnosis",
+        "Treatment Course",
+        "Clinical Outcome"
+      ],
+      "planning_instruction": "Integrate clinical notes, diagnostic imaging, lab results, treatment protocols, and outcome metrics. De-identify all patient data and follow institutional review standards."
+    },
+    {
+      "label": "aicr_healthcareresearch",
+      "icon": "🔬",
+      "prompt": "Clinical research findings presentation for medical conferences or peer review. Target 16–20 slides per research milestone",
+      "required_slides": [
+        "Research Objective",
+        "Methodology",
+        "Patient Population",
+        "Results & Analysis",
+        "Clinical Significance",
+        "Future Research"
+      ],
+      "planning_instruction": "Pull clinical trial data, statistical analysis, literature review references, and outcome measures. Present p-values and confidence intervals clearly, and disclose funding sources and conflicts of interest."
+    },
+    {
+      "label": "aicr_healthcareadministration",
+      "icon": "🏥",
+      "prompt": "Hospital administration and quality report covering operational metrics, quality measures, and performance indicators. Keep to 12–16 slides with automatic monthly refresh",
+      "required_slides": [
+        "Operational Metrics",
+        "Patient Safety / Quality",
+        "Financial Performance",
+        "Staff Metrics",
+        "Challenges",
+        "Strategic Priorities"
+      ],
+      "planning_instruction": "Integrate hospital metrics (readmission rates, patient safety scores), financial data, staff data, and quality indicators. Benchmark against CMS standards and peer institutions."
+    }
+  ]
+}

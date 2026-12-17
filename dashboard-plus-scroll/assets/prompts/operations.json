@@ -1,0 +1,60 @@
+{
+  "operations": [
+    {
+      "label": "aicr_operationsstrategicplan",
+      "icon": "🧭",
+      "prompt": "Comprehensive strategic plan covering vision, market analysis, competitive positioning, and a 3-year execution roadmap. A substantial 24–32 slide deck updated annually",
+      "required_slides": [
+        "Vision & Mission",
+        "Market Analysis",
+        "Competitive Positioning",
+        "Strategic Pillars",
+        "3-Year Roadmap",
+        "Success Metrics"
+      ],
+      "planning_instruction": "Integrate market research, competitive intelligence, internal capability assessments, and financial projections. Add SWOT analysis, resource allocation plans, and governance cadence for strategy reviews."
+    },
+    {
+      "label": "aicr_operationsreview",
+      "icon": "📋",
+      "prompt": "Monthly business operations review covering cross-functional metrics, process efficiency, and health indicators. Keep to 10–14 slides with automatic weekly/monthly refresh",
+      "required_slides": [
+        "Key Operational Metrics",
+        "Departmental Performance",
+        "Process Health Scorecard",
+        "Bottleneck Analysis",
+        "Efficiency Improvements",
+        "Next Steps"
+      ],
+      "planning_instruction": "Pull from operational dashboards (Tableau/Power BI), process metrics, departmental KPIs, and resource utilisation data. Highlight blockers and escalation items requiring leadership decision."
+    },
+    {
+      "label": "aicr_operationstransformation",
+      "icon": "🔄",
+      "prompt": "Detailed transformation and change management roadmap covering phases, stakeholder impacts, communication plan, and success metrics. Aim for 18–24 slides with bi-weekly updates during execution",
+      "required_slides": [
+        "Transformation Vision",
+        "Current State Assessment",
+        "Phased Transformation Plan",
+        "Stakeholder Impact Analysis",
+        "Communication Strategy",
+        "Success Metrics"
+      ],
+      "planning_instruction": "Integrate current process documentation, stakeholder analysis, project management timelines, and risk assessments. Add change readiness surveys, training plans, and escalation paths."
+    },
+    {
+      "label": "aicr_operationsprocessimprovement",
+      "icon": "⚙️",
+      "prompt": "Proposal for specific operational improvements including process changes, technology adoption, or organisational restructuring. Typically 12–16 slides",
+      "required_slides": [
+        "Current State Analysis",
+        "Problem Statement",
+        "Proposed Solution",
+        "Implementation Plan",
+        "Resource Requirements",
+        "Expected ROI / Benefits"
+      ],
+      "planning_instruction": "Pull current process metrics, benchmarking data, cost-benefit analysis, risk assessment, and team feedback. Include before/after process flow diagrams and a clear payback timeline."
+    }
+  ]
+}

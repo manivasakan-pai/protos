@@ -1,0 +1,33 @@
+{
+  "title": "Build your first product presentation in minutes",
+  "subtitle": "From PRD to presentation in under a minute",
+  "defaultPrompt": "{{company}} product roadmap presentation for engineering and design covering Q3 priorities trade-offs and success metrics",
+  "cta": "Build my deck",
+  "microCopy": "From roadmap to slides in 60 seconds.",
+  "prompts": [
+    {
+      "label": "Roadmap Review",
+      "emoji": "🗓️",
+      "shortPrompt": "Q3 prioritized features with trade-offs and milestones",
+      "fullPrompt": "{{company}} Q3 product roadmap review covering prioritized features trade-off decisions resource allocation and key milestones for engineering and design teams"
+    },
+    {
+      "label": "Feature Announcement",
+      "emoji": "✨",
+      "shortPrompt": "Internal feature launch with technical approach and metrics",
+      "fullPrompt": "{{company}} feature announcement deck for internal stakeholders covering the problem we are solving solution overview technical approach launch plan and success metrics"
+    },
+    {
+      "label": "Competitive Analysis",
+      "emoji": "🔭",
+      "shortPrompt": "Top 5 competitors with positioning gaps and recommendations",
+      "fullPrompt": "{{company}} competitive analysis covering the top 5 competitors feature comparison positioning gaps pricing benchmark and strategic recommendations for the next roadmap cycle"
+    },
+    {
+      "label": "User Research Readout",
+      "emoji": "🎙️",
+      "shortPrompt": "Customer interview insights and what we build next",
+      "fullPrompt": "{{company}} user research readout for the product team covering research goals who we spoke to 5 key insights pain points by segment opportunities ranked by impact and what we build next"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "customer_success": [
+    {
+      "label": "aicr_customersuccessqbr",
+      "icon": "📋",
+      "prompt": "Executive business review (QBR) with customer covering usage metrics, ROI achieved, and expansion opportunities. Target 12–16 slides with automatic monthly/quarterly refresh",
+      "required_slides": [
+        "Account Performance",
+        "KPI Dashboard",
+        "ROI Impact",
+        "Usage Insights",
+        "Upcoming Priorities",
+        "Expansion Opportunities"
+      ],
+      "planning_instruction": "Pull customer usage analytics, product adoption data, ROI calculations, and success metrics from the customer. Personalise with the customer's own terminology and strategic goals."
+    },
+    {
+      "label": "aicr_customersuccessonboarding",
+      "icon": "🤝",
+      "prompt": "Detailed onboarding and implementation plan for new customers including milestones, team responsibilities, and success metrics. Keep to 10–14 slides, updated per onboarding phase",
+      "required_slides": [
+        "Implementation Timeline",
+        "Key Milestones",
+        "Roles & Responsibilities",
+        "Technical Setup",
+        "Training Plan",
+        "Success Metrics"
+      ],
+      "planning_instruction": "Integrate implementation checklist, customer team roster, success criteria, and integration requirements. Add kickoff checklist, escalation matrix, and links to onboarding workbook."
+    },
+    {
+      "label": "aicr_customersuccesscasestudy",
+      "icon": "🏆",
+      "prompt": "Customer case study and success story highlighting ROI impact for sales enablement and marketing content. Concise at 8–12 slides",
+      "required_slides": [
+        "Customer Profile",
+        "Challenge / Problem",
+        "Solution Implemented",
+        "Results / Metrics",
+        "ROI Impact",
+        "Customer Testimonial"
+      ],
+      "planning_instruction": "Pull customer usage metrics, ROI data from the customer, implementation timeline, and customer feedback/testimonials. Use real numbers and direct quotes—specificity builds credibility."
+    },
+    {
+      "label": "aicr_customersuccessrenewal",
+      "icon": "🔄",
+      "prompt": "Proposal for contract renewal or expansion including value achieved and upsell/cross-sell opportunities. Typically 10–14 slides, created per renewal cycle",
+      "required_slides": [
+        "Value Achieved Summary",
+        "Customer Success Story",
+        "Expansion / Upsell Opportunities",
+        "Pricing & Terms",
+        "Timeline",
+        "Call to Action"
+      ],
+      "planning_instruction": "Integrate usage analytics, ROI calculations, customer feedback, and expansion opportunity sizing. Lead with value delivered before presenting commercial terms."
+    }
+  ]
+}

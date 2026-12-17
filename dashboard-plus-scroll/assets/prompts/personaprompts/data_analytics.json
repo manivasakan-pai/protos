@@ -1,0 +1,33 @@
+{
+  "title": "Build your first analytics presentation in minutes",
+  "subtitle": "From dashboard to boardroom in under a minute",
+  "defaultPrompt": "{{company}} data insights presentation for leadership covering key trends anomalies and 3 recommended actions based on Q3 performance data",
+  "cta": "Build my deck",
+  "microCopy": "Data that actually gets acted on.",
+  "prompts": [
+    {
+      "label": "Insights Report",
+      "emoji": "📉",
+      "shortPrompt": "Q3 insights on revenue trends and churn signals",
+      "fullPrompt": "{{company}} Q3 data insights presentation for leadership covering revenue trends user behavior anomalies churn signals and 3 data-backed recommendations for Q4"
+    },
+    {
+      "label": "Market Trends Report",
+      "emoji": "🌐",
+      "shortPrompt": "Industry trends and strategic implications for the business",
+      "fullPrompt": "{{company}} market trends report covering industry growth drivers competitive landscape shifts emerging customer behaviors and 3 strategic implications for the business"
+    },
+    {
+      "label": "Experiment Results",
+      "emoji": "🧪",
+      "shortPrompt": "A/B test results with significance and next steps",
+      "fullPrompt": "{{company}} A/B test results presentation covering experiment hypothesis methodology results statistical significance business impact and recommended next steps"
+    },
+    {
+      "label": "Dashboard Walkthrough",
+      "emoji": "📊",
+      "shortPrompt": "KPI dashboard walkthrough with definitions and how to read it",
+      "fullPrompt": "{{company}} KPI dashboard walkthrough for business teams covering the metrics tracked how each is defined data sources refresh cadence how to read the trends and where to ask questions"
+    }
+  ]
+}

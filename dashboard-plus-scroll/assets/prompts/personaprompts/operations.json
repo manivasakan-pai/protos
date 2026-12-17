@@ -1,0 +1,33 @@
+{
+  "title": "Build your first operations presentation in minutes",
+  "subtitle": "Make complex operations easy to communicate",
+  "defaultPrompt": "{{company}} operations review for leadership covering process efficiency metrics bottlenecks and 3 improvement initiatives for next quarter",
+  "cta": "Build my deck",
+  "microCopy": "Clarity your team will actually act on.",
+  "prompts": [
+    {
+      "label": "Ops Review",
+      "emoji": "⚡",
+      "shortPrompt": "Q3 throughput SLA performance and process bottlenecks",
+      "fullPrompt": "{{company}} Q3 operations review for leadership covering throughput metrics SLA performance top 5 process bottlenecks root cause analysis and improvement initiatives planned for Q4"
+    },
+    {
+      "label": "Process Rollout",
+      "emoji": "📋",
+      "shortPrompt": "New process rollout with training plan for ops",
+      "fullPrompt": "{{company}} new process rollout presentation for the operations team covering the problem with current workflow the new process step by step change timeline training plan and how success will be measured"
+    },
+    {
+      "label": "Vendor Review",
+      "emoji": "🤝",
+      "shortPrompt": "Vendor scorecard cost comparison and selection rationale",
+      "fullPrompt": "{{company}} vendor review covering evaluation criteria performance scorecard for 3 shortlisted vendors cost comparison risk assessment and recommended selection with rationale"
+    },
+    {
+      "label": "Capacity Plan",
+      "emoji": "📦",
+      "shortPrompt": "Next year demand forecast capacity gaps and hiring plan",
+      "fullPrompt": "{{company}} capacity planning presentation for leadership covering demand forecast for next year current capacity by team projected gaps hiring and automation options costs and the recommended plan"
+    }
+  ]
+}

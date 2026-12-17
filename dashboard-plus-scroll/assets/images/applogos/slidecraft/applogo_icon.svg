@@ -1,0 +1,10 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g style="mix-blend-mode:hard-light">
+<path d="M18 12L34 24L18 36L2 24L18 12Z" fill="#2D5AFA"/>
+</g>
+<g style="mix-blend-mode:hard-light">
+<path d="M18 6L34 18L18 30L2 18L18 6Z" fill="#F95D00"/>
+</g>
+<path d="M18 0L34 12L18 24L2 12L18 0Z" fill="#F8B839"/>
+<path d="M18 6C19.0286 8.77975 21.2203 10.9714 24 12C21.2203 13.0286 19.0286 15.2203 18 18C16.9714 15.2203 14.7797 13.0286 12 12C14.7797 10.9714 16.9714 8.77975 18 6Z" fill="white"/>
+</svg>

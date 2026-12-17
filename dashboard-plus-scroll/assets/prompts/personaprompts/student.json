@@ -1,0 +1,33 @@
+{
+  "title": "Build your first presentation in minutes",
+  "subtitle": "Impress your professor. Finish it tonight.",
+  "defaultPrompt": "Research presentation on [your topic] covering background methodology findings and conclusion for my professor",
+  "cta": "Build my deck",
+  "microCopy": "Most students finish in under 3 minutes.",
+  "prompts": [
+    {
+      "label": "Research Presentation",
+      "emoji": "🔬",
+      "shortPrompt": "Research on social media impact on teen mental health",
+      "fullPrompt": "Research presentation on the impact of social media on teenage mental health covering literature review methodology survey findings analysis limitations and recommendations for a university psychology course"
+    },
+    {
+      "label": "Project Proposal",
+      "emoji": "📱",
+      "shortPrompt": "Mobile app proposal with features and 6-week timeline",
+      "fullPrompt": "Project proposal presentation for a mobile app idea covering problem statement target users proposed solution feature set competitive landscape and 6-week development timeline"
+    },
+    {
+      "label": "Startup Pitch",
+      "emoji": "💡",
+      "shortPrompt": "Startup pitch with business model traction and funding ask",
+      "fullPrompt": "Startup pitch covering the problem being solved target market proposed solution business model go-to-market approach traction to date and funding ask"
+    },
+    {
+      "label": "Book Report",
+      "emoji": "📖",
+      "shortPrompt": "Novel analysis with themes characters and key takeaways",
+      "fullPrompt": "Book report presentation on a classic novel covering plot summary main characters central themes historical context memorable quotes and key takeaways for a literature class"
+    }
+  ]
+}

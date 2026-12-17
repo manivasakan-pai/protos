@@ -1,0 +1,326 @@
+{
+  "student": [
+    {
+      "label": "aicr_studentresearchproject",
+      "icon": "🧠",
+      "prompt": "Thesis defense presentation on neural network optimization",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Research Problem",
+        "Objective & Hypothesis",
+        "Methodology",
+        "Model Architecture & Dataset",
+        "Optimization Techniques Applied",
+        "Results & Evaluation",
+        "Limitations",
+        "Future Work",
+        "Conclusion",
+        "Q&A"
+      ],
+      "planning_instruction": "Auto-add math/algorithm visuals, benchmark tables, and technical appendix if content includes formulas or code."
+    },
+    {
+      "label": "aicr_studentstudyframework",
+      "icon": "🌱",
+      "prompt": "Project proposal presentation for sustainability design course",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Problem Statement",
+        "Proposed Solution",
+        "Design Concept & Approach",
+        "Materials / Resources",
+        "Impact & Feasibility",
+        "Success Criteria",
+        "Timeline & Next Steps"
+      ],
+      "planning_instruction": "Auto-insert SDG mapping, prototype mockups, and user scenario examples if available."
+    },
+    {
+      "label": "aicr_studentportfoliopresentation",
+      "icon": "💻",
+      "prompt": "Capstone project review for computer science graduation requirement",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Project Overview",
+        "Tech Stack & Architecture",
+        "Key Features",
+        "Demo Summary",
+        "Challenges & Learnings",
+        "Results & Performance",
+        "Next Improvements"
+      ],
+      "planning_instruction": "Auto-add GitHub link placeholders, UI screenshots, and performance metrics."
+    },
+    {
+      "label": "aicr_studentscholarshipapplication",
+      "icon": "🌦️",
+      "prompt": "Research paper presentation on climate data visualization",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Research Objective",
+        "Dataset & Tools Used",
+        "Visualization Methods",
+        "Key Insights & Trends",
+        "Interpretation of Findings",
+        "Limitations",
+        "Conclusion"
+      ],
+      "planning_instruction": "Auto-embed chart placeholders, color scale notes, and modeling notes if needed."
+    },
+    {
+      "label": "aicr_studentthesisproposal",
+      "icon": "📋",
+      "prompt": "Internship update presentation for semester evaluation committee",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Internship Role & Company",
+        "Project Work Summary",
+        "Skills Learned",
+        "Impact & Deliverables",
+        "Supervisor Feedback",
+        "Next Career Steps"
+      ],
+      "planning_instruction": "Auto-add time-log, portfolio links, and reflection section if provided."
+    },
+    {
+      "label": "aicr_studentgroupprojectplan",
+      "icon": "🤖",
+      "prompt": "Hackathon demo presentation on AI-powered study assistant",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Problem & User Need",
+        "Solution Overview",
+        "Tech Stack & Architecture",
+        "Demo Flow",
+        "Results & Judges Feedback",
+        "Next Build Steps"
+      ],
+      "planning_instruction": "Auto-insert demo screenshots, pitch time countdown placeholder, and future features."
+    },
+    {
+      "label": "aicr_studentinternshipapplication",
+      "icon": "🌿",
+      "prompt": "Poster session presentation on plant biodiversity research",
+      "required_slides": [
+        "Agenda",
+        "Introduction",
+        "Research Question",
+        "Field Study Method",
+        "Species Data Collected",
+        "Key Findings",
+        "Implications for Ecology",
+        "Next Research Steps"
+      ],
+      "planning_instruction": "Auto-add biology labels, specimen images, and dataset table space."
+    },
+    {
+      "label": "aicr_studentacademicprogressreview",
+      "icon": "🚀",
+      "prompt": "Startup pitch presentation for university innovation challenge",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Problem & Market Size",
+        "Solution & Product Demo",
+        "Business Model",
+        "Competition & Differentiation",
+        "Go-to-Market Plan",
+        "Team",
+        "Ask & Next Steps"
+      ],
+      "planning_instruction": "Auto-add pitch timer indicator, TAM slide, and student founder bio cards."
+    },
+    {
+      "label": "aicr_studentcourseselectionstrategy",
+      "icon": "🧩",
+      "prompt": "Group project summary presentation for behavioral economics course",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Research Topic",
+        "Experiment Setup",
+        "Participant Data",
+        "Observed Behaviors",
+        "Insights & Implications",
+        "Group Roles",
+        "Conclusion"
+      ],
+      "planning_instruction": "Auto-add behavioral model diagram, survey results, and role split table."
+    },
+    {
+      "label": "aicr_studentcareerplanningpresentation",
+      "icon": "✈️",
+      "prompt": "Study abroad reflection presentation for academic credit submission",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Destination & Program Overview",
+        "Academic Experience",
+        "Cultural Learnings",
+        "Challenges & Growth",
+        "Photos & Highlights",
+        "How Experience Supports Degree Goals"
+      ],
+      "planning_instruction": "Auto-add journal excerpt placeholders, map visuals, and exchange program links."
+    },
+    {
+      "label": "aicr_studentliteraturereview",
+      "icon": "🔬",
+      "prompt": "Lab report summary",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Experiment Objective",
+        "Procedure Summary",
+        "Observations",
+        "Results & Graphs",
+        "Conclusion",
+        "Next Lab"
+      ],
+      "planning_instruction": "Auto-add table/chart placeholders and formula snippets."
+    },
+    {
+      "label": "aicr_studentlabreport",
+      "icon": "📚",
+      "prompt": "Study plan update",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Current Progress",
+        "Remaining Topics",
+        "Weak Areas",
+        "Study Strategy Adjustment",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add calendar view and revision checklist."
+    },
+    {
+      "label": "aicr_studentcasestudyanalysis",
+      "icon": "💼",
+      "prompt": "Internship goals presentation",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Internship Role",
+        "Learning Objectives",
+        "Planned Deliverables",
+        "Skills to Develop",
+        "Success Metrics",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add OKR-style structure and sample weekly task layout."
+    },
+    {
+      "label": "aicr_studentcapstoneproject",
+      "icon": "📋",
+      "prompt": "Research outline review",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Topic & Research Question",
+        "Literature Review Summary",
+        "Hypothesis",
+        "Proposed Methodology",
+        "Expected Output",
+        "Timeline"
+      ],
+      "planning_instruction": "Auto-add reference list section and academic formatting notes."
+    },
+    {
+      "label": "aicr_studentstudyabroadproposal",
+      "icon": "🧩",
+      "prompt": "Group findings summary",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Group Objective",
+        "Method Used",
+        "Main Findings",
+        "Supporting Evidence",
+        "Next Actions"
+      ],
+      "planning_instruction": "Auto-add group task distribution and visual charts."
+    },
+    {
+      "label": "aicr_studentjobinterviewpreparation",
+      "icon": "🚀",
+      "prompt": "Demo day prep",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Demo Storyline",
+        "Key Talking Points",
+        "Live Demo Steps",
+        "Audience Q&A Areas",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add timing breakdown and backup demo plan slide."
+    },
+    {
+      "label": "aicr_studentacademicconferencepresentation",
+      "icon": "💻",
+      "prompt": "Project status report",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Completed Work",
+        "In Progress",
+        "Blocked Items",
+        "Next Milestones",
+        "Support Needed"
+      ],
+      "planning_instruction": "Auto-insert Gantt placeholder and Kanban status board."
+    },
+    {
+      "label": "aicr_studentpeerreviewframework",
+      "icon": "🎤",
+      "prompt": "Presentation skills practice",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Structure of a Good Presentation",
+        "Voice & Body Language",
+        "Slide Design Tips",
+        "Practice Exercise",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-add speaker checklist and peer feedback rubric."
+    },
+    {
+      "label": "aicr_studentresearchmethodology",
+      "icon": "🧠",
+      "prompt": "Thesis outline discussion",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Research Problem",
+        "Chapter Breakdown",
+        "Data / Experiment Plan",
+        "Expected Outcomes",
+        "Next Milestones"
+      ],
+      "planning_instruction": "Auto-add style guide placeholder and citation checklist."
+    },
+    {
+      "label": "aicr_studentacademicgoalsetting",
+      "icon": "✨",
+      "prompt": "Career goals reflection",
+      "required_slides": [
+        "Introduction",
+        "Agenda",
+        "Current Skills & Interests",
+        "Target Roles & Industries",
+        "Gap Analysis",
+        "Action Plan",
+        "Next Steps"
+      ],
+      "planning_instruction": "Auto-embed job research list, mentor plan, and certification path."
+    }
+  ]
+}

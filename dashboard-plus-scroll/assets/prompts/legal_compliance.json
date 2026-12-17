@@ -1,0 +1,60 @@
+{
+  "legal_compliance": [
+    {
+      "label": "aicr_legalcompliancerisk",
+      "icon": "✅",
+      "prompt": "Quarterly or annual board presentation on compliance status, regulatory changes, and legal/operational risks. Target 12–16 slides with quarterly refresh",
+      "required_slides": [
+        "Compliance Scorecard",
+        "Regulatory Changes",
+        "Risk Assessment",
+        "Litigation Status",
+        "Regulatory Filings",
+        "Mitigation Strategies"
+      ],
+      "planning_instruction": "Pull compliance audit results, regulatory tracking data, risk register, and litigation status updates. Colour-code risk severity and highlight items requiring board action or budget approval."
+    },
+    {
+      "label": "aicr_legalcompliancecontract",
+      "icon": "📄",
+      "prompt": "Summary of key contract terms, negotiation points, and recommendations for leadership review and approval. Concise at 8–12 slides, refreshed per negotiation round",
+      "required_slides": [
+        "Contract Overview",
+        "Key Terms Summary",
+        "Financial Terms",
+        "Risks & Mitigation",
+        "Negotiation Points",
+        "Recommendation"
+      ],
+      "planning_instruction": "Integrate contract templates, historical comparable contracts, negotiation email summaries, and risk assessment. Clearly flag non-standard terms and quantify financial exposure for each risk."
+    },
+    {
+      "label": "aicr_legalcomplianceaudit",
+      "icon": "🔎",
+      "prompt": "Internal audit findings and risk assessment presentation for leadership and audit committee review. Typically 14–18 slides, produced post-audit quarterly or annually",
+      "required_slides": [
+        "Audit Scope",
+        "Findings Summary",
+        "Risk Ranking",
+        "Root Cause Analysis",
+        "Remediation Plan",
+        "Timeline"
+      ],
+      "planning_instruction": "Pull audit findings database, risk scoring, internal control documentation, and remediation tracking. Rank findings by severity and assign clear owners and deadlines for each remediation item."
+    },
+    {
+      "label": "aicr_legalcomplianceregulatory",
+      "icon": "⚖️",
+      "prompt": "Regular updates on regulatory changes, compliance requirements, and training for affected teams. Keep to 10–14 slides, created as-needed per regulatory update",
+      "required_slides": [
+        "Regulatory Change Summary",
+        "Effective Date",
+        "Compliance Requirements",
+        "Implementation Steps",
+        "FAQ",
+        "Resources"
+      ],
+      "planning_instruction": "Integrate regulatory guidance documents, compliance requirement checklists, and implementation status tracking. Write in plain language—the audience is operational teams, not lawyers."
+    }
+  ]
+}

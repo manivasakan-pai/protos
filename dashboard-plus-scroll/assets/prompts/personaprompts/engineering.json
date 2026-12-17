@@ -1,0 +1,33 @@
+{
+  "title": "Build your first technical presentation in minutes",
+  "subtitle": "Bridge the gap between code and business outcomes",
+  "defaultPrompt": "Technical proposal for {{company}} covering system design approach trade-offs implementation timeline and resource requirements",
+  "cta": "Build my deck",
+  "microCopy": "Technical depth. Zero formatting time.",
+  "prompts": [
+    {
+      "label": "Architecture Proposal",
+      "emoji": "🏗️",
+      "shortPrompt": "Monolith to microservices migration plan with phases",
+      "fullPrompt": "{{company}} technical architecture proposal for migrating the monolith to microservices covering current limitations proposed design migration phases estimated effort and risk mitigation"
+    },
+    {
+      "label": "Engineering Roadmap",
+      "emoji": "🛣️",
+      "shortPrompt": "H2 roadmap with platform investments and quarterly milestones",
+      "fullPrompt": "{{company}} engineering roadmap for H2 covering planned infrastructure investments platform improvements team capacity allocation and key technical milestones by quarter"
+    },
+    {
+      "label": "Tech Debt Review",
+      "emoji": "⚙️",
+      "shortPrompt": "Top 5 tech debt items with engineering effort",
+      "fullPrompt": "{{company}} tech debt review for engineering leadership covering debt inventory prioritization framework top 5 items to address and estimated engineering investment required"
+    },
+    {
+      "label": "Incident Postmortem",
+      "emoji": "🚨",
+      "shortPrompt": "Outage timeline root cause and prevention actions",
+      "fullPrompt": "{{company}} incident postmortem for engineering covering the outage timeline customer impact root cause analysis what went well what went wrong and prevention actions with owners and due dates"
+    }
+  ]
+}

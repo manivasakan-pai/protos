@@ -1,0 +1,33 @@
+{
+  "title": "Build your first marketing presentation in minutes",
+  "subtitle": "Your data does the talking. We build the deck.",
+  "defaultPrompt": "Campaign results presentation for {{company}} CMO covering performance metrics insights and recommendations for next quarter",
+  "cta": "Build my deck",
+  "microCopy": "Built for marketers who hate making slides.",
+  "prompts": [
+    {
+      "label": "Campaign Results",
+      "emoji": "📈",
+      "shortPrompt": "Q2 channel performance learnings and Q3 budget recommendation",
+      "fullPrompt": "Q2 campaign results for {{company}} covering spend performance channel breakdown top creatives key learnings and budget recommendation for Q3"
+    },
+    {
+      "label": "Product Launch",
+      "emoji": "🚀",
+      "shortPrompt": "Internal product launch with positioning and success metrics",
+      "fullPrompt": "{{company}} product launch presentation for internal stakeholders covering positioning target audience go-to-market plan launch timeline and success metrics"
+    },
+    {
+      "label": "Go-to-Market Strategy",
+      "emoji": "🗺️",
+      "shortPrompt": "New product GTM strategy with 90-day success metrics",
+      "fullPrompt": "{{company}} go-to-market strategy for the new product launch covering target segments positioning messaging channels launch timeline and 90-day success metrics"
+    },
+    {
+      "label": "Brand Refresh",
+      "emoji": "🎨",
+      "shortPrompt": "Brand refresh rationale new identity and rollout plan",
+      "fullPrompt": "{{company}} brand refresh presentation for the leadership team covering why we are refreshing the brand audience research new visual identity messaging pillars rollout plan and success metrics"
+    }
+  ]
+}
