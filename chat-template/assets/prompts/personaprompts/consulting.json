@@ -1,0 +1,33 @@
+{
+  "title": "Build your first consulting presentation in minutes",
+  "subtitle": "From engagement notes to executive presentation",
+  "defaultPrompt": "Strategy recommendation for [client name] from {{company}} covering current state analysis key findings strategic options and recommended path forward",
+  "cta": "Build my deck",
+  "microCopy": "Consulting-grade output in under 60 seconds.",
+  "prompts": [
+    {
+      "label": "Client Proposal",
+      "emoji": "💼",
+      "shortPrompt": "12-week digital transformation proposal for retail client",
+      "fullPrompt": "{{company}} consulting proposal for a retail client covering engagement scope methodology team structure timeline and fees for a 12-week digital transformation assessment"
+    },
+    {
+      "label": "Strategy Deck",
+      "emoji": "♟️",
+      "shortPrompt": "Strategic options with trade-offs and implementation roadmap",
+      "fullPrompt": "{{company}} strategy recommendation covering current state diagnosis market opportunity analysis three strategic options with trade-offs and recommended path forward with implementation roadmap"
+    },
+    {
+      "label": "Executive Briefing",
+      "emoji": "📌",
+      "shortPrompt": "Key findings and 3 decisions for the CEO",
+      "fullPrompt": "{{company}} executive briefing for the CEO covering 4 key findings from our analysis implications for the business and 3 decisions required in the next 30 days"
+    },
+    {
+      "label": "Project Kickoff",
+      "emoji": "🧭",
+      "shortPrompt": "Engagement kickoff with objectives workstreams and governance",
+      "fullPrompt": "{{company}} project kickoff presentation for the client steering committee covering engagement objectives workstreams team roles governance cadence key milestones and what we need from the client in the first 30 days"
+    }
+  ]
+}

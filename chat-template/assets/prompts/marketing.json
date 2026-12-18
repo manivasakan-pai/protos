@@ -1,0 +1,60 @@
+{
+  "marketing": [
+    {
+      "label": "aicr_marketingcampaignperformance",
+      "icon": "📈",
+      "prompt": "Monthly or quarterly campaign performance report analysing effectiveness across channels, including metrics, ROI, and audience insights. Target 12–16 slides with automatic weekly/monthly data refresh",
+      "required_slides": [
+        "Campaign Overview",
+        "Channel Breakdown",
+        "KPI Dashboard (Reach / Clicks / Conversions)",
+        "ROI Analysis",
+        "Audience Insights",
+        "Recommendations"
+      ],
+      "planning_instruction": "Auto-sync data from Google Analytics, HubSpot, Meta Ads, LinkedIn Ads, and email marketing platforms. Add A/B test results, creative performance breakdowns, and budget reallocation recommendations."
+    },
+    {
+      "label": "aicr_marketingdashboard",
+      "icon": "📊",
+      "prompt": "Real-time marketing performance dashboard for executive review showing pipeline contribution, demand generation, and marketing ROI. Compact 1–2 scrollable slide dashboard with daily auto-refresh",
+      "required_slides": [
+        "Marketing Funnel",
+        "Lead Quality Metrics",
+        "Marketing Spend by Channel",
+        "Pipeline Impact",
+        "Campaign Calendar",
+        "Key Metrics"
+      ],
+      "planning_instruction": "Integrate HubSpot, Salesforce, Google Analytics, and marketing automation platform data in real-time. Keep visuals dense and scannable—executives should grasp health in under 60 seconds"
+    },
+    {
+      "label": "aicr_marketingproductlaunch",
+      "icon": "🚀",
+      "prompt": "Product launch announcement for internal and external audiences introducing a new feature, product, or service. Covers positioning, competitive advantage, and go-to-market plan. Aim for 16–20 slides",
+      "required_slides": [
+        "Product Overview",
+        "Customer Problem Solved",
+        "Competitive Positioning",
+        "Key Features / Benefits",
+        "Launch Timeline",
+        "Sales / Marketing Playbook"
+      ],
+      "planning_instruction": "Pull product analytics, customer research findings, and competitive intelligence. Add messaging frameworks, enablement assets, and channel-specific launch tactics."
+    },
+    {
+      "label": "aicr_marketingresearch",
+      "icon": "🔬",
+      "prompt": "Market research and audience insights analysis covering target market, buyer personas, competitive landscape, and market sizing. For strategy development and product positioning. Typically 18–24 slides, updated quarterly",
+      "required_slides": [
+        "Market Size & Growth",
+        "Buyer Personas",
+        "Competitive Landscape",
+        "Customer Pain Points",
+        "Market Trends",
+        "Strategic Recommendations"
+      ],
+      "planning_instruction": "Integrate third-party research data, customer survey results, competitive analysis, and industry benchmarks. Add TAM/SAM/SOM sizing, persona journey maps, and trend implications for product roadmap."
+    }
+  ]
+}

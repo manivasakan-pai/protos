@@ -1,0 +1,60 @@
+{
+  "engineering": [
+    {
+      "label": "aicr_engineeringarchitecture",
+      "icon": "🏗️",
+      "prompt": "Technical architecture and system design presentation covering architecture decisions, component breakdown, and design trade-offs. For team alignment and documentation. Typically 12–18 slides, updated as architecture evolves",
+      "required_slides": [
+        "System Overview / Diagram",
+        "Component Breakdown",
+        "Data Flow",
+        "Technical Decisions & Rationale",
+        "Scaling Considerations",
+        "Security Architecture"
+      ],
+      "planning_instruction": "Include architecture diagrams, performance metrics, load testing results, and infrastructure cost analysis. Add ADR (Architecture Decision Record) summaries for key trade-offs and migration paths."
+    },
+    {
+      "label": "aicr_engineeringroadmap",
+      "icon": "🗺️",
+      "prompt": "Engineering roadmap covering technical initiatives, infrastructure improvements, and technical debt paydown for team planning and stakeholder alignment. Target 12–16 slides with quarterly or per-sprint updates",
+      "required_slides": [
+        "Current Technical State",
+        "Technical Debt Assessment",
+        "Roadmap by Quarter",
+        "Infrastructure Improvements",
+        "Performance / Reliability Goals",
+        "Resource Allocation"
+      ],
+      "planning_instruction": "Pull system health metrics, technical debt backlog, performance benchmarks, and resource availability. Prioritise items by impact and effort, and tie infrastructure work to business outcomes."
+    },
+    {
+      "label": "aicr_engineeringpostmortem",
+      "icon": "🚨",
+      "prompt": "Incident post-mortem and retrospective analysing system failure including root cause, impact, timeline, and preventive measures. Concise at 8–12 slides, created per critical incident",
+      "required_slides": [
+        "Incident Summary",
+        "Timeline of Events",
+        "Root Cause Analysis",
+        "Impact Assessment",
+        "Preventive Measures",
+        "Action Items"
+      ],
+      "planning_instruction": "Integrate incident logs, system metrics during the incident, affected user data, and remediation status. Keep it blameless—focus on systemic fixes, not individual fault. Include action item owners and deadlines."
+    },
+    {
+      "label": "aicr_engineeringinfrastructure",
+      "icon": "⚙️",
+      "prompt": "Infrastructure and performance analysis covering cost optimisation, scalability assessment, and operational recommendations. Typically 10–14 slides with automatic monthly metric refresh",
+      "required_slides": [
+        "Current Infrastructure Overview",
+        "Performance Metrics",
+        "Cost Breakdown",
+        "Scalability Assessment",
+        "Optimisation Opportunities",
+        "Recommendations"
+      ],
+      "planning_instruction": "Pull infrastructure monitoring data (CloudWatch, Datadog), cost analysis, usage trends, and capacity projections. Highlight quick wins separately from longer-term architectural changes."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "risk_compliance": [
+    {
+      "label": "aicr_riskcompliancesscorecard",
+      "icon": "✅",
+      "prompt": "Enterprise risk and compliance scorecard for board or leadership review covering risk landscape, control effectiveness, and regulatory status. Target 14–18 slides with quarterly refresh",
+      "required_slides": [
+        "Risk Landscape Overview",
+        "Risk Heat Map",
+        "Control Effectiveness",
+        "Compliance Status by Domain",
+        "Regulatory Changes",
+        "Remediation Progress"
+      ],
+      "planning_instruction": "Pull risk register, compliance audit results, control testing data, and regulatory tracking. Colour-code by severity and highlight items requiring leadership decision or budget approval."
+    },
+    {
+      "label": "aicr_riskcomplianceassessment",
+      "icon": "⚠️",
+      "prompt": "Detailed risk assessment report covering identification, evaluation, and mitigation strategies for a specific domain or initiative. Keep to 12–16 slides",
+      "required_slides": [
+        "Assessment Scope",
+        "Risk Identification",
+        "Likelihood & Impact Scoring",
+        "Top Risks Ranked",
+        "Existing Controls",
+        "Mitigation Recommendations",
+        "Action Plan & Owners"
+      ],
+      "planning_instruction": "Integrate risk interviews, historical incident data, industry benchmarks, and control documentation. Use consistent scoring methodology and tie each mitigation to a cost-benefit analysis."
+    },
+    {
+      "label": "aicr_riskcompliancetraining",
+      "icon": "🎓",
+      "prompt": "Compliance training presentation for employees covering policies, regulations, and expected behaviours. Target 10–14 slides, refreshed per regulatory update",
+      "required_slides": [
+        "Why Compliance Matters",
+        "Key Policies & Regulations",
+        "What's Expected of You",
+        "Common Scenarios & Examples",
+        "Reporting & Escalation",
+        "Resources & Contacts"
+      ],
+      "planning_instruction": "Pull compliance policies, regulatory requirements, and real-world scenario examples. Write in plain language with relatable examples—employees tune out legalistic training."
+    },
+    {
+      "label": "aicr_riskcomplianceincidentreview",
+      "icon": "🔎",
+      "prompt": "Compliance incident or breach review covering what happened, root cause, impact, and corrective actions. Concise at 8–12 slides",
+      "required_slides": [
+        "Incident Summary",
+        "Timeline of Events",
+        "Root Cause Analysis",
+        "Impact Assessment",
+        "Regulatory Implications",
+        "Corrective Actions & Timeline"
+      ],
+      "planning_instruction": "Integrate incident logs, investigation findings, regulatory guidance, and remediation plans. Document lessons learned and update the control framework to prevent recurrence."
+    }
+  ]
+}

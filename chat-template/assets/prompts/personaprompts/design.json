@@ -1,0 +1,33 @@
+{
+  "title": "Build your first design presentation in minutes",
+  "subtitle": "Great design deserves a great presentation",
+  "defaultPrompt": "Portfolio presentation for {{company}} covering our design process selected case studies and proposed approach for a new client brief",
+  "cta": "Build my deck",
+  "microCopy": "Show your thinking. Win the approval.",
+  "prompts": [
+    {
+      "label": "Portfolio Review",
+      "emoji": "🖼️",
+      "shortPrompt": "Design process and case studies for new client",
+      "fullPrompt": "{{company}} design portfolio presentation for a prospective client covering our process 4 selected case studies team structure and approach to their current brief"
+    },
+    {
+      "label": "UX Research Findings",
+      "emoji": "🔍",
+      "shortPrompt": "User insights and design recommendations for next sprint",
+      "fullPrompt": "{{company}} UX research findings presentation covering research objectives methodology 5 key user insights usability issues discovered and design recommendations for the next sprint"
+    },
+    {
+      "label": "Client Proposal",
+      "emoji": "📐",
+      "shortPrompt": "Fintech design proposal with deliverables timeline and team",
+      "fullPrompt": "{{company}} design proposal for a fintech client covering discovery findings design strategy deliverables timeline and team structure for a 3-month engagement"
+    },
+    {
+      "label": "Design System Overview",
+      "emoji": "🎨",
+      "shortPrompt": "Design system principles components and adoption plan",
+      "fullPrompt": "{{company}} design system overview for product and engineering covering design principles foundations core components accessibility standards contribution process and adoption plan for the next two quarters"
+    }
+  ]
+}

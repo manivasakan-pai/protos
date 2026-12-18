@@ -1,0 +1,54 @@
+{
+  "personal": [
+    {
+      "label": "aicr_personaldecluttering",
+      "icon": "🏠",
+      "prompt": "A personal decluttering plan to help let go of stuff at home—room by room audit, keep-donate-toss decisions, sentimental item strategies, and a realistic timeline to reclaim space. Visual and motivating at 8–12 slides"
+    },
+    {
+      "label": "aicr_personalmoneymapping",
+      "icon": "💸",
+      "prompt": "An honest breakdown of where your money actually goes—income vs. spending categories, subscription audit, hidden leaks, savings gaps, and a simple action plan to redirect cash toward what matters. Clear and judgement-free at 10–14 slides"
+    },
+    {
+      "label": "aicr_personalcareermove",
+      "icon": "🧭",
+      "prompt": "A structured framework for figuring out your next career move—current role assessment, skills and energy audit, options mapping, risk-reward comparison, and a 90-day exploration plan. Honest and practical at 10–14 slides"
+    },
+    {
+      "label": "aicr_personaljapantrip",
+      "icon": "🗾",
+      "prompt": "A comprehensive Japan trip plan covering itinerary options, budget breakdown, transport logistics (JR Pass, IC cards), accommodation style, food highlights, cultural tips, and a day-by-day schedule. Exciting and detailed at 12–16 slides"
+    },
+    {
+      "label": "aicr_personalinteriorstyle",
+      "icon": "🛋️",
+      "prompt": "A visual guide to picking your home interior style—mood boards, style comparisons (minimalist, mid-century, japandi, etc.), colour palette options, furniture direction, and a room-by-room plan with budget ranges. Inspiring at 10–14 slides"
+    },
+    {
+      "label": "aicr_personalweddingtimeline",
+      "icon": "💍",
+      "prompt": "A wedding planning timeline covering milestone checklist from engagement to the big day—venue, vendors, budget allocation, guest logistics, and week-of coordination. Organised and stress-reducing at 12–16 slides"
+    },
+    {
+      "label": "aicr_personalbuildorbuy",
+      "icon": "🛠️",
+      "prompt": "A build-vs-buy decision framework for a side project or product idea—problem validation, effort estimate, existing alternatives, cost comparison, skill gaps, and a clear recommendation on whether to build it yourself. Rational at 8–12 slides"
+    },
+    {
+      "label": "aicr_personalrenovationcost",
+      "icon": "🏗️",
+      "prompt": "A realistic breakdown of what home renovation actually costs—scope definition, contractor vs. DIY comparison, material tiers, hidden costs (permits, contingency), timeline, and a phased budget plan. No-surprise approach at 10–14 slides"
+    },
+    {
+      "label": "aicr_personallearnswift",
+      "icon": "📱",
+      "prompt": "A structured learning plan for picking up Swift without overwhelm—goal setting, curated resources, weekly milestones, project-based checkpoints, and strategies to stay consistent. Encouraging and achievable at 8–12 slides"
+    },
+    {
+      "label": "aicr_personalhealthinsurance",
+      "icon": "🏥",
+      "prompt": "A plain-language guide to making sense of health insurance—plan types explained, key terms decoded, coverage comparison framework, cost scenarios, and a decision checklist to pick the right plan. Demystifying at 8–12 slides"
+    }
+  ]
+}

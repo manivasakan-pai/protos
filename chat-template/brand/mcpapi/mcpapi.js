@@ -1,0 +1,2 @@
+window.mixpanel = false;
+

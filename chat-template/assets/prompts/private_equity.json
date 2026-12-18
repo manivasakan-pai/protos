@@ -1,0 +1,63 @@
+{
+  "private_equity": [
+    {
+      "label": "aicr_pedealmemo",
+      "icon": "🏛️",
+      "prompt": "Investment committee deal memo and recommendation covering thesis, company assessment, financial model, and risk analysis. Thorough at 20–28 slides",
+      "required_slides": [
+        "Deal Overview",
+        "Investment Thesis",
+        "Company & Management Assessment",
+        "Market & Competitive Position",
+        "Financial Analysis & Model",
+        "Value Creation Plan",
+        "Risk Analysis",
+        "Recommendation"
+      ],
+      "planning_instruction": "Integrate due diligence findings, financial model, management references, market data, and comparable transaction multiples. Stress-test the thesis against downside scenarios and key-man risk."
+    },
+    {
+      "label": "aicr_peportfolioreview",
+      "icon": "📋",
+      "prompt": "Quarterly portfolio company performance review covering financials, operational KPIs, and value creation progress. Target 14–18 slides with automatic quarterly refresh",
+      "required_slides": [
+        "Portfolio Overview",
+        "Company-Level Performance",
+        "Financial vs. Plan",
+        "Operational KPIs",
+        "Value Creation Initiatives",
+        "Issues & Interventions"
+      ],
+      "planning_instruction": "Pull portfolio company financials, board packs, operational metrics, and value creation tracker. Traffic-light status by company and flag those needing active GP intervention."
+    },
+    {
+      "label": "aicr_pevaluecreation",
+      "icon": "💎",
+      "prompt": "Value creation plan for a portfolio company covering operational improvements, revenue growth, and strategic initiatives. Target 16–20 slides",
+      "required_slides": [
+        "Current State Assessment",
+        "Value Creation Levers",
+        "Revenue Growth Initiatives",
+        "Operational Improvement Plan",
+        "Management & Talent Plan",
+        "Timeline & Milestones",
+        "Expected Returns Impact"
+      ],
+      "planning_instruction": "Integrate company financials, operational benchmarks, industry best practices, and consultant findings. Quantify each lever's EBITDA impact and assign clear ownership and timelines."
+    },
+    {
+      "label": "aicr_pelpreport",
+      "icon": "💰",
+      "prompt": "Limited partner report covering fund performance, deployment activity, and portfolio updates. Keep to 12–16 slides with automatic quarterly refresh",
+      "required_slides": [
+        "Fund Summary & Status",
+        "Performance Metrics (IRR / TVPI / DPI)",
+        "Deployment & Dry Powder",
+        "Portfolio Company Updates",
+        "Realisations & Exits",
+        "Market Outlook"
+      ],
+      "planning_instruction": "Pull fund financials, portfolio valuations, return calculations, and market benchmarks. Present returns with vintage year context and peer comparisons. Be transparent on markdowns."
+    }
+  ]
+}

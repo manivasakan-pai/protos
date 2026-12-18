@@ -1,0 +1,60 @@
+{
+  "data_analytics": [
+    {
+      "label": "aicr_dataanalyticsdashboard",
+      "icon": "📊",
+      "prompt": "Comprehensive analytics dashboard for leadership review showing key business metrics, trends, and KPIs. Compact 3–6 slide dashboard with automatic daily or real-time refresh",
+      "required_slides": [
+        "Executive Summary",
+        "Key Metrics Dashboard",
+        "Trend Analysis",
+        "Cohort Analysis",
+        "Anomalies / Alerts",
+        "Recommendations"
+      ],
+      "planning_instruction": "Query data warehouse (Snowflake, BigQuery) and analytics platforms with real-time syncing. Flag anomalies automatically and surface actionable insights rather than raw numbers."
+    },
+    {
+      "label": "aicr_dataanalyticsstorytelling",
+      "icon": "📈",
+      "prompt": "Data storytelling presentation uncovering insights, patterns, or opportunities with a narrative-driven approach emphasising business implications. Target 12–16 slides, created per analysis request",
+      "required_slides": [
+        "Question / Hypothesis",
+        "Data Exploration",
+        "Key Findings / Patterns",
+        "Statistical Significance",
+        "Business Implications",
+        "Recommended Actions"
+      ],
+      "planning_instruction": "Run SQL queries against the data warehouse, perform statistical analysis, and pull external benchmarks and historical data. Lead with the insight, not the methodology—executives care about the 'so what'."
+    },
+    {
+      "label": "aicr_dataanalyticsbireport",
+      "icon": "🔍",
+      "prompt": "Regular BI reporting on business trends including customer segmentation, product performance, and market trends. Typically 14–18 slides with automatic monthly refresh",
+      "required_slides": [
+        "Customer Segmentation Analysis",
+        "Product Performance by Segment",
+        "Market Trends",
+        "Competitive Benchmarking",
+        "Growth Drivers",
+        "Risk Indicators"
+      ],
+      "planning_instruction": "Integrate customer database, product analytics, market research data, and competitive intelligence. Segment findings by geography, cohort, and product line for actionable granularity."
+    },
+    {
+      "label": "aicr_dataanalyticspredictive",
+      "icon": "🔮",
+      "prompt": "Predictive analytics presentation covering churn prediction, revenue forecasting, or demand modelling with model methodology and business recommendations. Target 12–16 slides, updated per model iteration",
+      "required_slides": [
+        "Model Overview",
+        "Historical Data Analysis",
+        "Predictive Results",
+        "Confidence Intervals",
+        "Model Assumptions",
+        "Business Recommendations"
+      ],
+      "planning_instruction": "Pull historical transaction data, customer behaviour data, external economic data, and model validation metrics. Communicate uncertainty clearly—always show confidence intervals and explain limitations to non-technical audiences."
+    }
+  ]
+}

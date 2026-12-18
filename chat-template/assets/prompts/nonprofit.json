@@ -1,0 +1,60 @@
+{
+  "nonprofit": [
+    {
+      "label": "aicr_nonprofitfundraisingpitch",
+      "icon": "💝",
+      "prompt": "Compelling fundraising pitch for individual donors, foundations, or corporate sponsors. Target 12–16 slides with quarterly impact data updates",
+      "required_slides": [
+        "Mission / Vision",
+        "Problem Being Solved",
+        "Programs / Impact",
+        "Results / Success Stories",
+        "Ask / Funding Opportunity",
+        "Next Steps"
+      ],
+      "planning_instruction": "Pull program metrics, beneficiary impact data, testimonials, financial use-of-funds breakdown, and comparative impact benchmarks. Lead with emotional story, support with hard numbers."
+    },
+    {
+      "label": "aicr_nonprofitgrantproposal",
+      "icon": "📜",
+      "prompt": "Formal grant proposal and impact report for foundation or government grant applications. Thorough at 16–24 slides, crafted per grant cycle",
+      "required_slides": [
+        "Organisation Overview",
+        "Problem Statement",
+        "Proposed Program",
+        "Expected Outcomes",
+        "Budget & Timeline",
+        "Organisational Capacity"
+      ],
+      "planning_instruction": "Integrate program outcomes data, beneficiary testimonials, financial data, impact metrics, and organisational documents. Align language precisely with the funder's priorities and evaluation criteria."
+    },
+    {
+      "label": "aicr_nonprofitboardreport",
+      "icon": "📋",
+      "prompt": "Quarterly or annual board report covering programs, finances, and strategic progress. Target 12–16 slides with automatic quarterly refresh",
+      "required_slides": [
+        "Executive Summary",
+        "Program Highlights",
+        "Financial Summary",
+        "Metrics / KPIs",
+        "Challenges / Risks",
+        "Strategic Priorities"
+      ],
+      "planning_instruction": "Pull program outcomes, financial statements, board minutes, donor information, and staff metrics. Keep financials transparent and flag any items requiring board vote or approval."
+    },
+    {
+      "label": "aicr_nonprofitannualimpact",
+      "icon": "🌍",
+      "prompt": "Comprehensive annual impact report and year-end review for all stakeholders. A substantial 20–28 slide deck published annually",
+      "required_slides": [
+        "Year Overview",
+        "Mission Impact Highlights",
+        "Programs & Beneficiaries",
+        "Financial Summary",
+        "Achievements",
+        "Looking Ahead"
+      ],
+      "planning_instruction": "Integrate annual program outcomes, financial statements, beneficiary stories, donor recognition data, and strategic plans. Balance data with human stories—show the faces behind the numbers."
+    }
+  ]
+}

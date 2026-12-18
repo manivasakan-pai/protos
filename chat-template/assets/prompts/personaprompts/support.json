@@ -1,0 +1,33 @@
+{
+  "title": "Build your first support presentation in minutes",
+  "subtitle": "Turn customer insights into clarity your team can act on",
+  "defaultPrompt": "{{company}} support review for leadership covering ticket volume resolution times top issue categories and 3 initiatives to improve customer experience",
+  "cta": "Build my deck",
+  "microCopy": "Built for support teams who spend too much time on slides.",
+  "prompts": [
+    {
+      "label": "Support Review",
+      "emoji": "🎧",
+      "shortPrompt": "Quarterly support trends CSAT and product process fixes",
+      "fullPrompt": "{{company}} quarterly support review for leadership covering ticket volume by category resolution time trends CSAT scores top recurring issues and recommended product and process fixes"
+    },
+    {
+      "label": "Customer Health Report",
+      "emoji": "💚",
+      "shortPrompt": "Account health scores at-risk accounts and intervention playbook",
+      "fullPrompt": "{{company}} customer health report covering account health scores by segment at-risk accounts churn signals top reasons for dissatisfaction and recommended intervention playbook"
+    },
+    {
+      "label": "Onboarding Guide",
+      "emoji": "🗺️",
+      "shortPrompt": "Onboarding flow with time-to-value benchmarks and activation fixes",
+      "fullPrompt": "{{company}} customer onboarding guide presentation covering onboarding steps time-to-value benchmarks common drop-off points and recommendations to improve activation for new accounts"
+    },
+    {
+      "label": "Escalation Playbook",
+      "emoji": "🚦",
+      "shortPrompt": "Escalation tiers response targets and handoff rules",
+      "fullPrompt": "{{company}} escalation playbook presentation for the support team covering severity definitions escalation tiers response time targets handoff rules to engineering customer communication templates and how we review escalations"
+    }
+  ]
+}
