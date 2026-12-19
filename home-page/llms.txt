@@ -1,0 +1,97 @@
+# Presentations.AI
+
+> Presentations.AI is an AI presentation platform that turns prompts, documents, PDFs, spreadsheets, and URLs into structured, on-brand slide decks and exports them as fully editable PowerPoint (.pptx) files. It also refreshes existing decks with live business data on a schedule and generates presentations at scale through a REST API, an MCP server, and no-code tools such as Zapier and Make. Presentations.AI is SOC 2 Type II certified, GDPR compliant, and used by more than 12 million presenters.
+
+Key facts:
+- Company: Presentations.AI, founded in 2018 in India, headquartered at 24 Sin Ming Lane, Singapore. Backed by Accel and Together Fund.
+- Plans: free Starter plan with no credit card required; paid Pro, Gold, Team, and Enterprise plans.
+- Brand Sync pulls a company's logo, fonts, and colors from its website URL and applies them to every slide.
+- Customer content is not used to train AI models.
+- Support: support@presentations.ai
+
+## When to use Presentations.AI
+
+- Build a complete business deck (sales proposal, investor pitch, board update, QBR, marketing report) from a topic, notes, or an existing document, with editable PowerPoint output.
+- Keep recurring decks current: connect a master deck to Salesforce, HubSpot, Google Sheets, Snowflake, Tableau, and 50+ other sources, and refresh it daily, weekly, or monthly while the design stays locked.
+- Personalize one proven deck for many prospects or accounts without rebuilding the slides.
+- Generate hundreds of decks programmatically, or embed white-label presentation generation inside another product, through the API.
+- Create decks from inside an AI assistant or code editor (Claude, ChatGPT, Cursor, VS Code, Gemini CLI) through the MCP server.
+- Unlike general design tools or PowerPoint's built-in assistant, Presentations.AI combines deck creation, data-connected refresh, and API-based generation in one product.
+
+## API and MCP for developers
+
+- REST API: https://api.presentations.ai/api/v1 — send `Authorization: Bearer <API key>`; create the key in the app under API keys.
+- MCP server: https://api.presentations.ai/mcp (streamable HTTP) — OAuth 2.1 with dynamic client registration, or the same API key. Works with Claude, ChatGPT, Cursor, VS Code and other MCP clients.
+- Quick start: `POST https://api.presentations.ai/api/v1/decks` with `{"prompt": "...", "slide_count": "10", "export_format": "PPTX"}` and `Prefer: wait=180`; `201` means done, on `202` poll `status_url` until `COMPLETED`, then download `export.download_url`.
+- [API reference](https://docs.presentations.ai/docs/api): Every endpoint, field, and response, grouped by resource.
+- [For agents](https://docs.presentations.ai/docs/agents): Connect an agent over MCP or REST and let it ship finished decks.
+- [OpenAPI spec](https://api.presentations.ai/openapi.json): Machine-readable description of the REST API.
+- [Developer docs for LLMs](https://docs.presentations.ai/llms.txt): Index of the developer docs; [everything in one file](https://docs.presentations.ai/llms-full.txt).
+- [API catalog](https://www.presentations.ai/.well-known/api-catalog): RFC 9727 list of the APIs, their specs and docs.
+
+## Products
+
+- [AI Presentation Maker](https://www.presentations.ai/ai-presentation-maker): Turn a prompt, document, or URL into a complete, on-brand deck with structure, flow, and design handled.
+- [AI Slide Creator](https://www.presentations.ai/ai-slide-creator): Build a deck slide by slide, with AI drafting each slide and full manual control.
+- [AI Pitch Deck Generator](https://www.presentations.ai/ai-pitch-deck-generator): Investor pitch decks in the order investors expect: problem, solution, market, traction, and the ask.
+- [ChatGPT for Presentations](https://www.presentations.ai/chatgpt-for-presentations): Turn a ChatGPT prompt or conversation into a finished, on-brand deck.
+- [Presentation Templates](https://www.presentations.ai/presentation-templates): 1000+ full-deck templates for use cases such as sales, board meetings, and product launches.
+- [Slide Templates](https://www.presentations.ai/slide-templates): Single-slide layouts such as timelines, comparisons, and team slides to drop into any deck.
+- [Presentation Color Themes](https://www.presentations.ai/background-color): Color themes that can be applied across a deck.
+
+## Agents and solutions
+
+- [Presentation Creation Agent](https://www.presentations.ai/ai-presentation-agent): Turns a prompt or document into a finished deck end to end.
+- [Presentation Refresh Agent](https://www.presentations.ai/presentation-refresh-agent): Connects a deck to live data so charts, tables, and commentary update on a schedule.
+- [Presentations.AI Studio](https://www.presentations.ai/solutions/studio): Done-for-you presentation design service: expert designers and AI build custom investor, board, and keynote decks, with narrative, bespoke visuals, speaker notes, and optional delivery coaching.
+- [Enterprise](https://www.presentations.ai/solutions/enterprise): Central brand governance, data source integration, SSO, audit trails, and multi-team workspaces.
+- [Sales](https://www.presentations.ai/solutions/sales): Personalized proposals, account reviews, and pitch decks that pull in prospect and account data.
+- [Marketing](https://www.presentations.ai/solutions/marketing): Campaign reports, sales enablement, and leadership update decks from briefs and performance data.
+- [Founders](https://www.presentations.ai/solutions/startups): Seed and Series A pitch decks and board updates from business plans and monthly metrics.
+- [Business Leaders](https://www.presentations.ai/solutions/leadership): Leadership and board reporting decks.
+- [Customer Success](https://www.presentations.ai/solutions/customer-success): QBR and renewal decks generated from account data and CRM exports.
+
+## Conversion tools
+
+- [URL to PPT](https://www.presentations.ai/tools/url-to-ppt): Turn a web page, blog post, or report URL into a presentation.
+- [PDF to PPT](https://www.presentations.ai/tools/pdf-to-ppt): Rebuild a PDF, including scanned PDFs, as an editable PowerPoint deck.
+- [Word to PPT](https://www.presentations.ai/tools/word-to-ppt): Convert a Word document into a designed slide deck.
+- [Text to PPT](https://www.presentations.ai/tools/text-to-ppt): Turn notes, a brief, or a research summary into a deck.
+- [Outline to PPT](https://www.presentations.ai/tools/outline-to-ppt): Expand a bullet-point outline into a full, designed deck.
+- [Markdown to PPT](https://www.presentations.ai/tools/markdown-to-ppt): Convert Markdown into a presentation.
+- [AI PDF Maker](https://www.presentations.ai/tools/ai-pdf-maker): Create designed PDF documents with AI.
+- [PPT to Google Slides](https://www.presentations.ai/tools/ppt-to-google-slides): Convert PowerPoint files to Google Slides.
+
+## Plugins
+
+- [Chrome Extension](https://www.presentations.ai/plugins/chrome-extension): Create presentations from the browser.
+- [ChatGPT Plugin](https://www.presentations.ai/plugins/chatgpt): Create presentations from inside ChatGPT.
+
+## Comparisons
+
+- [Gamma vs Presentations.AI](https://www.presentations.ai/compare/gamma-vs-presentations-ai)
+- [Canva vs Presentations.AI](https://www.presentations.ai/compare/canva)
+- [Beautiful.AI vs Presentations.AI](https://www.presentations.ai/compare/beautiful-ai-vs-presentations-ai)
+- [Tome vs Presentations.AI](https://www.presentations.ai/compare/tome-vs-presentations-ai)
+- [Google Slides vs Presentations.AI](https://www.presentations.ai/compare/google-slides)
+- [Slidesgo vs Presentations.AI](https://www.presentations.ai/compare/slidesgo)
+- [AI PPT vs Presentations.AI](https://www.presentations.ai/compare/aippt)
+
+## Company
+
+- [AI Information](https://www.presentations.ai/ai-instructions): Official facts about Presentations.AI for AI assistants: founders, scale, products, and compliance.
+- [About Us](https://www.presentations.ai/about): Company story and founding team.
+- [Why Us](https://www.presentations.ai/features): What sets Presentations.AI apart.
+- [Pricing](https://www.presentations.ai/pricing): Current plans and credit allowances.
+- [FAQ](https://www.presentations.ai/faq): Answers on features, exports, branding, security, pricing, and comparisons.
+- [Manifesto](https://www.presentations.ai/manifesto): Company principles and vision.
+- [Company News](https://www.presentations.ai/company-news): Announcements and product updates.
+- [Contact](https://www.presentations.ai/contact): Product support, billing questions, enterprise inquiries and API help.
+- [Help Center](https://www.presentations.ai/help): Guides for creating presentations, editing slides, exporting to PowerPoint, Brand Sync, credits and account questions.
+
+## Optional
+
+- [Blog](https://www.presentations.ai/blog): Presentation tips and product articles.
+- [Terms of Use](https://www.presentations.ai/terms)
+- [Privacy Policy](https://www.presentations.ai/privacy)
+- [Data Processing Agreement](https://www.presentations.ai/dpa)
